@@ -10,7 +10,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 005 — Survivorship Bias: kisah sukses yang menipu *(done)*
 - [x] 006 — Loss Aversion: kenapa rugi terasa 2x lebih sakit *(done)*
 - [x] 007 — Halo Effect & first impression *(done)*
-- [ ] 008 — Impostor Syndrome
+- [x] 008 — Impostor Syndrome *(done)*
 - [ ] 009 — FOMO dan psikologi kelangkaan (scarcity)
 - [ ] 010 — Paradox of Choice: kenapa pilihan banyak bikin lumpuh
 
