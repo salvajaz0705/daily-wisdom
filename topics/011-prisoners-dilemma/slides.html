@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #011 — Prisoner's Dilemma</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #082f3f 0%, #155e75 55%, #0e7490 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:80px; opacity:.95" width="440" height="290" viewBox="0 0 440 290" fill="none">
+      <!-- two cells -->
+      <rect x="40" y="60" width="150" height="150" rx="12" fill="#164e63" stroke="#67e8f9" stroke-width="4"/>
+      <rect x="250" y="60" width="150" height="150" rx="12" fill="#164e63" stroke="#67e8f9" stroke-width="4"/>
+      <!-- prisoners -->
+      <circle cx="115" cy="115" r="22" fill="#67e8f9"/>
+      <path d="M90 185 C90 150, 140 150, 140 185 Z" fill="#67e8f9"/>
+      <circle cx="325" cy="115" r="22" fill="#67e8f9"/>
+      <path d="M300 185 C300 150, 350 150, 350 185 Z" fill="#67e8f9"/>
+      <!-- bars -->
+      <g stroke="#164e63" stroke-width="4">
+        <line x1="70" y1="60" x2="70" y2="210"/><line x1="100" y1="60" x2="100" y2="210"/><line x1="130" y1="60" x2="130" y2="210"/><line x1="160" y1="60" x2="160" y2="210"/>
+        <line x1="280" y1="60" x2="280" y2="210"/><line x1="310" y1="60" x2="310" y2="210"/><line x1="340" y1="60" x2="340" y2="210"/><line x1="370" y1="60" x2="370" y2="210"/>
+      </g>
+      <!-- thinking line -->
+      <path d="M145 110 C 185 80, 255 80, 300 110" stroke="#a5f3fc" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arr11c)"/>
+      <defs>
+        <marker id="arr11c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#a5f3fc"/>
+        </marker>
+      </defs>
+      <text x="220" y="255" text-anchor="middle" font-size="13" fill="#a5f3fc" font-weight="600">"dia akan diam, atau menuduhku?"</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#67e8f9; font-weight:700;">DAILY WISDOM · EDISI #011 · GAME THEORY</div>
+    <h1 style="font-size:64px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:720px;">
+      Prisoner's<br>Dilemma
+    </h1>
+    <p style="font-size:25px; color:#a5f3fc; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Kenapa dua orang yang sama-sama <i>rasional</i> bisa berakhir
+      saling merugikan — dan mengapa kerja sama itu sulit sekali.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(103,232,249,.14); border:1px solid #67e8f9; color:#a5f3fc; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Kerja Sama</span>
+      <span style="background:rgba(244,114,182,.14); border:1px solid #f472b6; color:#fbcfe8; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Negosiasi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#64748b;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#67e8f9; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : KISAH & ATURAN ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Kisah &amp; Aturan</span>
+    <h2>Dua Tersangka, Satu Interogasi</h2>
+    <div class="sub">Klasik dari matematikawan Merrill Flood &amp; Melvin Dresher (1950), dibingkai Albert Tucker.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Dua tersangka ditangkap dan <b>diinterogasi terpisah</b>. Mereka tidak bisa berkomunikasi. Jaksa menawarkan deal yang sama ke keduanya:</p>
+      <ul class="list" style="--accent:#0e7490;">
+        <li>Kalau keduanya <b>diam</b>: masing-masing hukuman ringan, 1 tahun.</li>
+        <li>Kalau keduanya <b>menuduh pasangan</b>: masing-masing 5 tahun.</li>
+        <li>Kalau <b>satu menuduh, satu diam</b>: si pengkhianat bebas (0 tahun), si yang diam dihukum 10 tahun.</li>
+      </ul>
+      <p>Masing-masing harus memutuskan <b>tanpa tahu</b> keputusan pasangannya. Di sinilah letak penderitaannya: dua orang sama-sama pintar, sama-sama menghitung untung-rugi — dan hasil akhirnya sering kali <b>jauh lebih buruk dari seharusnya</b>.</p>
+      <p style="font-size:16.5px; color:#475569;">Versi dunia nyata yang paling gampang: dua saingan bisnis yang sama-sama pikir <i>"kalau aku turunkan harga duluan, aku menang"</i> — dan berakhir dalam perang harga yang merugikan keduanya.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Skenario Keempat Kemungkinan</div>
+        <svg width="100%" viewBox="0 0 460 260">
+          <!-- scenario 1: both silent -->
+          <g>
+            <rect x="20" y="20" width="205" height="100" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="2.5"/>
+            <text x="122" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">KALAU KEDUANYA DIAM</text>
+            <circle cx="75" cy="80" r="18" fill="#6ee7b7"/><circle cx="170" cy="80" r="18" fill="#6ee7b7"/>
+            <text x="75" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">1 thn</text>
+            <text x="170" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">1 thn</text>
+          </g>
+          <!-- scenario 2: both betray -->
+          <g>
+            <rect x="240" y="20" width="205" height="100" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+            <text x="342" y="45" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">KALAU KEDUANYA MENUDUH</text>
+            <circle cx="295" cy="80" r="18" fill="#fca5a5"/><circle cx="390" cy="80" r="18" fill="#fca5a5"/>
+            <text x="295" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">5 thn</text>
+            <text x="390" y="85" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">5 thn</text>
+          </g>
+          <!-- scenario 3: A betrays, B silent -->
+          <g>
+            <rect x="20" y="135" width="205" height="100" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="122" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">A MENUDUH, B DIAM</text>
+            <circle cx="75" cy="195" r="18" fill="#7dd3fc"/><circle cx="170" cy="195" r="18" fill="#fda4af"/>
+            <text x="75" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">0 thn</text>
+            <text x="170" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">10 thn</text>
+          </g>
+          <!-- scenario 4: B betrays, A silent -->
+          <g>
+            <rect x="240" y="135" width="205" height="100" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="342" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">B MENUDUH, A DIAM</text>
+            <circle cx="295" cy="195" r="18" fill="#fda4af"/><circle cx="390" cy="195" r="18" fill="#7dd3fc"/>
+            <text x="295" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">10 thn</text>
+            <text x="390" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#075985">0 thn</text>
+          </g>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Empat skenario, satu pertanyaan: <b>apa yang harus kupercaya dari dia?</b> Angka dalam tahun hukuman; angka kecil = bagus.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MATRIKS PAYOFF ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Analisis</span>
+    <h2>Mengapa "Mengkhianati" Selalu Terasa Benar</h2>
+    <div class="sub">Logika dominan: apa pun yang dilakukan pasangan, menuduh selalu lebih menguntungkan bagimu.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Lihat dari kursi tersangka A. Dua kasus:</p>
+      <ul class="list" style="--accent:#f59e0b;">
+        <li><b>Kalau B diam</b>: A diam → 1 tahun. A menuduh → bebas. <b>Menuduh lebih baik.</b></li>
+        <li><b>Kalau B menuduh</b>: A diam → 10 tahun. A menuduh → 5 tahun. <b>Menuduh lebih baik.</b></li>
+      </ul>
+      <p>Apa pun yang dipilih B, A selalu diuntungkan dengan menuduh. Inilah yang disebut <b>strategi dominan</b>. Masalahnya: B juga berpikir persis sama. Dua strategi dominan bertemu → keduanya menuduh → <b>masing-masing 5 tahun</b> — padahal kalau keduanya diam, cuma 1 tahun.</p>
+      <p style="font-size:16.5px; color:#475569;">Rasionalitas individu yang sempurna menghasilkan irasionalitas kolektif. Itulah kenapa konsep ini disebut <b>dilema</b>, bukan sekadar permainan.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Matriks Payoff (A, B) — tahun hukuman</div>
+        <svg width="100%" viewBox="0 0 460 280">
+          <!-- grid -->
+          <text x="95" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">B DIAM</text>
+          <text x="285" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">B MENUDUH</text>
+          <text x="30" y="120" font-size="13" font-weight="800" fill="#475569">A</text>
+          <text x="30" y="137" font-size="13" font-weight="800" fill="#475569">DIAM</text>
+          <text x="30" y="210" font-size="13" font-weight="800" fill="#475569">A</text>
+          <text x="30" y="227" font-size="13" font-weight="800" fill="#475569">TUDUH</text>
+          <!-- cells -->
+          <rect x="70" y="55" width="170" height="85" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="3"/>
+          <text x="155" y="95" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46">(1, 1)</text>
+          <text x="155" y="120" text-anchor="middle" font-size="11" fill="#059669">kedua pihak untung</text>
+          <rect x="260" y="55" width="170" height="85" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="3"/>
+          <text x="345" y="95" text-anchor="middle" font-size="17" font-weight="800" fill="#7f1d1d">(10, 0)</text>
+          <text x="345" y="120" text-anchor="middle" font-size="11" fill="#b91c1c">A dibohongi</text>
+          <rect x="70" y="155" width="170" height="85" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="3"/>
+          <text x="155" y="195" text-anchor="middle" font-size="17" font-weight="800" fill="#075985">(0, 10)</text>
+          <text x="155" y="220" text-anchor="middle" font-size="11" fill="#0369a1">A bebas, B ditipu</text>
+          <rect x="260" y="155" width="170" height="85" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="3"/>
+          <text x="345" y="195" text-anchor="middle" font-size="17" font-weight="800" fill="#7f1d1d">(5, 5)</text>
+          <text x="345" y="220" text-anchor="middle" font-size="11" fill="#b91c1c">hasil dominan: rugi bersama</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Kotak hijau (1,1) adalah hasil <b>terbaik bersama</b>. Tapi kotak merah kanan-bawah (5,5) adalah hasil <b>rasional individu</b>. Dilema = keduanya tidak mungkin dicapai bersamaan tanpa kepercayaan.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : KENAPA DILEMA ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Inti Masalah</span>
+    <h2>Rasional Individu ≠ Rasional Kolektif</h2>
+    <div class="sub">Satu-satunya alasan kenapa permainan ini terkenal abadi.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f43f5e; padding:12px 18px;">
+        <h3 style="font-size:16px;">1 · Takut jadi "si bodoh"</h3>
+        <p style="font-size:14.5px;">Rasa sakit menjadi <b>pihak yang ditipu</b> (10 tahun) jauh lebih besar dari senangnya bebas (0 tahun) — loss aversion (#006) bekerja penuh di sini. Diam terasa seperti membuka diri untuk dijadikan korban.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #f59e0b; padding:12px 18px;">
+        <h3 style="font-size:16px;">2 · Tidak bisa berkomunikasi</h3>
+        <p style="font-size:14.5px;">Interogasi terpisah menghapus kemungkinan janji, genggaman tangan, dan tatapan muka. Game theory menyebutnya <b>informasi tidak lengkap</b> — dan di situlah kecurigaan tumbuh subur.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #8b5cf6; padding:12px 18px;">
+        <h3 style="font-size:16px;">3 · Satu putaran saja</h3>
+        <p style="font-size:14.5px;">Kalau permainan cuma sekali, tidak ada alasan menjaga reputasi. Besok tidak perlu bertemu lagi — jadi menipu tidak "ada harganya". <b>Sekali-main</b> adalah kondisi paling beracun untuk kepercayaan.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Analogi: Dua Petani &amp; Ladang Bersama</div>
+        <svg width="100%" viewBox="0 0 400 250">
+          <!-- field -->
+          <rect x="30" y="60" width="200" height="140" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/>
+          <path d="M50 90 L50 175 M85 90 L85 175 M120 90 L120 175 M155 90 L155 175 M190 90 L190 175" stroke="#86efac" stroke-width="4"/>
+          <text x="130" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">LADANG BERSAMA (panen 50:50)</text>
+          <!-- temptation -->
+          <rect x="255" y="85" width="120" height="90" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="3"/>
+          <text x="315" y="115" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">GODAAN:</text>
+          <text x="315" y="135" text-anchor="middle" font-size="11.5" fill="#b91c1c">panen diam-diam</text>
+          <text x="315" y="152" text-anchor="middle" font-size="11.5" fill="#b91c1c">duluan → 100%</text>
+          <path d="M230 130 L253 130" stroke="#f87171" stroke-width="3" marker-end="url(#arr11d)"/>
+          <defs>
+            <marker id="arr11d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#f87171"/>
+            </marker>
+          </defs>
+          <text x="200" y="228" text-anchor="middle" font-size="12" fill="#64748b">kalau dua-duanya curi panen → ladang rusak, panen 20:20</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Setiap "pasti aku yang rugi kalau aku jujur" individu — digandakan dua, sepuluh, atau semua orang — menghasilkan <b>kerugian bersama</b> yang jauh lebih besar.</p>
+      </div>
+      <div class="callout"><b>Fakta tidak nyaman:</b> pengkhianat bukan bodoh atau jahat — masalahnya struktur permainan, bukan keburukan manusia.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#0ea5e9">
+  <header>
+    <span class="tag">Di Dunia Nyata</span>
+    <h2>Dilema Napi Muncul di Mana-Mana</h2>
+    <div class="sub">Kamu melihatnya setiap hari — hanya tanpa jeruji besi.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">💸 Perang harga</h3>
+        <p style="font-size:14.5px;">GoPay vs OVO vs DANA dulu sama-sama membakar uang cashback demi "memenangkan pasar". Hasilnya: margin tipis untuk semua, ketergantungan konsumen pada promo — rugi bersama.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">📣 Lomba iklan</h3>
+        <p style="font-size:14.5px;">Dua saingan sama-sama menaikkan budget iklan agar "tidak kalah" — hasilnya market share relatif tetap, biaya naik untuk keduanya. Klasik Prisoner's Dilemma versi korporat.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🏃 Doping dalam olahraga</h3>
+        <p style="font-size:14.5px;">"Kalau aku tidak pakai dan dia pakai, aku kalah." Semua atlet berpikir begitu → semua pakai → keunggulan relatif hilang, risiko kesehatan tetap untuk semua.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🌍 Lingkungan &amp; sumber daya</h3>
+        <p style="font-size:14.5px;">Setiap negara: "kalau kami pangkas emisi sendirian, perekonomian kami rugi". Versi n-pemain dari dilema ini adalah <b>Tragedy of the Commons</b> (teaser #016).</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Pola yang Sama, Terus Berulang</div>
+        <svg width="100%" viewBox="0 0 440 260">
+          <!-- loop diagram -->
+          <g>
+            <rect x="125" y="15" width="190" height="46" rx="12" fill="#f0f9ff" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="220" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">"aku harus menyerang duluan"</text>
+            <line x1="315" y1="38" x2="355" y2="70" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr11e)"/>
+            <rect x="290" y="76" width="135" height="46" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+            <text x="357" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">musuh balas</text>
+            <text x="357" y="113" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">dengan sama</text>
+            <line x1="357" y1="122" x2="357" y2="158" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr11e)"/>
+            <rect x="290" y="164" width="135" height="46" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+            <text x="357" y="184" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">biaya naik</text>
+            <text x="357" y="201" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">untuk dua pihak</text>
+            <line x1="290" y1="187" x2="150" y2="187" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr11e)"/>
+            <rect x="15" y="164" width="135" height="46" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2.5"/>
+            <text x="82" y="184" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">"makanya aku</text>
+            <text x="82" y="201" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">harus lebih keras"</text>
+            <line x1="82" y1="164" x2="82" y2="122" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr11e)"/>
+            <rect x="15" y="76" width="135" height="46" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2.5"/>
+            <text x="82" y="96" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">spiral terus,</text>
+            <text x="82" y="113" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">tidak ada pemenang</text>
+            <line x1="150" y1="99" x2="125" y2="38" stroke="#94a3b8" stroke-width="2.5" marker-end="url(#arr11e)"/>
+          </g>
+          <defs>
+            <marker id="arr11e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <text x="220" y="245" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">solusinya bukan menyerah — melainkan ubah STRUKTUR permainan</text>
+        </svg>
+      </div>
+      <div class="callout">💡 <b>Refleks baru:</b> saat kamu berpikir <i>"aku harus menyerang duluan sebelum dia"</i> — tanyakan: apakah ini Prisoner's Dilemma? Kalau ya, serangan pertama justru memastikan hasil (5,5).</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : SOLUSI KLASIK ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Solusi Klasik</span>
+    <h2>Turnamen Axelrod: Kerja Sama Bisa Menang</h2>
+    <div class="sub">Bukti paling terkenal bahwa "baik" bukan strategi yang kalah — asalkan permainannya berulang.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Politikaw <b>Robert Axelrod</b> (1980) mengadakan turnamen: ia mengundang ahli game theory untuk mengirim strategi Prisoner's Dilemma, lalu mempertemukan semuanya dalam <b>ratusan putaran</b> melawan setiap strategi lain.</p>
+      <p>Pemenangnya mengejutkan: <b>Tit-for-Tat</b> — strategi dua baris dari Anatol Rapoport: <i>mulai dengan kooperasi; setelah itu, tiru apa yang dilakukan lawan putaran sebelumnya.</i></p>
+      <ul class="list" style="--accent:#8b5cf6;">
+        <li>Tidak pernah menyerang duluan (nice).</li>
+        <li>Langsung membalas pengkhianatan (retaliatory).</li>
+        <li>Tapi langsung memaafkan dan kembali bekerja sama (forgiving).</li>
+        <li>Sederhana dan mudah diprediksi oleh lawan (clear).</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Pelajarannya besar: <b>kerja sama bisa muncul spontan</b> bahkan di antara egois — asalkan ada dua hal: permainan berulang, dan masa depan yang "terlihat" (bayangan masa depan).</p>
+      <div class="callout">📌 Lanjutan di edisi #014: <b>Tit-for-Tat &amp; kerja sama jangka panjang</b>.</div>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Tit-for-Tat: Empat Putaran Melawan Penipu</div>
+        <svg width="100%" viewBox="0 0 460 280">
+          <g font-size="12" font-weight="800" fill="#475569" text-anchor="middle">
+            <text x="80" y="30">PUTARAN</text>
+            <text x="185" y="30">LAWAN</text>
+            <text x="290" y="30">TIT-FOR-TAT</text>
+            <text x="400" y="30">HASIL</text>
+          </g>
+          <!-- r1 -->
+          <rect x="30" y="42" width="400" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="80" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">1</text>
+          <text x="185" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">DIAM (C)</text>
+          <text x="290" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">DIAM (C)</text>
+          <text x="400" y="69" text-anchor="middle" font-size="12.5" font-weight="800" fill="#059669">(1,1)</text>
+          <!-- r2 -->
+          <rect x="30" y="92" width="400" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="80" y="119" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">2</text>
+          <text x="185" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#e11d48">TUDUH (D)</text>
+          <text x="290" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">DIAM (C)</text>
+          <text x="400" y="119" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">(10,0)</text>
+          <!-- r3 -->
+          <rect x="30" y="142" width="400" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="80" y="169" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">3</text>
+          <text x="185" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#e11d48">TUDUH (D)</text>
+          <text x="290" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#e11d48">TUDUH (D)</text>
+          <text x="400" y="169" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">(5,5)</text>
+          <!-- r4 -->
+          <rect x="30" y="192" width="400" height="44" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+          <text x="80" y="219" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">4</text>
+          <text x="185" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">DIAM (C)</text>
+          <text x="290" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">DIAM (C)</text>
+          <text x="400" y="219" text-anchor="middle" font-size="12.5" font-weight="800" fill="#059669">(1,1)</text>
+          <!-- annotation -->
+          <text x="230" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">membalas, tapi langsung memaafkan — tidak dendam, tidak bodoh</text>
+        </svg>
+        <div class="chart-note">Angka = tahun hukuman (Lawab, Tit-for-Tat). Strategi ini menang turnamen bukan karena mengalahkan lawan — tapi karena <b>mengalahkan hasil rata-rata</b> di semua pertandingan.</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : KONEKSI ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Bias-Bias Lama di Balik Dilema Napi</h2>
+    <div class="sub">Game theory terlihat matematis — tapi pemainnya tetap otak manusia yang penuh bias.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #e11d48; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Loss Aversion (#006): takut jadi korban</h3>
+        <p style="font-size:14.5px;">10 tahun (ditipu) terasa jauh lebih menakutkan dari 5 tahun (saling menuduh). Ketakutan kehilangan yang berlebih inilah yang membuat "diam" terasa seperti taruhan bodoh.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0ea5e9; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Anchoring (#004): takut jadi "pihak yang tertuduh"</h3>
+        <p style="font-size:14.5px;">Begitu bayangan "10 tahun" masuk ke kepala, ia menjadi jangkar. Semua skenario lain dinilai relatif terhadap ketakutan itu — dan diam terlihat semakin tidak masuk akal.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #34d399; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Halo &amp; persepsi (#007)</h3>
+        <p style="font-size:14.5px;">Kalau kamu sudah berhalo negatif pada lawan ("dia pasti tipe penipu"), kamu akan <b>membuktikan</b> dugaan itu dengan menyerang duluan — dan menciptakan penipu yang kamu takuti (self-fulfilling).</p>
+      </div>
+      <div class="callout">⚠️ <b>Rantainya:</b> bayangkan "ditipu" → berhalo negatif → menyerang duluan → lawan membalas → "lihat, memang penipu". Keraguanmu menciptakan musuhmu.</div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Otak Manusia dalam Permainan</div>
+        <svg width="88%" viewBox="0 0 420 270" style="display:block; margin:0 auto;">
+          <!-- brain-ish -->
+          <path d="M140 70 C 100 60, 70 90, 75 120 C 55 135, 60 170, 85 180 C 85 210, 120 225, 145 210 C 165 230, 205 225, 215 200 C 245 205, 265 175, 250 150 C 270 130, 255 95, 230 90 C 225 65, 185 55, 165 70 C 155 62, 145 64, 140 70 Z" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+          <!-- gears -->
+          <g>
+            <circle cx="135" cy="120" r="22" fill="#c4b5fd" stroke="#7c3aed" stroke-width="3"/>
+            <circle cx="135" cy="120" r="7" fill="#7c3aed"/>
+            <text x="135" y="100" text-anchor="middle" font-size="10.5" font-weight="800" fill="#6d28d9">LOSS #006</text>
+          </g>
+          <g>
+            <circle cx="200" cy="155" r="22" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+            <circle cx="200" cy="155" r="7" fill="#d97706"/>
+            <text x="200" y="135" text-anchor="middle" font-size="10.5" font-weight="800" fill="#b45309">ANCHOR #004</text>
+          </g>
+          <g>
+            <circle cx="165" cy="195" r="20" fill="#a7f3d0" stroke="#059669" stroke-width="3"/>
+            <circle cx="165" cy="195" r="6" fill="#059669"/>
+            <text x="165" y="230" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">HALO #007</text>
+          </g>
+          <!-- output -->
+          <line x1="262" y1="140" x2="330" y2="140" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr11f)"/>
+          <defs>
+            <marker id="arr11f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <rect x="335" y="110" width="75" height="60" rx="10" fill="#fff1f2" stroke="#fb7185" stroke-width="2.5"/>
+          <text x="372" y="135" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">"TUDUH</text>
+          <text x="372" y="152" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">DULUAN"</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Perhitungan payoff yang "rasional" sering sudah terkontaminasi oleh <b>tiga bias emosional</b>. Dilema napi bukan cuma soal matematika — ia juga soal psikologi.</p>
+      </div>
+      <div class="quote" style="--accent:#f59e0b; background:#fffbeb; border-color:#fbbf24; font-size:16px; padding:10px 16px;">“Strategi terbaik selalu ditulis ulang oleh emosi pemainnya.”</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#10b981">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Empat Cara Mengubah Struktur Permainan</h2>
+    <div class="sub">Keluar dari dilema bukan soal "jadi orang baik" — melainkan mengubah aturan mainnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Siklus Anti-Dilema</div>
+        <svg width="100%" viewBox="0 0 620 380">
+          <defs>
+            <marker id="arr11g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/>
+            </marker>
+          </defs>
+          <path d="M310 60 C 430 60, 510 110, 520 150" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr11g)"/>
+          <path d="M520 230 C 510 270, 430 320, 310 320" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr11g)"/>
+          <path d="M310 320 C 190 320, 110 270, 100 230" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr11g)"/>
+          <path d="M100 150 C 110 110, 190 60, 310 60" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr11g)"/>
+          <g>
+            <rect x="205" y="20" width="210" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="41" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">1 · GANDAKAN GAME-NYA</text>
+            <text x="310" y="60" text-anchor="middle" font-size="11.5" fill="#115e59">jadikan berulang</text>
+          </g>
+          <g>
+            <rect x="440" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="525" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">2 · BANGUN REPUTASI</text>
+            <text x="525" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">nama = aset</text>
+          </g>
+          <g>
+            <rect x="205" y="308" width="210" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="329" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">3 · TAMBAHKAN KONTRAK</text>
+            <text x="310" y="348" text-anchor="middle" font-size="11.5" fill="#115e59">sanksi &amp; komitmen</text>
+          </g>
+          <g>
+            <rect x="15" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="100" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">4 · KOMUNIKASI TERBUKA</text>
+            <text x="100" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">hilangkan ketidakpastian</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">1 · Jadikan permainan berulang</h3>
+        <p style="font-size:15px;">Dilema paling beracun saat <b>sekali-main</b>. Kerja sama hampir selalu muncul saat kedua pihak tahu akan bertemu lagi. Struktur bisnis jangka panjang = alat anti-dilema alami.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">2 · Bangun dan rawat reputasi</h3>
+        <p style="font-size:15px;">Tit-for-Tat menang karena <b>terlihat</b>: lawan tahu kamu membalas, tapi juga memaafkan. Reputasi "tegas tapi fair" mengubah payoff permainan untuk lawanmu.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">3 · Pasang kontrak &amp; sanksi</h3>
+        <p style="font-size:15px;">Perjanjian tertulis, escrow, hukum, denda — semuanya mengubah payoff dari (0,10) menjadi sesuatu yang tidak menguntungkan pengkhianat. Dilema <b>dirancang ulang</b>, bukan ditaklukkan oleh niat baik.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">4 · Buka komunikasi sebisa mungkin</h3>
+        <p style="font-size:15px;">Penelitian menunjukkan bahkan <b>obrolan kecil</b> sebelum permainan menaikkan kerja sama dramatis. Kepercayaan lahir dari interaksi, bukan perhitungan.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor Dilema &amp; Latihan 5 Menit</h2>
+    <div class="sub">Menemukan satu "perang kecil" yang bisa diubah strukturnya.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f43f5e; padding:14px 20px;">
+        <h3>🚩 Alarm: Prisoner's Dilemma sedang berlangsung bila…</h3>
+        <ul class="list" style="--accent:#f43f5e; margin-top:8px;">
+          <li style="font-size:15.5px;">Ada frasa <b>"kalau aku tidak X duluan, dia pasti X"</b> — dan dia berpikir persis sama tentangmu.</li>
+          <li style="font-size:15.5px;">Kedua pihak sama-sama makin <b>ngeluarin biaya</b> (harga, waktu, emosi) tanpa ada yang "menang".</li>
+          <li style="font-size:15.5px;">Hasil terbaik bersama <b>jelas terlihat</b> — tapi terasa mustahil dicapai karena saling curiga.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #10b981; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Ganti <i>"bagaimana aku menang"</i> menjadi <b>"bagaimana kami berdua keluar dari (5,5) ke (1,1)?"</b> — itu pertanyaan yang benar-benar mengubah hasil.</p>
+      </div>
+      <div class="quote" style="--accent:#f43f5e; background:#fff1f2; border-color:#fb7185;">“Musuh paling mahal bukan lawanmu — melainkan struktur permainan yang membuat kalian berdua rugi.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pikirkan satu hubungan/konflik kecil (rekan kerja, saudara, kompetitor), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#0e7490;">
+          <li style="font-size:15.5px;"><b>1.</b> Apa "serangan pertamaku" yang diam-diam aku persiapkan karena takut diserang?</li>
+          <li style="font-size:15.5px;"><b>2.</b> Bagaimana hasil (1,1) terlihat dalam konflik ini? Apa satu langkah konkret yang membuatnya lebih mungkin?</li>
+          <li style="font-size:15.5px;"><b>3.</b> Apa yang bisa kujadikan "kontrak" mini: janji tertulis, tenggat jelas, atau pihak ketiga yang memantau?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> tahan diri untuk <b>tidak membalas</b> satu provokasi kecil hari ini — dan lihat apa yang terjadi besok. Itu putaran pertama Tit-for-Tat yang kamu menangkan.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #011 · Prisoner's Dilemma</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #082f3f 0%, #155e75 55%, #0e7490 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#67e8f9; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #011</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Prisoner's Dilemma — Lima Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(103,232,249,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#67e8f9; font-weight:800; font-size:15px; margin-bottom:6px;">① Struktur menentukan perilaku</div>
+        <div style="color:#cffafe; font-size:14.5px; line-height:1.45;">Dua orang rasional yang tidak bisa berkomunikasi akan "rasional" menuju hasil (5,5) — lebih buruk dari (1,1) yang bisa dicapai dengan saling percaya.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(103,232,249,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#67e8f9; font-weight:800; font-size:15px; margin-bottom:6px;">② Bukan soal orang jahat</div>
+        <div style="color:#cffafe; font-size:14.5px; line-height:1.45;">Perang harga, lomba iklan, doping — semuanya dilakukan pihak-pihak yang menghitung dengan benar untuk dirinya sendiri.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(103,232,249,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#67e8f9; font-weight:800; font-size:15px; margin-bottom:6px;">③ Loss aversion adalah pemain tersembunyi</div>
+        <div style="color:#cffafe; font-size:14.5px; line-height:1.45;">Ketakutan jadi korban (10 tahun) dibesar-besahkan 2× — membuat diam terasa seperti kebodohan.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(103,232,249,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#67e8f9; font-weight:800; font-size:15px; margin-bottom:6px;">④ Game berulang mengubah segalanya</div>
+        <div style="color:#cffafe; font-size:14.5px; line-height:1.45;">Tit-for-Tat menang Axelrod: mulai baik, balas serangan, maafkan cepat, jadilah terbaca.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(103,232,249,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#67e8f9; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Keluar = ubah struktur, bukan niat</div>
+        <div style="color:#cffafe; font-size:14.5px; line-height:1.45;">Game berulang, reputasi, kontrak, komunikasi — empat tuas yang mengubah payoff permainan.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#0e7490; border:1px solid #67e8f9; border-radius:14px; padding:16px 18px;">
+        <div style="color:#a5f3fc; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #012 Nash Equilibrium</div>
+        <div style="color:#cffafe; font-size:14.5px; line-height:1.45;">Titik di mana tidak ada yang mau berubah sendirian — dan kenapa "stabil" tidak selalu berarti "baik".</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#94a3b8;">
+    <span>Daily Wisdom #011 · Prisoner's Dilemma</span>
+    <span style="color:#67e8f9; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>

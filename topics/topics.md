@@ -12,7 +12,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 007 — Halo Effect & first impression *(done)*
 - [x] 008 — Impostor Syndrome *(done)*
 - [ ] 009 — FOMO dan psikologi kelangkaan (scarcity)
-- [ ] 010 — Paradox of Choice: kenapa pilihan banyak bikin lumpuh
+- [x] 010 — Paradox of Choice: kenapa pilihan banyak bikin lumpuh *(done)*
 
 ## Game Theory
 - [ ] 011 — Prisoner's Dilemma: kenapa kerja sama itu sulit
