@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #012 — Nash Equilibrium</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #1c1917 0%, #44403c 55%, #78716c 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:80px; top:85px; opacity:.95" width="420" height="290" viewBox="0 0 420 290" fill="none">
+      <!-- bowl -->
+      <path d="M60 120 C80 220, 340 220, 360 120 Z" fill="#292524" stroke="#fbbf24" stroke-width="5"/>
+      <!-- equilibrium point -->
+      <circle cx="210" cy="115" r="14" fill="#fbbf24"/>
+      <line x1="210" y1="129" x2="210" y2="150" stroke="#fbbf24" stroke-width="4"/>
+      <text x="210" y="176" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a">TITIK STABIL</text>
+      <!-- deviation arrows -->
+      <path d="M140 75 C 155 60, 175 62, 188 92" stroke="#f87171" stroke-width="4" stroke-dasharray="6 5" marker-end="url(#arr12c)"/>
+      <path d="M280 75 C 265 60, 245 62, 232 92" stroke="#f87171" stroke-width="4" stroke-dasharray="6 5" marker-end="url(#arr12c)"/>
+      <defs>
+        <marker id="arr12c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#f87171"/>
+        </marker>
+      </defs>
+      <text x="128" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">penyimpangan</text>
+      <text x="292" y="62" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fca5a5">penyimpangan</text>
+      <text x="210" y="262" text-anchor="middle" font-size="13" fill="#d6d3d1" font-weight="600">keduanya kembali ke titik yang sama</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#fbbf24; font-weight:700;">DAILY WISDOM · EDISI #012 · GAME THEORY</div>
+    <h1 style="font-size:64px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:720px;">
+      Nash<br>Equilibrium
+    </h1>
+    <p style="font-size:25px; color:#e7e5e4; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Titik di mana <i>tidak ada yang mau berubah sendirian</i> — dan kenapa
+      "stabil" tidak selalu berarti "baik".
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(52,211,153,.14); border:1px solid #34d399; color:#a7f3d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+      <span style="background:rgba(96,165,250,.14); border:1px solid #60a5fa; color:#bfdbfe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Ekonomi &amp; Bisnis</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#a8a29e;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#fbbf24; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#78716c">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Apa itu Nash Equilibrium?</h2>
+    <div class="sub">Konsep inti game theory dari matematikawan <b>John Forbes Nash Jr. (1950)</b> — yang diabadikan film <i>A Beautiful Mind</i>.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead">Suatu situasi disebut <b>Nash Equilibrium</b> ketika setiap pemain sudah memilih strategi terbaiknya <b>dengan asumsi strategi orang lain tetap</b> — dan tidak ada satu pun yang diuntungkan dengan berubah <b>sendirian</b>.</p>
+      <p>Berbeda dengan "solusi optimal", konsep ini menjawab pertanyaan yang lebih realistis: <i>"kalau semua orang bereaksi terhadap orang lain, di mana kita akan menetap?"</i> Jawabannya: di titik di mana <b>deviasi satu orang tidak membayar</b>.</p>
+      <p>Nash membuktikan sesuatu yang mengejutkan: <b>setiap</b> permainan dengan pemain dan strategi terbatas <b>pasti punya</b> setidaknya satu titik kesetimbangan ini (kadang harus lewat strategi campuran). Itulah yang membuat konsep ini fondasi seluruh ekonomi modern.</p>
+      <div class="quote" style="--accent:#78716c; background:#f5f5f4; border-color:#a8a29e;">“Equilibrium = tidak ada yang bisa memperbaiki posisinya dengan bergerak sendirian.”
+        <span class="who">— Definisi satu kalimat John Nash</span>
+      </div>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:10px;">Analogi: Bola di Dasar Mangkuk</div>
+        <svg width="100%" viewBox="0 0 380 240">
+          <!-- landscape -->
+          <path d="M30 60 Q120 90 190 150 Q260 90 350 60" fill="none" stroke="#d6d3d1" stroke-width="3"/>
+          <path d="M190 150 Q200 170 190 190 Q180 170 190 150" fill="#fbbf24"/>
+          <circle cx="190" cy="147" r="11" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+          <text x="190" y="215" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">kedudukan terendah = equilibrium</text>
+          <!-- displaced balls -->
+          <circle cx="100" cy="76" r="8" fill="#fca5a5"/>
+          <path d="M100 84 Q140 110 180 138" stroke="#f87171" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#arr12d)"/>
+          <circle cx="280" cy="76" r="8" fill="#fca5a5"/>
+          <path d="M280 84 Q240 110 200 138" stroke="#f87171" stroke-width="3" stroke-dasharray="5 5" marker-end="url(#arr12d)"/>
+          <defs>
+            <marker id="arr12d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#f87171"/>
+            </marker>
+          </defs>
+          <text x="100" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">dorong ke kiri</text>
+          <text x="280" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">dorong ke kanan</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Apa pun arah gangguannya, sistem <b>kembali ke titik yang sama</b>. Itulah kenapa equilibrium disebut "stabil" — bukan karena baik, tapi karena <b>ada gaya yang menahannya di sana</b>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : CONTOH 1 ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Contoh 1</span>
+    <h2>Konvensi: Kenapa Kita Semua Sepakat</h2>
+    <div class="sub">Nash equilibrium paling sederhana ada di mana-mana — bahkan di jalan raya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Di Indonesia semua kendaraan berjalan di <b>kiri</b>, di Jepang juga. Di Amerika, <b>kanan</b>. Tidak ada yang secara alami "lebih benar" — yang penting: <b>semua orang sepakat</b>.</p>
+      <ul class="list" style="--accent:#0e7490;">
+        <li>Kalau semua orang memilih kiri, kamu paling untung juga memilih <b>kiri</b> — menyimpang sendirian = tabrakan.</li>
+        <li>Ada <b>dua</b> equilibrium (kiri-kiri dan kanan-kan), dan negara "terjebak" di salah satunya — yang pertama terbentuk, menang.</li>
+        <li>Pelajaran: equilibrium bisa murni <b>kebetulan sejarah</b> — dan tetap stabil selama berabad-abad.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Contoh lain: zona waktu, standar USB-C vs lightning, format QWERTY (bukan susunan keyboard tercepat, tapi yang pertama populer), platform sosial media yang semua temanmu pakai.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Dua Equilibrium, Dua Hasil</div>
+        <svg width="100%" viewBox="0 0 460 260">
+          <!-- left equilibrium -->
+          <rect x="25" y="30" width="190" height="185" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="3"/>
+          <text x="120" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#155e75">EQUILIBRIUM A</text>
+          <g>
+            <rect x="50" y="80" width="55" height="40" rx="8" fill="#a5f3fc"/>
+            <rect x="135" y="80" width="55" height="40" rx="8" fill="#a5f3fc"/>
+            <text x="77" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#155e75">KIRI</text>
+            <text x="162" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#155e75">KIRI</text>
+          </g>
+          <text x="120" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">aman, lancar ✓</text>
+          <text x="120" y="190" text-anchor="middle" font-size="11.5" fill="#64748b">stabil: menyimpang = rugi</text>
+          <!-- right equilibrium -->
+          <rect x="245" y="30" width="190" height="185" rx="14" fill="#ecfeff" stroke="#67e8f9" stroke-width="3"/>
+          <text x="340" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="#155e75">EQUILIBRIUM B</text>
+          <g>
+            <rect x="270" y="80" width="55" height="40" rx="8" fill="#a5f3fc"/>
+            <rect x="355" y="80" width="55" height="40" rx="8" fill="#a5f3fc"/>
+            <text x="297" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#155e75">KANAN</text>
+            <text x="382" y="105" text-anchor="middle" font-size="11" font-weight="800" fill="#155e75">KANAN</text>
+          </g>
+          <text x="340" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">aman, lancar ✓</text>
+          <text x="340" y="190" text-anchor="middle" font-size="11.5" fill="#64748b">sama stabilnya!</text>
+          <!-- middle unstable -->
+          <rect x="25" y="230" width="410" height="1" fill="none"/>
+        </svg>
+        <p style="font-size:15px; margin-top:4px;">Kotak merah yang hilang: <b>KIRI vs KANAN</b> — kacau total. Karena itu tidak ada yang berani menyimpang sendirian — dan dua-duanya jadi stabil.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : NASH ≠ OPTIMAL ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Stabil ≠ Baik: Equilibrium Bisa Payah</h2>
+    <div class="sub">Ini kesalahpahaman paling umum — dan hubungannya langsung dengan edisi #011.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Ingat Prisoner's Dilemma? Hasil <b>(5,5)</b> — dua-duanya menuduh — adalah <b>Nash Equilibrium</b>. Tidak ada yang mau diam sendirian, jadi situasinya stabil... dan buruk untuk keduanya.</p>
+      <p>Sementara hasil ideal <b>(1,1)</b> justru <b>bukan</b> equilibrium: selalu ada godaan untuk menyimpang demi kebebasan. Karena itu (1,1) butuh <b>kepercayaan, kontrak, atau permainan berulang</b> untuk bertahan — tidak stabil dengan sendirinya.</p>
+      <ul class="list" style="--accent:#f43f5e;">
+        <li><b>Nash equilibrium</b> menjawab: "di mana kita akan menetap?"</li>
+        <li><b>Pareto optimal</b> menjawab: "di mana kita seharusnya berada?"</li>
+        <li>Keduanya sering <b>tidak sama</b> — dan dunia nyata penuh contohnya.</li>
+      </ul>
+      <div class="callout">⚠️ <b>Kesimpulan berbahaya tapi penting:</b> kalau kamu menemukan diri "terjebak" dalam situasi yang tidak kamu sukai tapi tidak bisa keluar sendirian — kamu mungkin sedang berdiri tepat di sebuah Nash equilibrium.</div>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Dua Titik, Dua Jenis Stabilitas</div>
+        <svg width="100%" viewBox="0 0 440 270">
+          <!-- axes -->
+          <line x1="60" y1="230" x2="400" y2="230" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="60" y1="230" x2="60" y2="30" stroke="#94a3b8" stroke-width="2"/>
+          <text x="396" y="248" text-anchor="end" font-size="11.5" fill="#64748b" font-weight="600">kesejahteraan bersama →</text>
+          <text x="66" y="44" font-size="11.5" fill="#64748b" font-weight="600">stabilitas</text>
+          <!-- bad stable point -->
+          <circle cx="130" cy="180" r="12" fill="#f87171" stroke="#b91c1c" stroke-width="3"/>
+          <text x="130" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">NASH EQUILIBRIUM</text>
+          <text x="130" y="136" text-anchor="middle" font-size="11" fill="#b91c1c">stabil, tapi rendah</text>
+          <!-- good unstable point -->
+          <circle cx="330" cy="90" r="12" fill="#34d399" stroke="#059669" stroke-width="3" stroke-dasharray="5 4"/>
+          <text x="330" y="62" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">PARETO OPTIMAL</text>
+          <text x="330" y="46" text-anchor="middle" font-size="11" fill="#059669">bagus, tapi goyah</text>
+          <!-- arrow between -->
+          <line x1="145" y1="172" x2="315" y2="98" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arr12e)"/>
+          <defs>
+            <marker id="arr12e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <text x="250" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">butuh koordinasi semua pihak</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Memindahkan bola dari merah ke hijau <b>tidak bisa dilakukan seorang diri</b> — harus serentak. Itulah kenapa perubahan besar selalu sulit.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Di Dunia Nyata</span>
+    <h2>Di Mana Saja Nash Equilibrium Bersembunyi</h2>
+    <div class="sub">Begitu kamu tahu polanya, kamu akan melihatnya di mana-mana.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🏢 Perang harga yang mentok</h3>
+        <p style="font-size:14.5px;">Dua toko di satu jalan sama-sama potong harga sampai mentok di biaya produksi — tidak ada yang berani naikkan harga sendirian (pelanggan pindah). Stabil, tapi margin tipis untuk dua-duanya.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">⛽ Kartel OPEC (dan kegagalannya)</h3>
+        <p style="font-size:14.5px;">Kesepakatan pangkas produksi itu <b>upaya memindahkan equilibrium</b>. Gagal terus karena tiap anggota punya insentif menyimpang diam-diam — menjual lebih banyak saat harga tinggi.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">📱 Negara platform: iOS vs Android</h3>
+        <p style="font-size:14.5px;">Semua pengembang ada di dua-duanya; semua pengguna punya alasan bertahan. Dua equilibrium yang stabil — bukan karena terbaik, tapi karena <b>menyimpang sendirian tidak masuk akal</b>.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🐟 Lelang ikan di pasar (setiap pagi)</h3>
+        <p style="font-size:14.5px;">Pembeli saling membaca: "kalau aku bid X, dia bid X+1?" Harga akhir = titik di mana tidak ada yang mau naikkan — equilibrium harian tanpa kesepakatan formal.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Peta Equilibrium Sehari-hari</div>
+        <svg width="100%" viewBox="0 0 440 265">
+          <!-- nodes and links -->
+          <g>
+            <rect x="148" y="20" width="144" height="42" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.5"/>
+            <text x="220" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">NASH EQUILIBRIUM</text>
+            <line x1="160" y1="41" x2="110" y2="110" stroke="#c4b5fd" stroke-width="2.5"/>
+            <line x1="220" y1="62" x2="220" y2="110" stroke="#c4b5fd" stroke-width="2.5"/>
+            <line x1="280" y1="41" x2="330" y2="110" stroke="#c4b5fd" stroke-width="2.5"/>
+            <rect x="45" y="110" width="130" height="40" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+            <text x="110" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">perang harga</text>
+            <rect x="180" y="110" width="85" height="40" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+            <text x="222" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">kartel</text>
+            <rect x="270" y="110" width="130" height="40" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+            <text x="335" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">standar teknologi</text>
+            <rect x="100" y="175" width="115" height="40" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+            <text x="157" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">lampu lalu lintas</text>
+            <rect x="235" y="175" width="115" height="40" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="2"/>
+            <text x="292" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#6d28d9">gaji &amp; negosiasi</text>
+            <line x1="110" y1="150" x2="145" y2="175" stroke="#c4b5fd" stroke-width="2.5"/>
+            <line x1="335" y1="150" x2="300" y2="175" stroke="#c4b5fd" stroke-width="2.5"/>
+          </g>
+          <text x="220" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">satu konsep kecil menjelaskan ribuan perilaku kolektif</text>
+        </svg>
+      </div>
+      <div class="callout">💡 <b>Refleks baru:</b> kalau suatu situasi jelek tapi berlangsung lama dan sulit diubah — jangan tanya "kenapa orangnya bodoh?" Tanyakan: <b>"insentif struktur apa yang menahannya di situ?"</b></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Nash Equilibrium: Kaca Pembesar Edisi Sebelumnya</h2>
+    <div class="sub">Konsep ini menjahit hampir semua edisi Game Theory dan psikologi yang sudah kamu pelajari.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #0e7490; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Prisoner's Dilemma (#011)</h3>
+        <p style="font-size:14.5px;">Hasil (5,5) = Nash equilibrium (stabil, buruk). Hasil (1,1) = <b>bukan</b> equilibrium (bagus, goyah). Tit-for-Tat (#014) menang karena mengubah permainan sekali-jadi menjadi <b>berulang</b> — menggeser equilibrium ke kerja sama.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #e11d48; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Loss Aversion (#006) &amp; Sunk Cost (#003)</h3>
+        <p style="font-size:14.5px;">Kenapa orang bertahan di equilibrium buruk? Karena berubah = <b>rugi pasti di mata</b>, bertahan = rugi samar di masa depan. Biaya yang sudah keluar membuat "stagnasi" terasa lebih aman dari kenyataannya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #8b5cf6; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Zero-Sum vs Positive-Sum (teaser #013)</h3>
+        <p style="font-size:14.5px;">Di permainan zero-sum (catur, poker), setiap equilibrium adalah "hindari kalah". Di positive-sum (bisnis, hubungan), equilibrium terbaik justru yang <b>saling menguntungkan</b> — besok kita bedah bedanya.</p>
+      </div>
+      <div class="callout">⚠️ <b>Satu kesadaran menyakitkan:</b> "semua orang melakukannya" sering bukan pembenaran — melainkan <b>deskripsi akurat</b> sebuah equilibrium. Pertanyaan benar: bagaimana menggeser strukturnya?</div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Mengapa Perubahan Besar Butuh Semua Orang</div>
+        <svg width="100%" viewBox="0 0 420 285">
+          <!-- grid of people -->
+          <g font-size="10" fill="#64748b">
+            <!-- row 1: all blue (old equilibrium) -->
+            <g fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5">
+              <circle cx="60" cy="60" r="15"/><circle cx="120" cy="60" r="15"/><circle cx="180" cy="60" r="15"/><circle cx="240" cy="60" r="15"/><circle cx="300" cy="60" r="15"/><circle cx="360" cy="60" r="15"/>
+            </g>
+            <text x="60" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">A</text>
+            <text x="120" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">B</text>
+            <text x="180" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">C</text>
+            <text x="240" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">D</text>
+            <text x="300" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">E</text>
+            <text x="360" y="64" text-anchor="middle" font-size="9" font-weight="700" fill="#1e40af">F</text>
+            <!-- row 2: one deviates, gets punished -->
+            <g fill="#93c5fd" stroke="#3b82f6" stroke-width="1.5">
+              <circle cx="60" cy="130" r="15"/><circle cx="120" cy="130" r="15"/><circle cx="240" cy="130" r="15"/><circle cx="300" cy="130" r="15"/><circle cx="360" cy="130" r="15"/>
+            </g>
+            <circle cx="180" cy="130" r="15" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+            <text x="180" y="134" text-anchor="middle" font-size="9" font-weight="800" fill="#7f1d1d">RUGI</text>
+            <line x1="180" y1="112" x2="180" y2="80" stroke="#f87171" stroke-width="2.5" marker-end="url(#arr12f)"/>
+            <defs>
+              <marker id="arr12f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#f87171"/>
+              </marker>
+            </defs>
+            <text x="210" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">yang berubah SENDIRIAN: kena risiko duluan</text>
+            <!-- row 3: all move together -->
+            <g fill="#86efac" stroke="#22c55e" stroke-width="1.5">
+              <circle cx="60" cy="225" r="15"/><circle cx="120" cy="225" r="15"/><circle cx="180" cy="225" r="15"/><circle cx="240" cy="225" r="15"/><circle cx="300" cy="225" r="15"/><circle cx="360" cy="225" r="15"/>
+            </g>
+            <text x="60" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">A</text>
+            <text x="120" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">B</text>
+            <text x="180" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">C</text>
+            <text x="240" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">D</text>
+            <text x="300" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">E</text>
+            <text x="360" y="229" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">F</text>
+            <line x1="90" y1="200" x2="90" y2="152" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr12g)"/>
+            <line x1="210" y1="200" x2="210" y2="152" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr12g)"/>
+            <line x1="330" y1="200" x2="330" y2="152" stroke="#22c55e" stroke-width="2.5" marker-end="url(#arr12g)"/>
+            <defs>
+              <marker id="arr12g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#22c55e"/>
+              </marker>
+            </defs>
+            <text x="210" y="262" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">yang berubah BERSAMA: equilibrium baru tercapai</text>
+          </g>
+        </svg>
+      </div>
+      <div class="quote" style="--accent:#f59e0b; background:#fffbeb; border-color:#fbbf24; font-size:16px; padding:10px 16px;">“Jangan melawan equilibrium sendirian. Pindahkan permainannya, atau pindahkan orangnya — lalu equilibrium ikut bergeser.”</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : CONTOH KHUSUS ================= -->
+<section class="slide" style="--accent:#0ea5e9">
+  <header>
+    <span class="tag">Contoh Lanjutan</span>
+    <h2>Gunung Batu, Gunting, Kertas: Equilibrium yang Tidak Kelihatan</h2>
+    <div class="sub">Tidak semua equilibrium berupa satu pilihan "tetap" — kadang ia berupa pola acak yang stabil.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Coba tebak: apa Nash equilibrium di Batu-Gunting-Kertas? <b>Tidak ada</b> pilihan tunggal yang stabil — karena selalu ada lawan yang bisa mengalahkanmu jika kamu "tetap".</p>
+      <p>Solusi equilibrium-nya justru <b>strategi campuran</b>: mainkan ketiganya <b>acak dengan peluang 1/3 masing-masing</b>. Kalau lawan tahu kamu acak, dia tidak bisa mengexploit apa pun — tidak ada yang mau berubah dari strategi itu. Itulah equilibrium — meskipun hasilnya imbang terus.</p>
+      <ul class="list" style="--accent:#0ea5e9;">
+        <li>Pelajaran 1: kadang equilibrium terlihat seperti <b>keacakan yang disengaja</b>.</li>
+        <li>Pelajaran 2: di tenis, penendang penalti, bahkan strategi militer — campuran acak sering jadi equilibrium terbaik.</li>
+        <li>Pelajaran 3: kalau kamu selalu "ditebak" lawan, kemungkinan kamu terlalu <b>terprediksi</b> — bukan kurang pintar.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Strategi Campuran: Titik Di Mana Tidak Ada yang Bisa Dieksploit</div>
+        <svg width="100%" viewBox="0 0 460 275">
+          <!-- pie chart -->
+          <g transform="translate(130,140)">
+            <path d="M0 0 L0 -85 A85 85 0 0 1 73.6 42.5 Z" fill="#fbbf24"/>
+            <path d="M0 0 L73.6 42.5 A85 85 0 0 1 -73.6 42.5 Z" fill="#38bdf8"/>
+            <path d="M0 0 L-73.6 42.5 A85 85 0 0 1 0 -85 Z" fill="#a78bfa"/>
+            <text x="30" y="-42" font-size="12" font-weight="800" fill="#92400e">BATU</text>
+            <text x="8" y="72" font-size="12" font-weight="800" fill="#075985">GUNTING</text>
+            <text x="-85" y="-38" font-size="12" font-weight="800" fill="#5b21b6">KERTAS</text>
+          </g>
+          <!-- labels -->
+          <g font-size="12" fill="#475569" font-weight="700">
+            <text x="290" y="90">Batu 1/3</text>
+            <text x="290" y="125">Gunting 1/3</text>
+            <text x="290" y="160">Kertas 1/3</text>
+          </g>
+          <rect x="265" y="76" width="14" height="14" fill="#fbbf24" rx="3"/>
+          <rect x="265" y="111" width="14" height="14" fill="#38bdf8" rx="3"/>
+          <rect x="265" y="146" width="14" height="14" fill="#a78bfa" rx="3"/>
+          <text x="290" y="190" font-size="12" fill="#475569" font-weight="700">= serba acak</text>
+          <text x="230" y="252" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">kalau kamu acak murni, tidak ada strategi lawan yang bisa menang lawanmu</text>
+        </svg>
+        <div class="chart-note">John Nash membuktikan: strategi campuran seperti ini <b>selalu ada</b> di setiap permainan — itulah isi teorema yang membuatnya Nobel Ekonomi 1994.</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#10b981">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Empat Prosedur Membaca &amp; Memindahkan Equilibrium</h2>
+    <div class="sub">Keterampilan paling mahal dari game theory: melihat permainan di balik perilaku manusia.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Siklus Analisis Equilibrium</div>
+        <svg width="100%" viewBox="0 0 620 380">
+          <defs>
+            <marker id="arr12h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/>
+            </marker>
+          </defs>
+          <path d="M310 60 C 430 60, 510 110, 520 150" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr12h)"/>
+          <path d="M520 230 C 510 270, 430 320, 310 320" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr12h)"/>
+          <path d="M310 320 C 190 320, 110 270, 100 230" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr12h)"/>
+          <path d="M100 150 C 110 110, 190 60, 310 60" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr12h)"/>
+          <g>
+            <rect x="195" y="20" width="230" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="41" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">1 · IDENTIFIKASI PERMAINAN</text>
+            <text x="310" y="60" text-anchor="middle" font-size="11.5" fill="#115e59">pemain, strategi, payoff</text>
+          </g>
+          <g>
+            <rect x="440" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="525" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">2 · TEBAK EQUILIBRIUM</text>
+            <text x="525" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">di mana semua akan menetap?</text>
+          </g>
+          <g>
+            <rect x="195" y="308" width="230" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="329" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">3 · NILAI EQUILIBRIUM</text>
+            <text x="310" y="348" text-anchor="middle" font-size="11.5" fill="#115e59">bagus atau jebakan?</text>
+          </g>
+          <g>
+            <rect x="15" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="100" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">4 · GESER PAYOFF</text>
+            <text x="100" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">ubah aturan, bukan orang</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">1 · Sebutkan pemain, strategi, dan payoff</h3>
+        <p style="font-size:15px;">Sebelum menghakimi perilaku, tulis: siapa saja yang bermain, apa pilihan masing-masing, dan apa yang mereka dapat/khilaf dari tiap kombinasi. Kebanyakan konflik jadi jelas begitu payoff-nya disebutkan.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">2 · Prediksi di mana mereka akan menetap</h3>
+        <p style="font-size:15px;">Jangan tanya "apa yang seharusnya mereka lakukan" — tanya "apa yang akan stabil". Jawaban itu sering <b>menghancurkan harapanmu</b>... dan itu justru berguna.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">3 · Nilai equilibrium-nya secara terpisah</h3>
+        <p style="font-size:15px;">Stabil ≠ layak dipertahankan. Kalau equilibrium-nya buruk (PD hasil 5,5), akui — lalu jangan menghabiskan energi "menyadarkan" individu satu per satu.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">4 · Ubah payoff-nya, bukan orangnya</h3>
+        <p style="font-size:15px;">Kontrak, reputasi, insentif, sanksi, komunikasi — semua alat ini mengubah <b>struktur permainan</b> sehingga equilibrium yang baik menjadi yang stabil. Orang hampir tidak pernah berubah; <b>payoff mereka sering bisa</b>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor Equilibrium &amp; Latihan 5 Menit</h2>
+    <div class="sub">Menemukan satu "kebiasaan buruk kolektif" yang sebenarnya equilibrium yang bisa dipindahkan.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f43f5e; padding:14px 20px;">
+        <h3>🚩 Alarm: kamu menatap equilibrium bila…</h3>
+        <ul class="list" style="--accent:#f43f5e; margin-top:8px;">
+          <li style="font-size:15.5px;">Situasinya jelek, tapi berlangsung <b>lama</b> dan semua orang diam saja.</li>
+          <li style="font-size:15.5px;">Setiap orang bilang "saya mau berubah, tapi kalau saya sendirian, rugi".</li>
+          <li style="font-size:15.5px;">Solusi yang kamu usulkan gagal terus — karena menyerang <b>orangnya</b>, bukan <b>aturannya</b>.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #10b981; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Ganti <i>"kenapa mereka tidak berubah?"</i> menjadi <b>"insentif apa yang membuat berubah sendirian = rugi?"</b> — lalu rancang satu penggeser payoff: kontrak, hadiah, sanksi, atau transparansi.</p>
+      </div>
+      <div class="quote" style="--accent:#f43f5e; background:#fff1f2; border-color:#fb7185;">“Orang bereaksi terhadap insentif, bukan ajakan. Ubah insentifnya — perilakunya mengikuti.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Ambil satu situasi nyata yang mengganggu (di kantor, komunitas, atau rumah), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#0ea5e9;">
+          <li style="font-size:15.5px;"><b>1.</b> Siapa pemainnya, dan apa dua strategi utama masing-masing?</li>
+          <li style="font-size:15.5px;"><b>2.</b> Kalau semua memilih demi diri sendiri, di mana situasinya akan "menetap"? Apakah titik itu bagus?</li>
+          <li style="font-size:15.5px;"><b>3.</b> Satu alat apa yang bisa menggeser payoff (transparansi, kontrak, insentif, sanksi) supaya titik yang <b>bagus</b> jadi yang <b>stabil</b>?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> berhenti marah-marah pada satu perilaku kelompok yang menjengkelkan — dan tulis satu kalimat tentang <b>struktur</b> yang menahannya. Kamu akan merasa lebih tenang dan lebih berguna.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #012 · Nash Equilibrium</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #1c1917 0%, #44403c 55%, #78716c 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#fbbf24; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #012</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Nash Equilibrium — Lima Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(251,191,36,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fbbf24; font-weight:800; font-size:15px; margin-bottom:6px;">① Tidak ada yang mau berubah sendirian</div>
+        <div style="color:#e7e5e4; font-size:14.5px; line-height:1.45;">Itulah definisinya: titik di mana deviasi satu orang tidak membayar — sehingga semua "terkunci" pada posisi masing-masing.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(251,191,36,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fbbf24; font-weight:800; font-size:15px; margin-bottom:6px;">② Stabil ≠ baik</div>
+        <div style="color:#e7e5e4; font-size:14.5px; line-height:1.45;">Prisoner's Dilemma (5,5) adalah equilibrium yang buruk. (1,1) bagus tapi goyah — perlu kontrak, kepercayaan, atau permainan berulang.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(251,191,36,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fbbf24; font-weight:800; font-size:15px; margin-bottom:6px;">③ Bisa lebih dari satu</div>
+        <div style="color:#e7e5e4; font-size:14.5px; line-height:1.45;">Kiri vs kanan di jalan, iOS vs Android — equilibrium bisa murni kebetulan sejarah, dan tetap stabil selama berabad-abad.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(251,191,36,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fbbf24; font-weight:800; font-size:15px; margin-bottom:6px;">④ Kadang berupa "acak yang stabil"</div>
+        <div style="color:#e7e5e4; font-size:14.5px; line-height:1.45;">Batu-gunting-kertas: equilibrium-nya strategi campuran 1/3-1/3-1/3. Nash membuktikan setiap permainan punya titik semacam ini.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(251,191,36,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fbbf24; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Jangan lawan equilibrium — geser payoff</div>
+        <div style="color:#e7e5e4; font-size:14.5px; line-height:1.45;">Kontrak, reputasi, insentif, komunikasi: alat-alat ini mengubah struktur permainan sehingga yang baik menjadi yang stabil.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#78716c; border:1px solid #fbbf24; border-radius:14px; padding:16px 18px;">
+        <div style="color:#fde68a; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #013 Zero-Sum vs Positive-Sum</div>
+        <div style="color:#fafaf9; font-size:14.5px; line-height:1.45;">Kenapa "kalau kamu menang, aku kalah" adalah pola pikir yang mahal — dan kapan justru benar.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#a8a29e;">
+    <span>Daily Wisdom #012 · Nash Equilibrium</span>
+    <span style="color:#fbbf24; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>

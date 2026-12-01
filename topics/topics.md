@@ -15,7 +15,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 010 — Paradox of Choice: kenapa pilihan banyak bikin lumpuh *(done)*
 
 ## Game Theory
-- [ ] 011 — Prisoner's Dilemma: kenapa kerja sama itu sulit
+- [x] 011 — Prisoner's Dilemma: kenapa kerja sama itu sulit *(done)*
 - [ ] 012 — Nash Equilibrium: titik stabil dalam persaingan
 - [ ] 013 — Zero-Sum vs Positive-Sum Game
 - [ ] 014 — Tit-for-Tat: strategi terbaik untuk interaksi berulang
