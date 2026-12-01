@@ -16,7 +16,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 
 ## Game Theory
 - [x] 011 — Prisoner's Dilemma: kenapa kerja sama itu sulit *(done)*
-- [ ] 012 — Nash Equilibrium: titik stabil dalam persaingan
+- [x] 012 — Nash Equilibrium: titik stabil dalam persaingan *(done)*
 - [ ] 013 — Zero-Sum vs Positive-Sum Game
 - [ ] 014 — Tit-for-Tat: strategi terbaik untuk interaksi berulang
 - [ ] 015 — Chicken Game: siapa yang mundur duluan
