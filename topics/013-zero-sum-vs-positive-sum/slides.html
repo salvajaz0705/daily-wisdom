@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #013 — Zero-Sum vs Positive-Sum</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #365314 0%, #4d7c0f 55%, #65a30d 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:85px; opacity:.95" width="440" height="290" viewBox="0 0 440 290" fill="none">
+      <!-- fixed pie -->
+      <circle cx="130" cy="130" r="75" fill="#4d7c0f" stroke="#bef264" stroke-width="5"/>
+      <path d="M130 130 L130 55 A75 75 0 0 1 205 130 Z" fill="#d9f99d"/>
+      <path d="M130 130 L205 130 A75 75 0 0 1 130 205 Z" fill="#a3e635"/>
+      <path d="M130 130 L130 205 A75 75 0 0 1 55 130 Z" fill="#84cc16"/>
+      <text x="130" y="240" text-anchor="middle" font-size="13" fill="#d9f99d" font-weight="700">KUE TETAP (zero-sum)</text>
+      <!-- growing arrow -->
+      <path d="M225 135 L270 135" stroke="#bef264" stroke-width="4" marker-end="url(#arr13c)"/>
+      <defs>
+        <marker id="arr13c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#bef264"/>
+        </marker>
+      </defs>
+      <!-- bigger pie -->
+      <circle cx="345" cy="115" r="90" fill="#4d7c0f" stroke="#bef264" stroke-width="5"/>
+      <path d="M345 115 L345 25 A90 90 0 0 1 435 115 Z" fill="#d9f99d"/>
+      <path d="M345 115 L435 115 A90 90 0 0 1 345 205 Z" fill="#a3e635"/>
+      <path d="M345 115 L345 205 A90 90 0 0 1 255 115 Z" fill="#84cc16"/>
+      <text x="435" y="240" text-anchor="end" font-size="12.5" fill="#d9f99d" font-weight="700">KUE DIPERBESAR (positive-sum)</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#bef264; font-weight:700;">DAILY WISDOM · EDISI #013 · GAME THEORY</div>
+    <h1 style="font-size:62px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:700px;">
+      Zero-Sum vs<br>Positive-Sum
+    </h1>
+    <p style="font-size:25px; color:#d9f99d; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Kenapa pola pikir "kalau kamu menang, aku kalah" mahal harganya — dan
+      kapan <i>keduanya</i> bisa menang bersama.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(190,242,100,.14); border:1px solid #bef264; color:#d9f99d; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(96,165,250,.14); border:1px solid #60a5fa; color:#bfdbfe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Negosiasi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#84cc16;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#bef264; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#65a30d">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Tiga Cara "Menang" yang Berbeda</h2>
+    <div class="sub">Pertanyaan paling penting sebelum bermain: <b>seberapa besar kue yang bisa dibagi?</b></div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead"><b>Zero-sum</b>: total keuntungan selalu konstan. Kalau aku dapat +5, kamu pasti −5. Kemenanganmu = kekalahanku. Kue tidak bisa diperbesar — hanya bisa diperebutkan.</p>
+      <p><b>Positive-sum</b>: total bisa <b>bertambah</b> (+3 dan +4 = +7). Kerja sama, spesialisasi, dan pertukaran menciptakan nilai baru yang tidak ada sebelumnya. Kita berdua menang — dan kemenanganku tidak memaksumu kalah.</p>
+      <p><b>Negative-sum</b>: total <b>berkurang</b> (−2 dan −3 = −5). Perang, persaingan destruktif, balas dendam — kedua pihak merugi bersama. Inilah perangkap paling mahal dari semua permainan.</p>
+      <p style="font-size:16.5px; color:#475569;">Game theory bukan cuma tentang "cara menang" — melainkan pertama-tama <b>mengenali jenis permainan</b> yang kamu mainkan. Strategi yang brilian di zero-sum bisa menghancurkanmu di positive-sum, dan sebaliknya.</p>
+      <div class="quote" style="--accent:#65a30d; background:#f7fee7; border-color:#a3e635;">“Sebelum bertanya bagaimana menang, tanya dulu: permainan ini jenis apa?”</div>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Tiga Jenis Kue</div>
+        <svg width="100%" viewBox="0 0 380 260">
+          <!-- zero sum: fixed pie split -->
+          <rect x="15" y="35" width="110" height="155" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+          <text x="70" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">ZERO-SUM</text>
+          <path d="M45 145 L45 90 A45 45 0 0 1 90 145 Z" fill="#fca5a5"/>
+          <path d="M45 145 L90 145 A45 45 0 0 1 45 200 Z" fill="#fecdd3"/>
+          <text x="70" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">total: tetap</text>
+          <!-- positive sum: growing -->
+          <rect x="135" y="35" width="110" height="155" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="190" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">POSITIVE-SUM</text>
+          <path d="M165 150 L165 100 A50 50 0 0 1 215 150 Z" fill="#86efac"/>
+          <path d="M165 150 L215 150 A50 50 0 0 1 165 200 Z" fill="#bbf7d0"/>
+          <path d="M205 82 L205 66 M198 74 L212 74" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="190" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">total: bertambah</text>
+          <!-- negative sum: shrinking -->
+          <rect x="255" y="35" width="110" height="155" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+          <text x="310" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7c2d12">NEGATIVE-SUM</text>
+          <path d="M285 152 L285 100 A52 52 0 0 1 337 152 Z" fill="#fdba74" opacity=".45"/>
+          <path d="M285 152 L337 152 A52 52 0 0 1 285 204 Z" fill="#fed7aa" opacity=".45"/>
+          <path d="M295 88 L295 104 M288 96 L302 96" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="310" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">total: berkurang</text>
+          <text x="190" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">siapa memenangi apa, bergantung pada jenis kuenya</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Hampir semua konflik besar dimulai dengan salah baca jenis kue — <b>mengira fixed padahal bisa dibesarkan</b>, atau <b>mengira bisa dibesarkan padahal fixed</b>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : CONTOH KETIGA JENIS ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Contoh Klasik</span>
+    <h2>Satu Jenis Permainan, Tiga Dunia Berbeda</h2>
+    <div class="sub">Mengenali medanmu sebelum memilih strategi.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f87171; padding:12px 18px;">
+        <h3 style="font-size:16px;">🎲 Zero-sum: poker &amp; catur</h3>
+        <p style="font-size:14.5px;">Di poker, uang yang kamu menangkan <b>persis</b> = uang yang orang lain hilangkan. Di catur, setiap langkah yang baik untukmu = buruk untuk lawan. <b>Strategi: maksimalkan keunggulanmu, baca lawan, dan jangan ragu mengambil apa yang dia serahkan.</b></p>
+      </div>
+      <div class="card" style="border-left:6px solid #22c55e; padding:12px 18px;">
+        <h3 style="font-size:16px;">🤝 Positive-sum: perdagangan &amp; kemitraan</h3>
+        <p style="font-size:14.5px;">Kamu membeli kopi karena <b>lebih suka kopi</b> daripada uang Rp 30 ribu; penjual lebih suka uangnya. Dua-duanya "menang". Kemitraan kerja sama menciptakan nilai yang tidak mungkin dibuat sendirian. <b>Strategi: perbesar dulu, lalu bagi secara fair.</b></p>
+      </div>
+      <div class="card" style="border-left:6px solid #fb923c; padding:12px 18px;">
+        <h3 style="font-size:16px;">💥 Negative-sum: perang harga &amp; balas dendam</h3>
+        <p style="font-size:14.5px;">GoPay vs OVO bakar cashback, dua negara perang senjata, dua saudara saling gugat — masing-masing "menang" versi mereka sendiri, tapi <b>total yang dihasilkan lebih kecil dari yang dihancurkan</b>. Strategi terbaik: <b>tidak masuk sama sekali</b>.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Satu Dunia, Tiga Lapisan Permainan</div>
+        <svg width="100%" viewBox="0 0 420 275">
+          <!-- layered diagram -->
+          <rect x="60" y="25" width="300" height="60" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+          <text x="210" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#7f1d1d">LAPANGAN ZERO-SUM</text>
+          <text x="210" y="70" text-anchor="middle" font-size="11.5" fill="#b91c1c">poker · catur · trading harian</text>
+          <line x1="210" y1="85" x2="210" y2="108" stroke="#94a3b8" stroke-width="3"/>
+          <rect x="60" y="108" width="300" height="60" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="210" y="133" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d">LAPANGAN POSITIVE-SUM</text>
+          <text x="210" y="153" text-anchor="middle" font-size="11.5" fill="#16a34a">perdagangan · kemitraan · hubungan</text>
+          <line x1="210" y1="168" x2="210" y2="191" stroke="#94a3b8" stroke-width="3"/>
+          <rect x="60" y="191" width="300" height="60" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2.5"/>
+          <text x="210" y="216" text-anchor="middle" font-size="13" font-weight="800" fill="#7c2d12">LAPANGAN NEGATIVE-SUM</text>
+          <text x="210" y="236" text-anchor="middle" font-size="11.5" fill="#ea580c">perang harga · dendam · persaingan destruktif</text>
+          <text x="210" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">"pintar" di satu lapangan = bencana di lapangan lain</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Poker player hebat bisa menjadi pemain bisnis yang menyedihkan: di poker kamu <b>harus</b> menang dengan merugikan orang; di bisnis kamu harus <b>membantu</b> banyak orang untuk bisa menang.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : ZERO-SUM MINDSET ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Perangkap Mindset</span>
+    <h2>Ilusi "Kue Tetap" yang Membuatmu Menyesal</h2>
+    <div class="sub">Memperlakukan positive-sum sebagai zero-sum = membuang kemenangan gratis.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Ada penyakit bernama <b>zero-sum mindset</b>: otomatis berasumsi bahwa <b>untung orang lain = rugi bagiku</b>. Padahal dunia nyata hampir selalu positive-sum di jangka panjang.</p>
+      <ul class="list" style="--accent:#f43f5e;">
+        <li>Rekan kerja dipromosikan → merasa "kuotaku habis", padahal promosi menambah jaringan dan standar <b>tim</b>.</li>
+        <li>Kompetitor membesar → takut pasar sempit, padahal seringkali <b>market total justru membesar</b> (kopi spesialis membuat pasar kopi bertumbuh).</li>
+        <li>Pasangan mendapat lebih banyak di pernikahan → merasa "kalah", padahal <b>rumah tangga adalah kemitraan positive-sum</b>, bukan kompetisi.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Psikolog menyebutnya <b>fixed-pie bias</b>. Ia menutup kemungkinan kerja sama yang menguntungkanmu sendiri — dan membuatmu melihat musuh di mana seharusnya ada mitra.</p>
+      <div class="callout">⚠️ <b>Kaitan dengan bias sebelumnya:</b> zero-sum mindset berakar pada <b>loss aversion (#006)</b> — "kalau dia menang, aku merasa rugi" — dipadukan dengan <b>halo effect (#007)</b> yang membuatmu membaca setiap kontrast sebagai ancaman.</div>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:6px;">Zero-Sum Mindset vs Kenyataan</div>
+        <svg width="100%" viewBox="0 0 460 290">
+          <!-- left: assumed fixed pie -->
+          <rect x="20" y="30" width="200" height="200" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+          <text x="120" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">PIKIRANMU: KUE TETAP</text>
+          <circle cx="120" cy="130" r="55" fill="none" stroke="#fca5a5" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M120 130 L120 75 A55 55 0 0 1 175 130 Z" fill="#f87171"/>
+          <text x="135" y="105" font-size="11" font-weight="800" fill="#fff">DIA</text>
+          <path d="M120 130 L120 185 A55 55 0 0 1 65 130 Z" fill="#fecdd3"/>
+          <text x="95" y="163" font-size="11" font-weight="800" fill="#7f1d1d">AKU</text>
+          <text x="120" y="215" text-anchor="middle" font-size="11" fill="#b91c1c">"makna besar dia = makna kecil aku"</text>
+          <!-- right: reality growing -->
+          <rect x="240" y="30" width="200" height="200" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="340" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">KENYATAAN: KUE BERTUMBUH</text>
+          <circle cx="340" cy="118" r="38" fill="#86efac"/>
+          <circle cx="340" cy="143" r="62" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="340" y="114" text-anchor="middle" font-size="10.5" font-weight="800" fill="#14532d">DIA+AKU</text>
+          <text x="340" y="212" text-anchor="middle" font-size="11" fill="#16a34a">nilai baru dibuat bersama</text>
+        </svg>
+        <div class="chart-note">Zero-sum mindset membuatmu terus mempertahankan posisi "aku" vs "dia" — padahal banyak kemenangan terbaikmu hanya mungkin saat kamu <b>membantu</b> kemenangan orang lain.</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : POSITIVE-SUM ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Positive-Sum</span>
+    <h2>Cara Perbesar Kue (Sebelum Bagi)</h2>
+    <div class="sub">Strategi positive-sum yang benar: ciptakan nilai dulu, lalu bicara pembagian.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🧩 Spesialisasi &amp; pertukaran</h3>
+        <p style="font-size:14.5px;">Kamu jago coding, mitra jago jualan → bersama menciptakan produk yang tidak bisa dibuat sendirian. <b>Perdagangan</b> menciptakan kemenangan ganda karena setiap orang fokus pada kekuatan masing-masing.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🔍 Bagi informasi (bukan rahasia)</h3>
+        <p style="font-size:14.5px;">Berbagi data dan konteks memungkinkan mitra menemukan titik win-win yang tidak terlihat. Kerahasiaan ekstrem adalah tanda kamu <b>mengira zero-sum padahal positive</b> — dan itu merugikanmu sendiri.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🔗 Hubungan jangka panjang</h3>
+        <p style="font-size:14.5px;">Reputasi positive-sum menarik mitra yang berkualitas. Orang tidak mau bermain positive-sum dengan orang yang berulang kali mengkhianati — dan reputasi <b>itu</b> adalah aset terbesar (lihat #011 &amp; #014).</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🌱 Investasi, bukan akuisisi</h3>
+        <p style="font-size:14.5px;">Alih-alih merebut kue yang ada, tanam yang baru: pelatihan tim, infrastruktur, pasar baru. Kue dari investasi memungkinkan <b>keduanya</b> menang besar — bukan menang dari kekalahan orang.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Siklus Positive-Sum</div>
+        <svg width="88%" viewBox="0 0 400 275" style="display:block; margin:0 auto;">
+          <defs>
+            <marker id="arr13d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/>
+            </marker>
+          </defs>
+          <path d="M200 45 C 290 45, 335 85, 340 130" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arr13d)"/>
+          <path d="M340 160 C 335 205, 290 240, 200 245" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arr13d)"/>
+          <path d="M200 245 C 110 240, 65 205, 60 160" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arr13d)"/>
+          <path d="M60 130 C 65 85, 110 45, 200 45" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arr13d)"/>
+          <g>
+            <rect x="120" y="25" width="160" height="42" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="200" y="51" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">1 · PERBESAR NILAI</text>
+            <rect x="280" y="118" width="110" height="42" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="335" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">2 · BAGI FAIR</text>
+            <rect x="120" y="212" width="160" height="42" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="200" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">3 · REPUTASI ↑</text>
+            <rect x="10" y="118" width="110" height="42" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="65" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">4 · MITRA ↑</text>
+          </g>
+        </svg>
+        <p style="font-size:15px; margin-top:4px;">Positive-sum bukan "baik hati" — itu <b>strategi jangka panjang</b> yang menghasilkan mitra dan kesempatan yang tidak bisa dibeli kemenangan zero-sum.</p>
+      </div>
+      <div class="callout">💡 <b>Refleks baru:</b> sebelum "aku harus menang" — tanya: berapa besar total yang bisa diciptakan, dan berapa bagian yang fair?</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Di Dunia Nyata</span>
+    <h2>Trading, Bisnis, dan Pernikahan: Tiga Arena</h2>
+    <div class="sub">Tempat di mana salah baca jenis permainan paling mahal harganya.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">📈 Trading harian (zero/negative-sum)</h3>
+        <p style="font-size:14.5px;">Dalam jangka pendek, setiap kemenanganmu di pasar saham = kekalahan pemain lain <b>setelah</b> biaya transaksi — itu negative-sum. Karena itu <b>trading aktif adalah permainan paling sulit</b>: kamu tidak bisa "menciptakan" nilai, hanya bisa "mengambil" dari yang lain. (Nuansa: pasar jangka panjang menciptakan nilai — tapi trader harian tidak ikut menciptakannya.)</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🤝 Kemitraan bisnis (positive-sum)</h3>
+        <p style="font-size:14.5px;">Supplier berkualitas naik, kamu dapat produk lebih baik, konsumen dapat layanan lebih baik, supplier dapat pelanggan setia. <b>Siapa pun yang bertahan di bisnis positive-sum membangun aset yang tidak bisa dibangun sendirian</b>.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">💍 Hubungan (positive-sum, tapi sering disalahartikan)</h3>
+        <p style="font-size:14.5px;">Ketika "siapa yang lebih benar" jadi topik utama — kamu sudah mengubahnya jadi zero-sum, dan kalian berdua kalah. Rumah tangga terbaik <b>memperbesar kue</b>: energi, waktu, kesehatan mental, pertumbuhan bersama — lalu membaginya tanpa skor.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Salah Baca Jenis = Harga Mahal</div>
+        <svg width="88%" viewBox="0 0 420 275" style="display:block; margin:0 auto;">
+          <!-- two panels -->
+          <rect x="25" y="25" width="180" height="190" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="115" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">POSITIVE-SUM DIPERMAINKAN</text>
+          <text x="115" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">SEBAGAI ZERO-SUM</text>
+          <path d="M80 130 L115 105 M115 105 L115 160" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="115" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">kerja sama dibuang,</text>
+          <text x="115" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">saling curiga menang</text>
+          <rect x="215" y="25" width="180" height="190" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+          <text x="305" y="52" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">ZERO-SUM DIPERMAINKAN</text>
+          <text x="305" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">SEBAGAI POSITIVE-SUM</text>
+          <path d="M270 130 L340 130 M305 105 L305 160" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="305" y="200" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">"harmoni" dipaksakan,</text>
+          <text x="305" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">kerugian disembunyikan</text>
+          <text x="210" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">dua-duanya salah — tapi yang pertama lebih umum</text>
+        </svg>
+        <p style="font-size:15px; margin-top:4px;">Kesalahan <b>kiri</b> (memainkan positive-sum seperti zero-sum) jauh lebih umum — dan lebih merugikan — karena ia <b>menolak kemenangan gratis</b> yang sudah menunggu.</p>
+      </div>
+      <div class="callout">💡 <b>Aturan cepat:</b> merasa "harus mengalahkan" seseorang? Tanya: benar-benar zero-sum, atau otakku yang membesar-besarkan ancamannya?</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : KONEKSI ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Zero-Sum vs Positive-Sum: Melengkapi Puzzle</h2>
+    <div class="sub">Konsep ini memberikan peta untuk edisi #011, #012, dan semua bias psikologi sebelumnya.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #0e7490; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Prisoner's Dilemma (#011)</h3>
+        <p style="font-size:14.5px;">PD terlihat seperti zero-sum (kalau aku bebas, kamu dipenjara 10 tahun) — tapi sebenarnya <b>negative-sum</b> saat (5,5) dan <b>positive-sum</b> saat (1,1). Solusinya bukan "siapa menang", melainkan <b>mengubah payoff ke positive-sum</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #78716c; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Nash Equilibrium (#012)</h3>
+        <p style="font-size:14.5px;">Titik stabil dalam zero-sum = "saling menghalangi". Titik stabil dalam positive-sum = <b>saling menguntungkan</b>. Equilibrium tidak memberitahu apakah kamu menang sendirian atau bersama — konsep ini yang memberitahu.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #f43f5e; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Loss Aversion (#006) &amp; Halo (#007)</h3>
+        <p style="font-size:14.5px;">Otak membaca "kemenangan orang lain" sebagai ancaman (loss aversion), lalu menstempel orang itu sebagai "musuh" (horn effect) — dan <b>fixed-pie bias</b> lahir. Hasilnya: kamu merusak peluang positive-sum yang sebenarnya menguntungkanmu.</p>
+      </div>
+      <div class="callout">⚠️ <b>Rantainya:</b> melihat musuh → takut kalah → menyerang duluan → equilibrium buruk stabil → kue negatif. Zero-sum mindset bukan awal rantai — ia <b>hasilnya</b>.</div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Kue di Balik Setiap Keputusan</div>
+        <svg width="88%" viewBox="0 0 420 275" style="display:block; margin:0 auto;">
+          <!-- decision tree -->
+          <g>
+            <rect x="130" y="20" width="160" height="44" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.5"/>
+            <text x="210" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">"aku harus menang"</text>
+            <line x1="210" y1="64" x2="130" y2="105" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr13e)"/>
+            <line x1="210" y1="64" x2="290" y2="105" stroke="#c4b5fd" stroke-width="2.5" marker-end="url(#arr13e)"/>
+            <defs>
+              <marker id="arr13e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 Z" fill="#c4b5fd"/>
+              </marker>
+            </defs>
+            <rect x="35" y="108" width="170" height="50" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+            <text x="120" y="129" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">PERMAINAN ZERO-SUM?</text>
+            <text x="120" y="147" text-anchor="middle" font-size="11.5" fill="#b91c1c">kalau iya → menangkan!</text>
+            <rect x="215" y="108" width="170" height="50" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="2.5"/>
+            <text x="300" y="129" text-anchor="middle" font-size="11.5" font-weight="800" fill="#14532d">POSITIVE-SUM?</text>
+            <text x="300" y="147" text-anchor="middle" font-size="11.5" fill="#16a34a">kalau iya → ciptakan!</text>
+            <line x1="120" y1="158" x2="120" y2="200" stroke="#f87171" stroke-width="2.5" marker-end="url(#arr13e)"/>
+            <line x1="300" y1="158" x2="300" y2="200" stroke="#4ade80" stroke-width="2.5" marker-end="url(#arr13e)"/>
+            <rect x="35" y="205" width="170" height="46" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <text x="120" y="225" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">poker · trading harian ·</text>
+            <text x="120" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">tender kompetitif</text>
+            <rect x="215" y="205" width="170" height="46" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <text x="300" y="225" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">kemitraan · hubungan ·</text>
+            <text x="300" y="242" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">investasi jangka panjang</text>
+          </g>
+        </svg>
+        <p style="font-size:15px; margin-top:4px;">Sebelum mengambil strategi apa pun: <b>identifikasi dulu jenis kuenya</b>. Zero-sum perlu keterampilan menang; positive-sum perlu keterampilan menciptakan. Keduanya tidak saling menggantikan.</p>
+      </div>
+      <div class="quote" style="--accent:#8b5cf6; background:#f5f3ff; border-color:#a78bfa; font-size:15.5px; padding:10px 16px;">“Jangan bawa strategi poker ke bisnis — dan jangan bawa strategi bisnis ke poker.”</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#10b981">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Empat Prosedur Bermain Positive-Sum</h2>
+    <div class="sub">Strategi untuk lingkungan yang menuntut kemenangan bersama — bukan hanya kemenangan sendiri.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Siklus Positive-Sum</div>
+        <svg width="100%" viewBox="0 0 620 380">
+          <defs>
+            <marker id="arr13f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/>
+            </marker>
+          </defs>
+          <path d="M310 60 C 430 60, 510 110, 520 150" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr13f)"/>
+          <path d="M520 230 C 510 270, 430 320, 310 320" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr13f)"/>
+          <path d="M310 320 C 190 320, 110 270, 100 230" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr13f)"/>
+          <path d="M100 150 C 110 110, 190 60, 310 60" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr13f)"/>
+          <g>
+            <rect x="195" y="20" width="230" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="41" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">1 · TANYA JENIS KUE</text>
+            <text x="310" y="60" text-anchor="middle" font-size="11.5" fill="#115e59">zero atau positive?</text>
+          </g>
+          <g>
+            <rect x="440" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="525" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">2 · PERBESAR DULU</text>
+            <text x="525" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">nilai > pembagian</text>
+          </g>
+          <g>
+            <rect x="195" y="308" width="230" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="329" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">3 · BAGI FAIR (BUKAN MAKS)</text>
+            <text x="310" y="348" text-anchor="middle" font-size="11.5" fill="#115e59">reputasi &gt; ambisi jangka pendek</text>
+          </g>
+          <g>
+            <rect x="15" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="100" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">4 · JANGAN NEGATIVE-SUM</text>
+            <text x="100" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">dendam = rugi bersama</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">1 · Tanya: "apakah ini benar-benar zero-sum?"</h3>
+        <p style="font-size:15px;">Sebelum "harus menang", periksa: apakah ada <b>nilai yang bisa diciptakan bersama</b>? Kalau ya — kamu sedang di positive-sum, dan strategi "menang sendirian" justru merugikanmu.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">2 · Perbesar nilai sebelum membahas bagian</h3>
+        <p style="font-size:15px;">Fokus dulu ke <b>total</b>: apa yang bisa diciptakan kalau kita berbagi data, fokus pada kekuatan masing-masing, dan membangun lebih panjang? Total yang besar membuka ruang negosiasi yang jauh lebih lebar.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">3 · Bagikan secara fair, bukan maksimal</h3>
+        <p style="font-size:15px;">Positive-sum hanya berulang kalau mitra merasa <b>adil</b>. Mengambil porsi terbesar sekali = menghancurkan kesempatan berkali-kali ke depan. Reputasi "fair" adalah aset yang paling mahal dari semuanya.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">4 · Hindari spiral negative-sum</h3>
+        <p style="font-size:15px;">Saat kamu mulai berpikir "kalau aku tidak merugikannya, dia merugikanku" — kamu sudah memilih spiral (5,5). Mundur, ubah struktur, dan kembali ke positive-sum (lihat #011).</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor Zero-Sum Mindset &amp; Latihan 5 Menit</h2>
+    <div class="sub">Menemukan satu situasi yang sebenarnya bisa positive-sum.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f43f5e; padding:14px 20px;">
+        <h3>🚩 Alarm: zero-sum mindset sedang bicara bila…</h3>
+        <ul class="list" style="--accent:#f43f5e; margin-top:8px;">
+          <li style="font-size:15.5px;">Kata-kata <b>"kalau dia menang, aku kalah"</b> atau <b>"kuotanya habis"</b> muncul di kepala.</li>
+          <li style="font-size:15.5px;">Kamu menyembunyikan informasi agar "tetap di depan" — padahal keterbukaan justru menciptakan nilai.</li>
+          <li style="font-size:15.5px;">Kamu menilai hubungan/kemitraan sebagai <b>skor menang-kalah</b>, bukan <b>total kesehatan bersama</b>.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #10b981; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Ganti <i>"bagaimana aku menang dari dia?"</i> menjadi <b>"berdasar nilai total yang bisa diciptakan, berapa bagian yang fair?"</b> — urutan ini mengubah seluruh permainan.</p>
+      </div>
+      <div class="quote" style="--accent:#f43f5e; background:#fff1f2; border-color:#fb7185;">“Positive-sum bukan soal menjadi baik. Ini soal menjadi cukup dewasa untuk melihat bahwa kue bisa dibesarkan.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pilih satu situasi yang sedang kamu "harus menangkan" (negosiasi, proyek, hubungan, kompetisi), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#65a30d;">
+          <li style="font-size:15.5px;"><b>1.</b> Apakah ini benar-benar zero-sum — ataukah kamu menganggapnya begitu? (Buktikan dengan satu fakta: bisa total nilainya bertambah?)</li>
+          <li style="font-size:15.5px;"><b>2.</b> Sebutkan <b>satu</b> cara memperbesar kue: informasi dibagi, kekuatan spesialisasi, atau investasi bersama.</li>
+          <li style="font-size:15.5px;"><b>3.</b> Definisikan "fair" bagimu: berapa bagianmu kalau kamu tidak menghancurkan kesempatan jangka panjang?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> hentikan satu "perlawanan" yang sebenarnya bisa jadi kerja sama — dan berikan lawan satu <b>alasan untuk memenangkan kamu juga</b>.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #365314 0%, #4d7c0f 55%, #65a30d 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#bef264; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #013</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Zero-Sum vs Positive-Sum — Lima Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(190,242,100,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#bef264; font-weight:800; font-size:15px; margin-bottom:6px;">① Tiga jenis kue</div>
+        <div style="color:#d9f99d; font-size:14.5px; line-height:1.45;">Zero-sum (tetap), positive-sum (bertambah), negative-sum (berkurang). Tiga permainan berbeda memerlukan tiga strategi berbeda.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(190,242,100,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#bef264; font-weight:800; font-size:15px; margin-bottom:6px;">② Zero-sum mindset = fixed-pie bias</div>
+        <div style="color:#d9f99d; font-size:14.5px; line-height:1.45;">Memperlakukan positive-sum sebagai zero-sum menolak kemenangan gratis — dan membuatmu melihat musuh di tempat mitra.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(190,242,100,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#bef264; font-weight:800; font-size:15px; margin-bottom:6px;">③ Poker bukan bisnis</div>
+        <div style="color:#d9f99d; font-size:14.5px; line-height:1.45;">Di poker kamu menang dengan merugikan orang; di bisnis kamu menang dengan membantu banyak orang. Strategi tidak saling menggantikan.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(190,242,100,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#bef264; font-weight:800; font-size:15px; margin-bottom:6px;">④ Perbesar dulu, lalu bagi</div>
+        <div style="color:#d9f99d; font-size:14.5px; line-height:1.45;">Total nilai &gt; pembagian. Kerja sama hanya berulang kalau mitra merasa fair — reputasi fair adalah aset paling mahal.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(190,242,100,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#bef264; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Negative-sum paling berbahaya</div>
+        <div style="color:#d9f99d; font-size:14.5px; line-height:1.45;">Perang harga, dendam, balas: semua "menang" versi mereka, tapi total yang dihancurkan lebih besar dari yang dibuat.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#65a30d; border:1px solid #bef264; border-radius:14px; padding:16px 18px;">
+        <div style="color:#d9f99d; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #014 Tit-for-Tat</div>
+        <div style="color:#f7fee7; font-size:14.5px; line-height:1.45;">Strategi dua baris yang menang turnamen — bukan karena mengalahkan lawan, tapi karena membangun kerja sama yang berulang.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#84cc16;">
+    <span>Daily Wisdom #013 · Zero-Sum vs Positive-Sum</span>
+    <span style="color:#bef264; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>
