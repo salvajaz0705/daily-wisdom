@@ -18,7 +18,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 011 — Prisoner's Dilemma: kenapa kerja sama itu sulit *(done)*
 - [x] 012 — Nash Equilibrium: titik stabil dalam persaingan *(done)*
 - [x] 013 — Zero-Sum vs Positive-Sum Game *(done)*
-- [ ] 014 — Tit-for-Tat: strategi terbaik untuk interaksi berulang
+- [x] 014 — Tit-for-Tat: strategi terbaik untuk interaksi berulang *(done)*
 - [ ] 015 — Chicken Game: siapa yang mundur duluan
 - [ ] 016 — Tragedy of the Commons
 - [ ] 017 — Signaling & Information Asymmetry (lemon market)
