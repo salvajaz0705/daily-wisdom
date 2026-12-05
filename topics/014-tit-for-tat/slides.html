@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #014 — Tit-for-Tat</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #14b8a6 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:80px; top:85px; opacity:.95" width="400" height="280" viewBox="0 0 400 280" fill="none">
+      <!-- two people mirroring -->
+      <circle cx="90" cy="100" r="26" fill="#0d9488" stroke="#5eead4" stroke-width="5"/>
+      <path d="M50 165 C50 125, 130 125, 130 165 Z" fill="#0d9488" stroke="#5eead4" stroke-width="5"/>
+      <circle cx="310" cy="100" r="26" fill="#0d9488" stroke="#5eead4" stroke-width="5"/>
+      <path d="M270 165 C270 125, 350 125, 350 165 Z" fill="#0d9488" stroke="#5eead4" stroke-width="5"/>
+      <!-- mirror arrows -->
+      <line x1="150" y1="100" x2="240" y2="100" stroke="#99f6e4" stroke-width="4" marker-end="url(#arr14c)"/>
+      <line x1="250" y1="130" x2="160" y2="130" stroke="#99f6e4" stroke-width="4" marker-end="url(#arr14c)"/>
+      <defs>
+        <marker id="arr14c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#99f6e4"/>
+        </marker>
+      </defs>
+      <text x="195" y="90" text-anchor="middle" font-size="11.5" font-weight="800" fill="#99f6e4">kamu C → aku C</text>
+      <text x="195" y="150" text-anchor="middle" font-size="11.5" font-weight="800" fill="#99f6e4">kamu D → aku D</text>
+      <text x="200" y="248" text-anchor="middle" font-size="13" fill="#99f6e4" font-weight="600">tiru apa yang dia lakukan kemarin</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#5eead4; font-weight:700;">DAILY WISDOM · EDISI #014 · GAME THEORY</div>
+    <h1 style="font-size:66px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:700px;">
+      Tit-for-<br>Tat
+    </h1>
+    <p style="font-size:25px; color:#99f6e4; margin-top:26px; max-width:610px; line-height:1.5; font-weight:400;">
+      Strategi dua baris yang menang turnamen berkali-kali — bukan dengan
+      mengalahkan lawan, tapi dengan membangun kerja sama yang berulang.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(94,234,212,.14); border:1px solid #5eead4; color:#99f6e4; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Kerja Sama</span>
+      <span style="background:rgba(244,114,182,.14); border:1px solid #f472b6; color:#fbcfe8; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Hubungan Jangka Panjang</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#14b8a6;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#5eead4; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Strategi Paling Sederhana yang Pernah Menang</h2>
+    <div class="sub">Dua aturan, empat sifat, satu hasil mengejutkan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead">Ingat Prisoner's Dilemma (#011)? Di tahun 1979, ilmuwan politik <b>Robert Axelrod</b> menantang para ahli game theory dunia: kirimkan strategi terbaikmu, dan kita adu ratusan putaran melawan satu sama lain.</p>
+      <p>Pemenangnya — di dua turnamen terpisah (1979 dan 1980) — adalah strategi <b>paling sederhana dari semuanya</b>: <b>Tit-for-Tat</b> dari Anatol Rapoport. Hanya dua aturan:</p>
+      <ul class="list" style="--accent:#0f766e;">
+        <li><b>Putaran pertama: selalu bekerja sama</b> (mulai dengan niat baik).</li>
+        <li><b>Setelah itu: tiru apa yang dilakukan lawan putaran sebelumnya.</b> Lawan kooperatif → kamu kooperatif. Lawan mengkhianati → kamu membalas.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Sederhana sekali — sampai-sampai banyak ahli menganggapnya "naif". Tapi ia menang bukan dengan mengalahkan lawan satu per satu (itu mustahil, karena ia selalu kalah satu langkah di awal pengkhianatan), melainkan dengan <b>mengalahkan rata-rata semua pertandingan</b>.</p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Strategi Dua Baris, Dijelaskan</div>
+        <svg width="100%" viewBox="0 0 380 230">
+          <!-- two-step flow -->
+          <rect x="20" y="25" width="340" height="80" rx="14" fill="#ccfbf1" stroke="#14b8a6" stroke-width="3"/>
+          <text x="40" y="55" font-size="14" font-weight="800" fill="#0f766e">LANGKAH 1</text>
+          <text x="40" y="80" font-size="13" fill="#115e59">Mulai dengan kooperasi (niat baik duluan).</text>
+          <rect x="20" y="120" width="340" height="85" rx="14" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+          <text x="40" y="150" font-size="14" font-weight="800" fill="#854d0e">LANGKAH 2</text>
+          <text x="40" y="175" font-size="13" fill="#713f12">Tiru langkah lawan di putaran sebelumnya.</text>
+          <text x="40" y="195" font-size="13" fill="#713f12">Dia baik → kamu baik. Dia jahat → kamu balas.</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Hanya itu. Tidak ada trik tersembunyi, tidak ada hitungan rumit. Yang membuatnya kuat bukan rumusnya — melainkan <b>sinyal yang ia kirim ke lawan</b>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : TURNAMEN AXELROD ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Bukti</span>
+    <h2>Turnamen Axelrod: Menang Dua Kali Berturut</h2>
+    <div class="sub">Bukan sekali menang — konsisten, di dua turnamen berbeda, lawan strategi berbeda.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Axelrod mengundang <b>14 strategi</b> dari para ahli — ada yang kompleks, adaptif, bahkan probabilistik. Ia mempertemukan semuanya dalam sistem round-robin ratusan putaran. Hasilnya mengejutkan hampir semua orang:</p>
+      <ul class="list" style="--accent:#f59e0b;">
+        <li><b>Tit-for-Tat menang turnamen pertama (1979)</b> — mengalahkan 14 strategi lainnya.</li>
+        <li>Axelrod <b>mengumumkan hasilnya ke publik</b>, lalu mengadakan turnamen kedua (1980) — kali ini 62 entri, dengan semua orang sudah tahu Tit-for-Tat adalah pemenang sebelumnya.</li>
+        <li><b>Tit-for-Tat menang lagi</b> — melawan 62 strategi yang sebagian <b>sengaja dirancang untuk mengalahkannya</b>.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Axelrod kemudian menganalisis <b>kenapa</b> strategi ini menang — dan menemukan empat sifat yang membedakannya dari semua strategi lain.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:6px;">Dua Turnamen, Satu Pemenang</div>
+        <svg width="100%" viewBox="0 0 480 290">
+          <line x1="70" y1="235" x2="440" y2="235" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="70" y1="235" x2="70" y2="30" stroke="#94a3b8" stroke-width="2"/>
+          <g font-size="12" fill="#94a3b8">
+            <line x1="70" y1="180" x2="440" y2="180" stroke="#e2e8f0"/><text x="60" y="184" text-anchor="end">25</text>
+            <line x1="70" y1="125" x2="440" y2="125" stroke="#e2e8f0"/><text x="60" y="129" text-anchor="end">50</text>
+            <line x1="70" y1="70" x2="440" y2="70" stroke="#e2e8f0"/><text x="60" y="74" text-anchor="end">75</text>
+          </g>
+          <!-- bars: winner score approx -->
+          <rect x="120" y="52" width="55" height="183" fill="#5eead4" rx="5"/>
+          <text x="147" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">TfT</text>
+          <rect x="195" y="82" width="55" height="153" fill="#99f6e4" rx="5"/>
+          <text x="222" y="72" text-anchor="middle" font-size="11.5" fill="#0f766e">Runner-up</text>
+          <rect x="320" y="48" width="55" height="187" fill="#5eead4" rx="5"/>
+          <text x="347" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">TfT</text>
+          <rect x="395" y="75" width="55" height="160" fill="#99f6e4" rx="5"/>
+          <text x="422" y="65" text-anchor="middle" font-size="11.5" fill="#0f766e">Runner-up</text>
+          <g font-size="12.5" font-weight="700" fill="#475569" text-anchor="middle">
+            <text x="187" y="255">1979 (14 strategi)</text>
+            <text x="387" y="255">1980 (62 strategi)</text>
+          </g>
+        </svg>
+        <div class="chart-note">Axelrod, <i>The Evolution of Cooperation</i> (1984). Skor dinormalisasi untuk perbandingan visual.</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : EMPAT SIFAT ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Analisis</span>
+    <h2>Empat Sifat yang Membuatnya Menang</h2>
+    <div class="sub">Setiap sifat ada alasannya — dan semuanya bisa kamu tiru dalam hubungan nyata.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #22c55e; padding:12px 18px;">
+        <h3 style="font-size:16px;">1 · NICE — tidak pernah menyerang duluan</h3>
+        <p style="font-size:14.5px;">Selalu mulai dengan kooperasi. Ini menghapus salah satu penyebab utama konflik: <b>kesalahpahaman pertama</b>. Lawan yang berniat baik tidak akan pernah tersinggung karena kamu.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #f43f5e; padding:12px 18px;">
+        <h3 style="font-size:16px;">2 · RETALIATORY — langsung membalas</h3>
+        <p style="font-size:14.5px;">Kalau dikhianati, kamu <b>segera</b> membalas — bukan dendam berbulan-bulan. Hukuman cepat memberi tahu lawan bahwa pengkhianatan <b>tidak menguntungkan</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #38bdf8; padding:12px 18px;">
+        <h3 style="font-size:16px;">3 · FORGIVING — langsung memaafkan</h3>
+        <p style="font-size:14.5px;">Inilah yang paling jarang: begitu lawan kembali baik, kamu <b>kembali baik tanpa dendam</b> — dan inilah yang mencegah spiral balas dendam tanpa akhir.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #fbbf24; padding:12px 18px;">
+        <h3 style="font-size:16px;">4 · CLEAR — mudah diprediksi</h3>
+        <p style="font-size:14.5px;">Lawanmu selalu tahu apa yang akan kamu lakukan. Prediktabilitas membuat lawan <b>nyaman bekerja sama</b> — mereka tidak takut kamu tiba-tiba berubah.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Empat Pilar Tit-for-Tat</div>
+        <svg width="88%" viewBox="0 0 400 270" style="display:block; margin:0 auto;">
+          <defs>
+            <marker id="arr14d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0f766e"/>
+            </marker>
+          </defs>
+          <path d="M200 50 C 280 50, 320 85, 325 120" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr14d)"/>
+          <path d="M325 145 C 320 180, 280 215, 200 220" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr14d)"/>
+          <path d="M200 220 C 120 215, 80 180, 75 145" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr14d)"/>
+          <path d="M75 120 C 80 85, 120 50, 200 50" fill="none" stroke="#0f766e" stroke-width="3" marker-end="url(#arr14d)"/>
+          <g>
+            <rect x="115" y="30" width="170" height="42" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2.5"/>
+            <text x="200" y="56" text-anchor="middle" font-size="12.5" font-weight="800" fill="#14532d">NICE · baik duluan</text>
+            <rect x="255" y="112" width="130" height="42" rx="12" fill="#fee2e2" stroke="#f43f5e" stroke-width="2.5"/>
+            <text x="320" y="138" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7f1d1d">RETALIATORY</text>
+            <rect x="115" y="198" width="170" height="42" rx="12" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+            <text x="200" y="224" text-anchor="middle" font-size="12.5" font-weight="800" fill="#075985">FORGIVING · memaafkan</text>
+            <rect x="15" y="112" width="130" height="42" rx="12" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+            <text x="80" y="138" text-anchor="middle" font-size="12.5" font-weight="800" fill="#854d0e">CLEAR · terbaca</text>
+          </g>
+        </svg>
+        <p style="font-size:15px; margin-top:4px;">Empat sifat ini menjelaskan kenapa TfT menang: <b>tidak bodoh, tidak kejam, tidak dendam, tidak misterius</b>.</p>
+      </div>
+      <div class="callout"><b>Fakta mengejutkan:</b> strategi yang <b>terlalu pintar</b> justru kalah dari TfT yang sederhana — karena tidak bisa diprediksi.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : GRIM TRIGGER ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Perbandingan</span>
+    <h2>Tit-for-Tat vs "Hukuman Seumur Hidup"</h2>
+    <div class="sub">Kenapa strategi yang lebih keras justru lebih rapuh.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Ada strategi lain bernama <b>Grim Trigger</b>: bekerja sama, tapi kalau dikhianati <b>sekali saja</b> — hukum selamanya, tidak pernah memaafkan.</p>
+      <p>Terlihat lebih kuat dari TfT, kan? Ternyata justru <b>kalah</b>, karena satu kelemahan fatal: <b>tidak tahan terhadap kesalahan</b>. Dunia nyata penuh "noise" — salah paham, miskomunikasi, kecelakaan. Grim Trigger mengubah satu kecelakaan kecil menjadi perang permanen. TfT hanya membalas satu putaran, lalu <b>siap berdamai lagi</b>.</p>
+      <ul class="list" style="--accent:#f43f5e;">
+        <li>Dalam dunia tanpa noise: Grim Trigger bisa jadi optimal.</li>
+        <li>Dalam dunia nyata (penuh noise): <b>Tit-for-Tat menang telak</b> — karena memaafkan.</li>
+        <li>Pelajaran hubungan: <b>ketahanan terhadap kesalahan</b> lebih berharga dari keketatan.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:6px;">Satu Kesalahan Kecil, Dua Nasib Berbeda</div>
+        <svg width="100%" viewBox="0 0 460 280">
+          <!-- Grim Trigger timeline -->
+          <rect x="20" y="25" width="420" height="100" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+          <text x="240" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">GRIM TRIGGER — satu pengkhianatan → hukum selamanya</text>
+          <g font-size="10.5" fill="#64748b" font-weight="700">
+            <text x="70" y="75" text-anchor="middle">C</text><text x="110" y="75" text-anchor="middle">C</text><text x="150" y="75" text-anchor="middle">C</text><text x="190" y="75" text-anchor="middle" fill="#dc2626">D</text><text x="230" y="75" text-anchor="middle" fill="#dc2626">D</text><text x="270" y="75" text-anchor="middle" fill="#dc2626">D</text><text x="310" y="75" text-anchor="middle" fill="#dc2626">D</text><text x="350" y="75" text-anchor="middle" fill="#dc2626">D</text><text x="390" y="75" text-anchor="middle" fill="#dc2626">D</text>
+          </g>
+          <text x="70" y="95" font-size="10" fill="#94a3b8">keduanya baik</text>
+          <text x="270" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">← noise/salah paham → perang permanen</text>
+          <text x="240" y="115" text-anchor="middle" font-size="11" fill="#b91c1c">hasil: rugi bersama selamanya</text>
+          <!-- TfT timeline -->
+          <rect x="20" y="145" width="420" height="110" rx="12" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2.5"/>
+          <text x="240" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">TIT-FOR-TAT — balas sekali, lalu siap berdamai lagi</text>
+          <g font-size="10.5" fill="#64748b" font-weight="700">
+            <text x="70" y="195" text-anchor="middle">C</text><text x="110" y="195" text-anchor="middle">C</text><text x="150" y="195" text-anchor="middle">C</text><text x="190" y="195" text-anchor="middle" fill="#dc2626">D</text><text x="230" y="195" text-anchor="middle" fill="#dc2626">D</text><text x="270" y="195" text-anchor="middle">C</text><text x="310" y="195" text-anchor="middle">C</text><text x="350" y="195" text-anchor="middle">C</text><text x="390" y="195" text-anchor="middle">C</text>
+          </g>
+          <text x="70" y="215" font-size="10" fill="#94a3b8">keduanya baik</text>
+          <text x="290" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">← balas 1 putaran → kembali kerja sama</text>
+          <text x="240" y="235" text-anchor="middle" font-size="11" fill="#0f766e">hasil: noise diserap, hubungan bertahan</text>
+        </svg>
+        <div class="chart-note">Axelrod juga menemukan varian <b>Generous TfT</b> (memaafkan lebih sering) bahkan lebih stabil di dunia penuh noise — tapi versi dasar sudah cukup kuat.</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Di Dunia Nyata</span>
+    <h2>Tit-for-Tat Hidup di Sekitarmu</h2>
+    <div class="sub">Dari parit Perang Dunia I sampai grup WhatsApp-mu.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🪖 "Live and Let Live" di parit PD I</h3>
+        <p style="font-size:14.5px;">Di beberapa sektor PD I, pasukan Inggris dan Jerman berhadapan bertahun-tahun. Muncul kerja sama spontan: <b>saling tidak menembak di jam makan</b> — bukan perdamaian, tapi karena saling balas bisa saling menghancurkan (Tony Ashworth).</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🤝 Hubungan kerja &amp; proyek</h3>
+        <p style="font-size:14.5px;">Kamu membantu rekan yang membantumu; tidak membantu yang tidak pernah membantumu. Kantor yang sehat berjalan di atas TfT tak terlihat — yang rusak adalah yang <b>berhenti memaafkan</b>.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">💑 Hubungan &amp; pernikahan</h3>
+        <p style="font-size:14.5px;">Gottman menemukan pasangan yang bertahan lama memakai pola TfT halus: <b>tidak menyerang duluan</b>, tidak menyimpan dendam — balas ketidakadilan kecil, lalu langsung berdamai lagi.</p>
+      </div>
+      <div class="card" style="padding:11px 18px;">
+        <h3 style="font-size:16.5px;">🌐 Diplomasi &amp; geng</h3>
+        <p style="font-size:14.5px;">Negara, kartel, bahkan geng mengembangkan versi TfT sendiri — <b>selama ada "besok" yang sama</b>, tanpa perlu ditulis di buku.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Syarat TfT Bisa Muncul</div>
+        <svg width="88%" viewBox="0 0 420 260" style="display:block; margin:0 auto;">
+          <!-- three circles Venn-ish -->
+          <circle cx="170" cy="110" r="70" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5" opacity=".8"/>
+          <circle cx="250" cy="110" r="70" fill="#fef9c3" stroke="#eab308" stroke-width="2.5" opacity=".8"/>
+          <circle cx="210" cy="175" r="70" fill="#fee2e2" stroke="#f43f5e" stroke-width="2.5" opacity=".8"/>
+          <text x="140" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">BERULANG</text>
+          <text x="140" y="117" text-anchor="middle" font-size="10" fill="#115e59">interaksi banyak</text>
+          <text x="280" y="100" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">PEMAIN TETAP</text>
+          <text x="280" y="117" text-anchor="middle" font-size="10" fill="#713f12">identitas jelas</text>
+          <text x="210" y="185" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7f1d1d">MASA DEPAN</text>
+          <text x="210" y="202" text-anchor="middle" font-size="10" fill="#9f1239">"besok masih ada"</text>
+          <text x="210" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">TfT</text>
+        </svg>
+        <p style="font-size:15px; margin-top:4px;">Kalau salah satu syarat tidak ada — misalnya hubungan sekali-jadi atau orang asing anonim — TfT tidak bisa bekerja. <b>Struktur permainan tetap menentukan segalanya.</b></p>
+      </div>
+      <div class="callout">💡 <b>Refleks baru:</b> hubungan yang gagal sering bukan karena orangnya jahat — tapi karena <b>syaratnya hilang</b>: interaksi berhenti berulang, atau "besok" tidak terasa lagi.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : KONEKSI ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Tit-for-Tat: Jembatan Semua Edisi Game Theory</h2>
+    <div class="sub">Satu strategi yang menjahit PD #011, Nash #012, dan Zero-Sum #013.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #0e7490; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Prisoner's Dilemma (#011)</h3>
+        <p style="font-size:14.5px;">TfT adalah <b>solusi praktis</b> untuk dilema: di permainan sekali-main, mengkhianati menang. Di permainan berulang melawan TfT, mengkhianati justru <b>memancing balasan</b> — jadi kerja sama jadi strategi terbaik.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #78716c; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Nash Equilibrium (#012)</h3>
+        <p style="font-size:14.5px;">TfT menggeser equilibrium: kalau semua orang pakai TfT, kerja sama jadi <b>Nash equilibrium yang stabil</b> — bukan lagi (5,5) yang buruk. Struktur permainan diubah oleh strategi yang kamu pakai.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #65a30d; padding:12px 18px;">
+        <h3 style="font-size:16.5px;">Zero-Sum vs Positive-Sum (#013)</h3>
+        <p style="font-size:14.5px;">TfT adalah mesin positive-sum paling efektif: ia <b>menjamin keadilan</b> (membalas) sekaligus <b>menjamin kebaikan</b> (memaafkan). Hubungan positive-sum tidak bisa bertahan tanpa keduanya.</p>
+      </div>
+      <div class="callout">⚠️ <b>Kaitan dengan bias psikologi:</b> TfT menetralkan <b>loss aversion (#006)</b> — "kalau aku tidak balas, aku rugi" — karena balasanmu otomatis, tidak perlu diputuskan emosi. Dan melawan <b>halo (#007)</b>: "dia pernah jahat, jadi selamanya jahat" dibantah oleh memaafkan.</div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">TfT Mengubah Hasil Prisoner's Dilemma</div>
+        <svg width="100%" viewBox="0 0 440 265">
+          <!-- before: PD once -->
+          <rect x="20" y="25" width="190" height="115" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2.5"/>
+          <text x="115" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#7f1d1d">SEKALI-MAIN (PD)</text>
+          <text x="115" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">equilibrium: (5,5)</text>
+          <text x="115" y="95" text-anchor="middle" font-size="11" fill="#9f1239">saling menuduh</text>
+          <text x="115" y="120" text-anchor="middle" font-size="11" fill="#9f1239">rugi bersama</text>
+          <!-- arrow -->
+          <line x1="212" y1="82" x2="228" y2="82" stroke="#94a3b8" stroke-width="3" marker-end="url(#arr14e)"/>
+          <defs>
+            <marker id="arr14e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#94a3b8"/>
+            </marker>
+          </defs>
+          <!-- after: iterated + TfT -->
+          <rect x="230" y="25" width="190" height="115" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2.5"/>
+          <text x="325" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">BERULANG + TfT</text>
+          <text x="325" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">equilibrium: (1,1)</text>
+          <text x="325" y="95" text-anchor="middle" font-size="11" fill="#047857">saling diam</text>
+          <text x="325" y="120" text-anchor="middle" font-size="11" fill="#047857">kerja sama bertahan</text>
+          <!-- note -->
+          <rect x="20" y="160" width="400" height="85" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="2.5"/>
+          <text x="210" y="188" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">Strategi sederhanamu = insentif bagi lawan</text>
+          <text x="210" y="212" text-anchor="middle" font-size="12" fill="#92400e">Bukan siapa yang lebih pintar — siapa yang lebih bisa diprediksi baik.</text>
+          <text x="210" y="232" text-anchor="middle" font-size="11" fill="#b45309">Orang ingin bekerja sama dengan orang yang jelas aturan mainnya.</text>
+        </svg>
+      </div>
+      <div class="quote" style="--accent:#f59e0b; background:#fffbeb; border-color:#fbbf24; font-size:16px; padding:10px 16px;">“Baik tanpa batas = bodoh. Keras tanpa maaf = spiral dendam. Tit-for-Tat menemukan titik tengahnya.”</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : ATURAN MAINKAN ================= -->
+<section class="slide" style="--accent:#10b981">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Empat Aturan Mainkan Tit-for-Tat dengan Benar</h2>
+    <div class="sub">TfT bekerja kalau kamu tahu syaratnya — dan gagal kalau kamu melupakannya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Siklus Tit-for-Tat</div>
+        <svg width="100%" viewBox="0 0 620 380">
+          <defs>
+            <marker id="arr14f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0d9488"/>
+            </marker>
+          </defs>
+          <path d="M310 60 C 430 60, 510 110, 520 150" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr14f)"/>
+          <path d="M520 230 C 510 270, 430 320, 310 320" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr14f)"/>
+          <path d="M310 320 C 190 320, 110 270, 100 230" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr14f)"/>
+          <path d="M100 150 C 110 110, 190 60, 310 60" fill="none" stroke="#0d9488" stroke-width="3" marker-end="url(#arr14f)"/>
+          <g>
+            <rect x="195" y="20" width="230" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="41" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">1 · MULAI DENGAN BAIK</text>
+            <text x="310" y="60" text-anchor="middle" font-size="11.5" fill="#115e59">nice duluan, selalu</text>
+          </g>
+          <g>
+            <rect x="440" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="525" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">2 · BALAS SEKALI SAJA</text>
+            <text x="525" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">proporsional, bukan berlebihan</text>
+          </g>
+          <g>
+            <rect x="195" y="308" width="230" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="310" y="329" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">3 · MAAF KAN CEPAT</text>
+            <text x="310" y="348" text-anchor="middle" font-size="11.5" fill="#115e59">begitu lawan baik lagi</text>
+          </g>
+          <g>
+            <rect x="15" y="164" width="170" height="52" rx="12" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2.5"/>
+            <text x="100" y="185" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f766e">4 · JADILAH TERBACA</text>
+            <text x="100" y="204" text-anchor="middle" font-size="11.5" fill="#115e59">aturan main jelas</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">1 · Selalu mulai dengan niat baik</h3>
+        <p style="font-size:15px;">Hapus kemungkinan kesalahpahaman pertama. Lawan yang berniat baik tidak akan pernah tersinggung olehmu — dan kamu menjaga pintu kerja sama tetap terbuka.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">2 · Balas, tapi hanya sepadan</h3>
+        <p style="font-size:15px;">Balasan berlebihan = memulai perang baru. Balasan proporsional memberi tahu lawan: "itu tidak menguntungkan" — lalu berhenti. Jangan pernah membalas lebih dari yang kamu terima.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">3 · Maafkan secepat mungkin</h3>
+        <p style="font-size:15px;">Ini bagian paling sulit sekaligus paling penting. Begitu lawan kembali baik, <b>kembali baik tanpa syarat</b>. Dendam adalah kematian positive-sum; memaafkan adalah napasnya.</p>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <h3 style="font-size:17px;">4 · Jadilah mudah diprediksi</h3>
+        <p style="font-size:15px;">Aturan mainmu harus bisa dibaca lawan: <b>"kamu baik, aku baik; kamu jahat, aku balas — tapi aku tidak dendam."</b> Prediktabilitas adalah undangan kerja sama yang paling kuat.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#f43f5e">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor &amp; Latihan 5 Menit</h2>
+    <div class="sub">Satu hubungan yang sedang "stuck" karena TfT yang rusak.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f43f5e; padding:14px 20px;">
+        <h3>🚩 Alarm: TfT-mu rusak bila…</h3>
+        <ul class="list" style="--accent:#f43f5e; margin-top:8px;">
+          <li style="font-size:15.5px;">Kamu membalas <b>berlebihan</b> — satu kesalahan kecil dibalas besar.</li>
+          <li style="font-size:15.5px;">Kamu <b>tidak pernah memaafkan</b> — satu pengkhianatan = hukuman seumur hubungan (Grim Trigger).</li>
+          <li style="font-size:15.5px;">Lawanmu tidak bisa <b>memprediksi</b> apakah kamu akan baik atau marah hari ini.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #10b981; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Saat tergoda membalas: tanya <b>"apakah ini satu kesalahan, atau pola?"</b> Kalau satu kesalahan → balas sekali, lalu kembali baik. Kalau pola → itu bukan TfT yang rusak, itu <b>mitra yang salah</b>.</p>
+      </div>
+      <div class="quote" style="--accent:#f43f5e; background:#fff1f2; border-color:#fb7185;">“Memaafkan bukan tanda lemah. Memaafkan adalah tanda kamu percaya hubunganmu lebih berharga dari satu kesalahan.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pilih satu hubungan yang sedang tidak berjalan baik (rekan, pasangan, keluarga), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#0f766e;">
+          <li style="font-size:15.5px;"><b>1.</b> Apakah kamu pernah "menyerang duluan" — atau kamu selalu memulai dengan baik? Jujur.</li>
+          <li style="font-size:15.5px;"><b>2.</b> Kapan terakhir kamu membalas <b>proporsional</b> — dan kapan kamu membalas <b>berlebihan</b>?</li>
+          <li style="font-size:15.5px;"><b>3.</b> Apakah ada <b>satu pengkhianatan kecil</b> yang masih kamu dendam? Apa yang akan terjadi kalau kamu memaafkan malam ini?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> lakukan <b>satu kebaikan tanpa diminta</b> kepada orang yang hubungannya sedang tegang — dan lihat apakah dia meniru. Itu TfT bekerja.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #014 · Tit-for-Tat</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #14b8a6 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#5eead4; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #014</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Tit-for-Tat — Lima Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(94,234,212,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#5eead4; font-weight:800; font-size:15px; margin-bottom:6px;">① Dua aturan sederhana</div>
+        <div style="color:#ccfbf1; font-size:14.5px; line-height:1.45;">Mulai dengan kooperasi, lalu tiru apa yang dilakukan lawan putaran sebelumnya. Hanya itu.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(94,234,212,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#5eead4; font-weight:800; font-size:15px; margin-bottom:6px;">② Menang dua turnamen Axelrod</div>
+        <div style="color:#ccfbf1; font-size:14.5px; line-height:1.45;">Melawan 14 lalu 62 strategi — yang sederhana mengalahkan yang kompleks, dua kali berturut.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(94,234,212,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#5eead4; font-weight:800; font-size:15px; margin-bottom:6px;">③ Empat sifat: nice, retaliate, forgive, clear</div>
+        <div style="color:#ccfbf1; font-size:14.5px; line-height:1.45;">Tidak bodoh, tidak kejam, tidak dendam, tidak misterius. Semua bisa ditiru dalam hubungan nyata.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(94,234,212,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#5eead4; font-weight:800; font-size:15px; margin-bottom:6px;">④ Grim Trigger kalah di dunia nyata</div>
+        <div style="color:#ccfbf1; font-size:14.5px; line-height:1.45;">Hukuman seumur hidup rapuh terhadap noise. TfT hanya balas sekali — lalu siap berdamai lagi.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(94,234,212,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#5eead4; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ TfT menggeser equilibrium</div>
+        <div style="color:#ccfbf1; font-size:14.5px; line-height:1.45;">Dari (5,5) yang buruk ke (1,1) yang baik — karena strategi yang kamu pakai mengubah insentif lawanmu.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#14b8a6; border:1px solid #5eead4; border-radius:14px; padding:16px 18px;">
+        <div style="color:#ccfbf1; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #015 Chicken Game</div>
+        <div style="color:#f0fdfa; font-size:14.5px; line-height:1.45;">Kenapa orang kadang sengaja menabrakkan diri — dan bagaimana "mundur duluan" bisa jadi strategi menang.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#14b8a6;">
+    <span>Daily Wisdom #014 · Tit-for-Tat</span>
+    <span style="color:#5eead4; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>
