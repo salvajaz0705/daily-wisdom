@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #015 — Chicken Game</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #431407 0%, #9a3412 55%, #ea580c 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:75px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <defs>
+        <marker id="arr15c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#fdba74"/>
+        </marker>
+      </defs>
+      <!-- jalan -->
+      <line x1="0" y1="150" x2="420" y2="150" stroke="#7c2d12" stroke-width="4"/>
+      <line x1="0" y1="150" x2="420" y2="150" stroke="#fdba74" stroke-width="2" stroke-dasharray="18 16" opacity=".55"/>
+      <!-- mobil kiri -->
+      <g>
+        <rect x="40" y="108" width="86" height="34" rx="9" fill="#dc2626" stroke="#fca5a5" stroke-width="3"/>
+        <rect x="58" y="90" width="50" height="24" rx="7" fill="#dc2626" stroke="#fca5a5" stroke-width="3"/>
+        <circle cx="60" cy="146" r="11" fill="#1c1917" stroke="#fca5a5" stroke-width="3"/>
+        <circle cx="108" cy="146" r="11" fill="#1c1917" stroke="#fca5a5" stroke-width="3"/>
+      </g>
+      <!-- mobil kanan -->
+      <g>
+        <rect x="294" y="108" width="86" height="34" rx="9" fill="#0e7490" stroke="#67e8f9" stroke-width="3"/>
+        <rect x="312" y="90" width="50" height="24" rx="7" fill="#0e7490" stroke="#67e8f9" stroke-width="3"/>
+        <circle cx="316" cy="146" r="11" fill="#1c1917" stroke="#67e8f9" stroke-width="3"/>
+        <circle cx="362" cy="146" r="11" fill="#1c1917" stroke="#67e8f9" stroke-width="3"/>
+      </g>
+      <!-- panah tabrakan -->
+      <line x1="132" y1="125" x2="192" y2="125" stroke="#fdba74" stroke-width="4" marker-end="url(#arr15c)"/>
+      <line x1="288" y1="125" x2="228" y2="125" stroke="#fdba74" stroke-width="4" marker-end="url(#arr15c)"/>
+      <!-- ledakan -->
+      <path d="M210 92 L218 110 L238 106 L224 120 L238 134 L218 130 L210 148 L202 130 L182 134 L196 120 L182 106 L202 110 Z" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
+      <text x="210" y="185" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fdba74">siapa yang membanting setir duluan?</text>
+      <text x="210" y="240" text-anchor="middle" font-size="12.5" fill="#fed7aa">yang mundur = "chicken" (kalah gengsi)</text>
+      <text x="210" y="262" text-anchor="middle" font-size="12.5" fill="#fed7aa">yang tidak mundur berdua = tabrakan (kalah semua)</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#fdba74; font-weight:700;">DAILY WISDOM · EDISI #015 · GAME THEORY</div>
+    <h1 style="font-size:66px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:700px;">
+      Chicken<br>Game
+    </h1>
+    <p style="font-size:24px; color:#fed7aa; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Permainan adu nyali: kenapa orang kadang sengaja menabrakkan diri —
+      dan bagaimana "mundur duluan" justru bisa jadi strategi menang.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(253,186,116,.14); border:1px solid #fdba74; color:#fed7aa; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(248,113,113,.14); border:1px solid #f87171; color:#fecaca; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Negosiasi</span>
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Pengambilan Risiko</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#fb923c;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#fdba74; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#c2410c">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Permainan Adu Nyali Dua Pemain</h2>
+    <div class="sub">Lahir dari film era 1950-an, dipakai sampai krisis nuklir.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead">Dua mobil melaju kencang <b>saling berhadapan</b> di satu jalur. Aturannya sederhana: siapa yang <b>membanting setir duluan</b> diberi label <b>"chicken"</b> — pengecut — dan lawannya menang.</p>
+      <p>Tapi ada twist yang mengubah segalanya: kalau <b>dua-duanya tidak mundur</b>, mereka bertabrakan — hasil <b>paling buruk bagi keduanya</b>. Jauh lebih buruk daripada sekadar malu dipanggil pengecut.</p>
+      <p>Permainan ini dipopulerkan film <i>Rebel Without a Cause</i> (1955) — dua remaja memacu mobil ke arah jurang; siapa melompat keluar duluan, dia "chicken". Matematikawan <b>Bertrand Russell</b> lalu memakainya untuk menggambarkan <b>perlombaan senjata nuklir</b> Perang Dingin: dua negara terus eskalasi, masing-masing menunggu lawannya mundur duluan.</p>
+      <p style="font-size:16.5px; color:#475569;">Definisi formalnya: <b>permainan dua pemain di mana hasil terburuk terjadi justru saat kedua pemain sama-sama keras kepala</b> — bukan saat salah satu "kalah".</p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Tiga Hasil yang Mungkin</div>
+        <svg width="100%" viewBox="0 0 380 218">
+          <defs>
+            <marker id="arr15d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/>
+            </marker>
+          </defs>
+          <rect x="15" y="12" width="350" height="56" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="32" y="35" font-size="14" font-weight="800" fill="#15803d">KAMU MINGGIR, DIA LURUS</text>
+          <text x="32" y="56" font-size="12.5" fill="#166534">Dia menang gengsi. Kamu "chicken" — tapi selamat.</text>
+          <rect x="15" y="80" width="350" height="56" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="32" y="103" font-size="14" font-weight="800" fill="#15803d">KAMU LURUS, DIA MINGGIR</text>
+          <text x="32" y="124" font-size="12.5" fill="#166534">Kamu menang gengsi. Dia "chicken" — tapi selamat.</text>
+          <rect x="15" y="148" width="350" height="56" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="32" y="171" font-size="14" font-weight="800" fill="#b91c1c">DUA-DUANYA LURUS</text>
+          <text x="32" y="192" font-size="12.5" fill="#991b1b">TABRAKAN. Hasil terburuk bagi dua-duanya. ☠</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Perhatikan: tidak ada hasil di mana <b>dua-duanya "menang"</b>. Yang ada: satu menang kecil, atau <b>dua-duanya kalah besar</b>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MATRIKS PAYOFF ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Matriks Payoff</span>
+    <h2>Kenapa Ini Bukan Prisoner's Dilemma</h2>
+    <div class="sub">Perbedaan satu sel mengubah seluruh logika permainan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Matriks Chicken Game (kamu, lawan)</div>
+        <svg width="100%" viewBox="0 0 400 258">
+          <text x="230" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">LAWAN</text>
+          <text x="150" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748b">Minggir</text>
+          <text x="310" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#64748b">Lurus</text>
+          <text x="22" y="115" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155" transform="rotate(-90 22 115)">KAMU</text>
+          <text x="58" y="92" text-anchor="end" font-size="12.5" font-weight="700" fill="#64748b">Minggir</text>
+          <text x="58" y="182" text-anchor="end" font-size="12.5" font-weight="700" fill="#64748b">Lurus</text>
+          <!-- minggir-minggir -->
+          <rect x="70" y="58" width="160" height="82" rx="10" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+          <text x="150" y="92" text-anchor="middle" font-size="20" font-weight="800" fill="#854d0e">2 , 2</text>
+          <text x="150" y="114" text-anchor="middle" font-size="11.5" fill="#713f12">sama-sama selamat</text>
+          <!-- minggir-lurus -->
+          <rect x="230" y="58" width="160" height="82" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+          <text x="310" y="92" text-anchor="middle" font-size="20" font-weight="800" fill="#1d4ed8">1 , 3</text>
+          <text x="310" y="114" text-anchor="middle" font-size="11.5" fill="#1e40af">dia menang, kamu "chicken"</text>
+          <!-- lurus-minggir -->
+          <rect x="70" y="140" width="160" height="82" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+          <text x="150" y="174" text-anchor="middle" font-size="20" font-weight="800" fill="#1d4ed8">3 , 1</text>
+          <text x="150" y="196" text-anchor="middle" font-size="11.5" fill="#1e40af">kamu menang, dia "chicken"</text>
+          <!-- lurus-lurus -->
+          <rect x="230" y="140" width="160" height="82" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3.5"/>
+          <text x="310" y="174" text-anchor="middle" font-size="20" font-weight="800" fill="#b91c1c">−10 , −10</text>
+          <text x="310" y="196" text-anchor="middle" font-size="11.5" fill="#991b1b">tabrakan: dua-duanya hancur</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <p class="lead">Bandingkan dengan Prisoner's Dilemma (#011): di PD, hasil terburukmu adalah <b>dikhianati saat kamu kooperatif</b>. Di Chicken, hasil terburuk adalah <b>saat dua-duanya "mengkhianati"</b> — sama-sama lurus.</p>
+      <p>Akibatnya, logikanya terbalik:</p>
+      <ul class="list" style="--accent:#dc2626;">
+        <li>Di PD, mengkhianati <b>selalu</b> langkah terbaik apa pun pilihan lawan → jebakan (5,5).</li>
+        <li>Di Chicken, langkah terbaikmu <b>tergantung lawan</b>: kalau dia lurus, kamu HARUS minggir; kalau dia minggir, kamu harus lurus.</li>
+        <li>Maka Chicken punya <b>dua Nash equilibrium</b> (#012): (kamu lurus, dia minggir) dan (kamu minggir, dia lurus). Keduanya <b>asimetris</b> — harus ada satu pihak yang "kalah gengsi".</li>
+      </ul>
+      <div class="callout" style="margin-top:10px;">💡 Intinya: di Chicken, <b>siapa yang bisa meyakinkan lawan bahwa dia tidak akan mundur</b> — dialah yang menang. Itulah inti slide berikutnya.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Yang Menang Bukan yang Paling Kuat — Tapi yang Paling Meyakinkan</h2>
+    <div class="sub">Teori commitment dari Thomas Schelling (Nobel Ekonomi 2005).</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Karena ada <b>dua equilibrium</b> dan keduanya butuh satu pihak mundur, pertanyaannya jadi: <b>bagaimana memastikan lawanmu yang mundur?</b></p>
+      <p>Jawaban Schelling dalam <i>The Strategy of Conflict</i> (1960) sangat kontra-intuitif: <b>menangkan dengan membatasi pilihanmu sendiri.</b> Bayangkan kamu <b>melepas setir mobilmu dan melemparnya keluar jendela — terlihat jelas oleh lawan</b>. Sekarang kamu secara fisik <b>tidak bisa</b> minggir. Lawan yang rasional punya satu-satunya pilihan: dia yang membanting setir.</p>
+      <p>Ini namanya <b>commitment yang kredibel</b> — dan ia bekerja karena tiga syarat:</p>
+      <ul class="list" style="--accent:#8b5cf6;">
+        <li><b>Terlihat</b> — lawan harus tahu kamu sudah commit.</li>
+        <li><b>Irreversible</b> — tidak bisa dibatalkan di detik terakhir.</li>
+        <li><b>Dipercaya</b> — lawan yakin kamu benar-benar terkunci.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Paradoks Commitment</div>
+        <svg width="100%" viewBox="0 0 380 200">
+          <defs>
+            <marker id="arr15i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#8b5cf6"/>
+            </marker>
+          </defs>
+          <rect x="20" y="18" width="340" height="52" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.5"/>
+          <text x="190" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">"Aku TIDAK BISA mundur — lihat sendiri."</text>
+          <text x="190" y="60" text-anchor="middle" font-size="12" fill="#6d28d9">lawan terpaksa jadi pihak yang minggir</text>
+          <line x1="190" y1="70" x2="190" y2="92" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arr15i)"/>
+          <rect x="20" y="96" width="163" height="56" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="101" y="119" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">HANYA KAMU YANG COMMIT</text>
+          <text x="101" y="140" text-anchor="middle" font-size="11.5" fill="#166534">kamu menang (3,1)</text>
+          <rect x="197" y="96" width="163" height="56" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="278" y="119" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">DUA-DUANYA COMMIT</text>
+          <text x="278" y="140" text-anchor="middle" font-size="11.5" fill="#991b1b">tabrakan pasti (−10,−10)</text>
+          <text x="190" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Commitment = senjata ampuh… yang hanya aman dipakai satu pihak.</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Inilah paradoksnya: strategi terkuat di Chicken adalah <b>menghilangkan fleksibilitasmu sendiri</b> — tapi kalau dua pemain sama-sama membaca buku Schelling, keduanya tamat.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Chicken Game Ada di Mana-Mana</h2>
+    <div class="sub">Dari krisis nuklir sampai pertengkaran soal siapa minta maaf duluan.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #dc2626;">
+        <h3>☢ Krisis Misil Kuba (1962)</h3>
+        <p style="font-size:15.5px;">AS vs Uni Soviet saling menunggu siapa mundur duluan — blokade laut vs kapal pembawa misil yang terus melaju. Dunia 13 hari di ambang perang nuklir. Khrushchev akhirnya "membanting setir" (menarik misil) — dan sejarah menganggapnya <b>menyelamatkan dunia</b>, bukan pengecut. Inilah Chicken Game paling nyata yang pernah dimainkan manusia.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #f59e0b;">
+        <h3>💰 Perang harga antar perusahaan</h3>
+        <p style="font-size:15.5px;">Dua kompetitor saling memangkas harga, masing-masing menunggu lawan menyerah duluan. Kalau dua-duanya "lurus" terus → margin dua-duanya hancur (negative-sum, #013). Yang menang biasanya bukan yang paling berani — tapi yang paling dulu <b>menyampaikan secara kredibel</b> bahwa dia sanggup bertahan paling lama.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="border-left:6px solid #8b5cf6;">
+        <h3>🤝 Negosiasi deadlock</h3>
+        <p style="font-size:15.5px;">Jual-beli rumah, negosiasi gaji, merger perusahaan: dua pihak bertahan di angka masing-masing, menunggu siapa "telepon duluan". Makin lama deadlock, makin besar biaya bagi <b>berdua</b> — persis struktur payoff Chicken.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0e7490;">
+        <h3>💬 Hubungan pribadi</h3>
+        <p style="font-size:15.5px;">Setelah bertengkar: "kenapa harus aku yang minta maaf duluan?" Dua-duanya menunggu, hubungan makin rusak — itu tabrakannya. Yang minta maaf duluan bukan "chicken"; dia yang menghentikan eskalasi menuju (−10,−10).</p>
+      </div>
+      <div class="quote" style="--accent:#dc2626; background:#fff1f2; border-color:#f87171;">“Kita seperti dua pengemudi yang saling menantang: satu membanting setir disebut pengecut — tapi kalau tidak ada yang membanting setir, keduanya disebut korban.”<span class="who">— Bertrand Russell, tentang Perang Dingin (1959)</span></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Chicken Game di Peta Game Theory-mu</h2>
+    <div class="sub">Edisi ini menyambung empat edisi sebelumnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <ul class="list" style="--accent:#0e7490;">
+        <li><b>#011 Prisoner's Dilemma:</b> hasil terburuk = <b>dikhianati sendirian</b>; solusinya kooperasi. Di Chicken, hasil terburuk = <b>sama-sama keras kepala</b>; solusinya justru ada pihak yang mundur. Dua permainan, dua logika berbeda — jangan sampai tertukar.</li>
+        <li><b>#012 Nash Equilibrium:</b> PD punya satu equilibrium (buruk); Chicken punya <b>dua equilibrium asimetris</b> — dan "negosiasi" sesungguhnya adalah pertarungan menentukan equilibrium mana yang terpilih.</li>
+        <li><b>#013 Zero-Sum vs Positive-Sum:</b> tabrakan (−10,−10) adalah <b>negative-sum</b> murni — eskalasi mengubah permainan menang-kalah kecil menjadi kehancuran besar bagi semua.</li>
+        <li><b>#014 Tit-for-Tat:</b> di Chicken <b>berulang</b>, reputasi "tidak pernah mundur" memang bernilai — tapi dua pemain ber-reputasi keras kepala yang bertemu = kecelakaan bersejarah. TfT mengingatkan: fleksibel membalas, cepat memaafkan.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">PD vs Chicken — Satu Tabel</div>
+        <svg width="100%" viewBox="0 0 390 216">
+          <rect x="8" y="10" width="374" height="40" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="16" y="35" font-size="12.5" font-weight="800" fill="#475569">ASPEK</text>
+          <text x="150" y="35" font-size="12.5" font-weight="800" fill="#0e7490">PRISONER'S D.</text>
+          <text x="275" y="35" font-size="12.5" font-weight="800" fill="#c2410c">CHICKEN</text>
+          <rect x="8" y="54" width="374" height="44" rx="9" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="16" y="74" font-size="11.5" font-weight="700" fill="#475569">Hasil terburuk</text>
+          <text x="150" y="74" font-size="11.5" fill="#0e7490">dikhianati sendiri</text>
+          <text x="275" y="74" font-size="11.5" fill="#c2410c">dua-duanya keras</text>
+          <text x="275" y="90" font-size="11.5" fill="#c2410c">kepala (tabrakan)</text>
+          <rect x="8" y="102" width="374" height="34" rx="9" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="16" y="124" font-size="11.5" font-weight="700" fill="#475569">Equilibrium</text>
+          <text x="150" y="124" font-size="11.5" fill="#0e7490">1 (buruk: D,D)</text>
+          <text x="275" y="124" font-size="11.5" fill="#c2410c">2 (asimetris)</text>
+          <rect x="8" y="140" width="374" height="34" rx="9" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+          <text x="16" y="162" font-size="11.5" font-weight="700" fill="#475569">Strategi kunci</text>
+          <text x="150" y="162" font-size="11.5" fill="#0e7490">bangun kerja sama</text>
+          <text x="275" y="162" font-size="11.5" fill="#c2410c">commit / mundur</text>
+          <rect x="8" y="178" width="374" height="30" rx="9" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+          <text x="195" y="198" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">PD: jangan khianat · Chicken: jangan keras kepala</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : STRATEGI & BAHAYA ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Strategi &amp; Bahayanya</span>
+    <h2>Senjata Commitment — dan Madman Theory</h2>
+    <div class="sub">Ampuh di tangan satu pemain, bencana di tangan dua pemain.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Contoh commitment nyata: negara mengumumkan secara publik <b>"kami tidak pernah bernegosiasi dengan penculik"</b>. Tujuannya bukan gengsi — tapi <b>menghilangkan opsi mundur di mata lawan</b>, sehingga lawan tidak pernah memulai permainan sama sekali.</p>
+      <p>Varian ekstremnya: <b>Madman Theory</b>. Nixon sengaja menyebarkan kesan bahwa ia "tidak stabil dan bisa menekan tombol nuklir kapan saja" — agar lawan takut dan mundur duluan. Di Chicken, <b>tampak tidak rasional bisa jadi keunggulan rasional</b>.</p>
+      <p>Tapi film <i>Dr. Strangelove</i> (1964) menunjukkan sisi gelapnya lewat <b>Doomsday Machine</b>: mesin pembalasan otomatis yang tidak bisa dimatikan — commitment sempurna, kecuali mereka <b>lupa memberi tahu lawan</b>. Commitment yang tidak terlihat tidak mengubah keputusan siapa pun.</p>
+      <div class="callout" style="margin-top:10px;">⚠ Commitment hanya bekerja jika <b>diumumkan</b> — dan jangan commit pada posisi yang menghancurkanmu bila lawan <b>juga</b> commit.</div>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Skala Eskalasi Chicken</div>
+        <svg width="100%" viewBox="0 0 380 226">
+          <defs>
+            <marker id="arr15e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <line x1="30" y1="200" x2="350" y2="200" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="30" y1="200" x2="30" y2="16" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="16" y="112" font-size="11.5" font-weight="700" fill="#64748b" transform="rotate(-90 16 112)">RISIKO TABRAKAN</text>
+          <!-- kurva eskalasi -->
+          <path d="M30 185 C120 178, 190 150, 245 105 C285 72, 315 42, 340 24" fill="none" stroke="#dc2626" stroke-width="4"/>
+          <circle cx="90" cy="181" r="6" fill="#16a34a"/>
+          <text x="90" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">gertakan verbal</text>
+          <circle cx="185" cy="152" r="6" fill="#f59e0b"/>
+          <text x="185" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">commit publik</text>
+          <circle cx="268" cy="90" r="6" fill="#ea580c"/>
+          <text x="268" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">bakar jembatan</text>
+          <circle cx="338" cy="26" r="7" fill="#dc2626"/>
+          <text x="330" y="16" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">dua-duanya terkunci → ☠</text>
+          <text x="190" y="240" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">SEMAKIN KUAT COMMITMENT →</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Tiap anak tangga eskalasi membuatmu makin sulit mundur. Pertanyaannya bukan "seberapa berani kamu" — tapi <b>"apakah hadiahnya sebanding dengan (−10,−10)?"</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#c2410c">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Prosedur 4 Langkah Saat Kamu Terjebak Adu Nyali</h2>
+    <div class="sub">Dipakai sebelum eskalasi berjalan terlalu jauh.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05; justify-content:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs>
+          <marker id="arr15s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#c2410c"/>
+          </marker>
+        </defs>
+        <!-- siklus 4 langkah -->
+        <rect x="30" y="30" width="255" height="120" rx="16" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/>
+        <text x="50" y="62" font-size="15" font-weight="800" fill="#9a3412">① DETEKSI PERMAINANNYA</text>
+        <text x="50" y="88" font-size="12.5" fill="#7c2d12">Apakah ini Chicken? Ciri: dua pihak</text>
+        <text x="50" y="108" font-size="12.5" fill="#7c2d12">menunggu, biaya deadlock naik terus,</text>
+        <text x="50" y="128" font-size="12.5" fill="#7c2d12">dan "yang mundur duluan" tampak kalah.</text>
+        <rect x="335" y="30" width="255" height="120" rx="16" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+        <text x="355" y="62" font-size="15" font-weight="800" fill="#854d0e">② HITUNG TARUHANNYA</text>
+        <text x="355" y="88" font-size="12.5" fill="#713f12">Tulis angkanya: nilai "menang gengsi"</text>
+        <text x="355" y="108" font-size="12.5" fill="#713f12">vs biaya tabrakan versimu. Kalau tabrakan</text>
+        <text x="355" y="128" font-size="12.5" fill="#713f12">10× lebih mahal — ini bukan soal nyali.</text>
+        <rect x="335" y="230" width="255" height="120" rx="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+        <text x="355" y="262" font-size="15" font-weight="800" fill="#5b21b6">③ PILIH: COMMIT ATAU PINTU KELUAR</text>
+        <text x="355" y="288" font-size="12.5" fill="#4c1d95">Kalau taruhannya layak: commit yang</text>
+        <text x="355" y="308" font-size="12.5" fill="#4c1d95">terlihat &amp; kredibel. Kalau tidak: buatkan</text>
+        <text x="355" y="328" font-size="12.5" fill="#4c1d95">lawan jalan mundur yang terhormat.</text>
+        <rect x="30" y="230" width="255" height="120" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+        <text x="50" y="262" font-size="15" font-weight="800" fill="#15803d">④ MUNDUR STRATEGIS = MENANG</text>
+        <text x="50" y="288" font-size="12.5" fill="#166534">Mundur duluan bukan kekalahan kalau</text>
+        <text x="50" y="308" font-size="12.5" fill="#166534">kamu yang menghitung duluan. Khrushchev</text>
+        <text x="50" y="328" font-size="12.5" fill="#166534">"kalah gengsi" — dan menyelamatkan dunia.</text>
+        <!-- panah siklus -->
+        <line x1="285" y1="90" x2="335" y2="90" stroke="#c2410c" stroke-width="3.5" marker-end="url(#arr15s)"/>
+        <line x1="462" y1="150" x2="462" y2="230" stroke="#c2410c" stroke-width="3.5" marker-end="url(#arr15s)"/>
+        <line x1="335" y1="290" x2="285" y2="290" stroke="#c2410c" stroke-width="3.5" marker-end="url(#arr15s)"/>
+        <line x1="157" y1="230" x2="157" y2="150" stroke="#c2410c" stroke-width="3.5" marker-end="url(#arr15s)"/>
+        <text x="310" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">SIKLUS</text>
+        <text x="310" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">ADU NYALI</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p class="lead">Kebanyakan orang kalah di Chicken bukan karena kurang berani — tapi karena <b>tidak sadar sedang bermain</b>. Langkah ① saja sudah mengubah segalanya.</p>
+      <p>Tiga teknik "pintu keluar terhormat" (langkah ③) yang dipakai diplomat profesional:</p>
+      <ul class="list" style="--accent:#c2410c;">
+        <li><b>Tukar konsesi</b> — mundur dibarengi lawan memberi sesuatu, jadi tidak ada yang tampak kalah (Kuba: Soviet tarik misil ↔ AS janji tidak invasi Kuba).</li>
+        <li><b>Ubah frame</b> — dari "siapa yang menyerah" menjadi "siapa yang paling dewasa di ruangan ini".</li>
+        <li><b>Libatkan pihak ketiga</b> — mediator menyerap rasa malu, dua-duanya bisa mundur tanpa kehilangan muka.</li>
+      </ul>
+      <div class="callout" style="margin-top:10px;">💡 Ingat: di Chicken, <b>kekalahan terbesar bukan mundur — melainkan menolak mundur saat hitungannya sudah jelas.</b></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor &amp; Latihan 5 Menit</h2>
+    <div class="sub">Satu adu nyali yang sedang kamu mainkan tanpa sadar.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #dc2626; padding:14px 20px;">
+        <h3>🚩 Alarm: kamu sedang main Chicken bila…</h3>
+        <ul class="list" style="--accent:#dc2626; margin-top:8px;">
+          <li style="font-size:15.5px;">Kamu dan seseorang <b>saling menunggu</b> — dan kalimat di kepalamu adalah "kenapa harus aku yang duluan?"</li>
+          <li style="font-size:15.5px;">Biaya tidak bertindak <b>naik setiap hari</b> bagi dua-duanya, tapi tidak ada yang bergerak.</li>
+          <li style="font-size:15.5px;">Kamu mulai memperbesar gertakan <b>hanya supaya tidak terlihat lemah</b> — bukan karena hitungannya masuk akal.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Ganti pertanyaan <i>"siapa yang akan mundur?"</i> menjadi <b>"berapa harga tabrakannya, dan siapa yang lebih mampu membayarnya?"</b> Pertanyaan pertama tentang ego; pertanyaan kedua tentang matematika.</p>
+      </div>
+      <div class="quote" style="--accent:#dc2626; background:#fff1f2; border-color:#f87171;">“Pengecut adalah sebutan dari orang yang menang karena kamu mundur. Korban adalah sebutan untuk dua orang yang sama-sama tidak mau mundur.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pilih satu situasi "saling menunggu" di hidupmu (negosiasi, pertengkaran, keputusan yang menggantung), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#c2410c;">
+          <li style="font-size:15.5px;"><b>1.</b> Apa "tabrakannya" — hasil terburuk kalau dua-duanya terus diam? Beri nilai 1–10.</li>
+          <li style="font-size:15.5px;"><b>2.</b> Apa "malu jadi chicken"-nya — harga mundur duluan? Beri nilai 1–10. Bandingkan dua angka itu. Jujur.</li>
+          <li style="font-size:15.5px;"><b>3.</b> Kalau kamu memilih mundur strategis: <b>pintu keluar terhormat</b> apa yang bisa kamu buat untuk lawan, supaya dua-duanya selamat?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> di satu situasi kecil, jadilah orang yang <b>bergerak duluan secara sengaja</b> — kirim pesan, angkat telepon, ajukan angka. Rasakan bahwa itu terasa seperti menang, bukan kalah.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #015 · Chicken Game</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #431407 0%, #9a3412 55%, #ea580c 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#fdba74; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #015</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Chicken Game — Enam Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,186,116,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fdba74; font-weight:800; font-size:15px; margin-bottom:6px;">① Definisi</div>
+        <div style="color:#ffedd5; font-size:14.5px; line-height:1.45;">Dua pemain adu nyali; hasil terburuk terjadi saat dua-duanya menolak mundur — tabrakan (−10,−10).</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,186,116,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fdba74; font-weight:800; font-size:15px; margin-bottom:6px;">② Beda dengan Prisoner's Dilemma</div>
+        <div style="color:#ffedd5; font-size:14.5px; line-height:1.45;">Di PD yang buruk adalah dikhianati; di Chicken yang buruk adalah sama-sama keras kepala. Logikanya terbalik.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,186,116,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fdba74; font-weight:800; font-size:15px; margin-bottom:6px;">③ Dua equilibrium asimetris</div>
+        <div style="color:#ffedd5; font-size:14.5px; line-height:1.45;">Selalu ada satu pihak yang harus "kalah gengsi". Negosiasi adalah pertarungan menentukan siapa.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,186,116,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fdba74; font-weight:800; font-size:15px; margin-bottom:6px;">④ Commitment Schelling</div>
+        <div style="color:#ffedd5; font-size:14.5px; line-height:1.45;">Menang dengan menghilangkan opsi mundurmu sendiri — tapi harus terlihat, dan hanya aman dipakai satu pihak.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,186,116,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fdba74; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Mundur duluan bisa jadi menang</div>
+        <div style="color:#ffedd5; font-size:14.5px; line-height:1.45;">Khrushchev "chicken" di Kuba 1962 — dan menyelamatkan dunia. Mundur yang dihitung bukan kekalahan.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#ea580c; border:1px solid #fdba74; border-radius:14px; padding:16px 18px;">
+        <div style="color:#ffedd5; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #016 Tragedy of the Commons</div>
+        <div style="color:#fff7ed; font-size:14.5px; line-height:1.45;">Kenapa hal yang rasional untukmu bisa menghancurkan semua orang — dan bagaimana komunitas menghentikannya.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#fb923c;">
+    <span>Daily Wisdom #015 · Chicken Game</span>
+    <span style="color:#fdba74; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>

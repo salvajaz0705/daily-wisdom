@@ -19,7 +19,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 012 — Nash Equilibrium: titik stabil dalam persaingan *(done)*
 - [x] 013 — Zero-Sum vs Positive-Sum Game *(done)*
 - [x] 014 — Tit-for-Tat: strategi terbaik untuk interaksi berulang *(done)*
-- [ ] 015 — Chicken Game: siapa yang mundur duluan
+- [x] 015 — Chicken Game: siapa yang mundur duluan *(done)*
 - [ ] 016 — Tragedy of the Commons
 - [ ] 017 — Signaling & Information Asymmetry (lemon market)
 - [ ] 018 — First-Mover Advantage vs Second-Mover Advantage
