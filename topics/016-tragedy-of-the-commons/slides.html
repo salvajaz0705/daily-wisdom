@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #016 — Tragedy of the Commons</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #022c22 0%, #065f46 55%, #059669 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:70px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <!-- padang rumput -->
+      <ellipse cx="210" cy="262" rx="200" ry="34" fill="#064e3b" stroke="#34d399" stroke-width="2" opacity=".8"/>
+      <path d="M20 250 Q210 218 400 250 L400 268 Q210 236 20 268 Z" fill="#065f46" opacity=".6"/>
+      <!-- domba-domba -->
+      <g stroke="#a7f3d0" stroke-width="3" fill="#d1fae5">
+        <ellipse cx="90" cy="200" rx="30" ry="20"/>
+        <circle cx="122" cy="192" r="12"/>
+        <ellipse cx="200" cy="176" rx="30" ry="20"/>
+        <circle cx="232" cy="168" r="12"/>
+        <ellipse cx="310" cy="200" rx="30" ry="20"/>
+        <circle cx="342" cy="192" r="12"/>
+        <ellipse cx="150" cy="232" rx="26" ry="17"/>
+        <circle cx="178" cy="225" r="10"/>
+        <ellipse cx="262" cy="234" rx="26" ry="17"/>
+        <circle cx="290" cy="227" r="10"/>
+      </g>
+      <!-- rumput habis -->
+      <g stroke="#fbbf24" stroke-width="2.5">
+        <line x1="60" y1="258" x2="60" y2="248"/><line x1="70" y1="259" x2="70" y2="250"/>
+        <line x1="180" y1="252" x2="180" y2="242"/><line x1="190" y1="253" x2="190" y2="244"/>
+        <line x1="330" y1="256" x2="330" y2="246"/><line x1="340" y1="257" x2="340" y2="248"/>
+      </g>
+      <text x="210" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#6ee7b7">satu padang, semua gembala, semua serakah</text>
+      <text x="210" y="64" text-anchor="middle" font-size="12.5" fill="#a7f3d0">"+1 domba lagi" — masuk akal untuk tiap orang…</text>
+      <text x="210" y="86" text-anchor="middle" font-size="12.5" fill="#a7f3d0">…sampai padangnya habis untuk semua orang</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#6ee7b7; font-weight:700;">DAILY WISDOM · EDISI #016 · GAME THEORY</div>
+    <h1 style="font-size:60px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:700px;">
+      Tragedy of<br>the Commons
+    </h1>
+    <p style="font-size:24px; color:#a7f3d0; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Kenapa hal yang rasional untukmu bisa menghancurkan semua orang —
+      dan bagaimana komunitas menghentikannya tanpa pemerintah.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(110,231,183,.14); border:1px solid #6ee7b7; color:#a7f3d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Sumber Daya Bersama</span>
+      <span style="background:rgba(248,113,113,.14); border:1px solid #f87171; color:#fecaca; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Lingkungan</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#34d399;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#6ee7b7; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#047857">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Padang Rumput yang Dimakan Habis</h2>
+    <div class="sub">Satu esai tahun 1968 yang mengubah cara dunia melihat sumber daya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead">Tahun 1968, ekolog <b>Garrett Hardin</b> menulis esai legendaris di jurnal <i>Science</i>: bayangkan <b>padang rumput bersama</b> (the commons) yang bebas dipakai semua gembala di desa.</p>
+      <p>Setiap gembala berpikir: <b>"Kalau aku menambah satu domba lagi, untungnya 100% jadi milikku — sementara kerusakan padangnya ditanggung semua orang."</b> Hitungan itu benar. Masalahnya: <b>semua gembala menghitung hal yang sama.</b></p>
+      <p>Hasilnya tak terhindarkan: padang kelebihan muatan, rumput habis, semua domba kelaparan. Hardin menyebutnya <b>tragedi</b> — bukan karena ada penjahat, tapi karena kehancuran lahir dari <b>keputusan rasional setiap individu</b>.</p>
+      <p style="font-size:16.5px; color:#475569;">Definisi formalnya: <b>situasi di mana sumber daya bersama yang terbatas dieksploitasi berlebihan karena keuntungan bersifat pribadi, sementara biayanya dibagi kolektif.</b></p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Logika "+1 Domba Lagi"</div>
+        <svg width="100%" viewBox="0 0 380 222">
+          <defs>
+            <marker id="arr16d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#047857"/>
+            </marker>
+          </defs>
+          <rect x="15" y="12" width="350" height="56" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="32" y="35" font-size="14" font-weight="800" fill="#15803d">UNTUNGKU: +1 domba penuh (100% milikku)</text>
+          <text x="32" y="56" font-size="12.5" fill="#166534">dijual, disembelih, diambil susunya — semua untukku</text>
+          <rect x="15" y="80" width="350" height="56" rx="12" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"/>
+          <text x="32" y="103" font-size="14" font-weight="800" fill="#854d0e">BIAYAKU: rumput berkurang sedikit (dibagi 100)</text>
+          <text x="32" y="124" font-size="12.5" fill="#713f12">praktis tak terasa — jadi kenapa tidak?</text>
+          <line x1="190" y1="136" x2="190" y2="156" stroke="#047857" stroke-width="3" marker-end="url(#arr16d)"/>
+          <rect x="15" y="160" width="350" height="50" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="32" y="182" font-size="14" font-weight="800" fill="#b91c1c">× 100 GEMBALA BERPIKIR SAMA</text>
+          <text x="32" y="202" font-size="12.5" fill="#991b1b">padang habis — semua rugi, tidak ada yang "salah"</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Rumus tragedinya: <b>keuntungan diprivatisasi, kerugian disosialisasikan.</b> Selama struktur ini ada, kehancuran hanya soal waktu.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Ini Prisoner's Dilemma Versi 100 Pemain</h2>
+    <div class="sub">Struktur permainannya persis sama — hanya jumlah pemainnya yang beda.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Ingat Prisoner's Dilemma (#011)? Dua orang, masing-masing lebih untung mengkhianati apa pun pilihan lawan → dua-duanya berakhir buruk. <b>Tragedy of the Commons adalah PD dengan N pemain</b> — dan itu membuatnya jauh lebih berbahaya.</p>
+      <p>"Menahan diri" (tidak menambah domba) = <b>kooperasi</b>. "Menambah domba" = <b>defect</b>. Perhatikan strukturnya:</p>
+      <ul class="list" style="--accent:#dc2626;">
+        <li>Kalau orang lain menahan diri → kamu untung besar dengan menambah domba (padang masih sehat).</li>
+        <li>Kalau orang lain menambah domba → kamu <b>rugi kalau menahan diri</b> (padang habis, kamu tidak kebagian).</li>
+        <li>Jadi apa pun yang dilakukan orang lain, <b>menambah domba selalu langkah terbaikmu</b> — persis logika defect di PD.</li>
+      </ul>
+      <p>Yang membuat versi N-pemain lebih kejam: di PD 2 orang kamu bisa menatap lawanmu dan membangun kepercayaan (#014). Di commons, <b>kamu bahkan tidak tahu siapa 99 "lawanmu"</b> — mustahil bernegosiasi dengan lautan orang asing.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Payoff: Menahan Diri vs Menambah</div>
+        <svg width="100%" viewBox="0 0 390 220">
+          <rect x="8" y="10" width="374" height="40" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="16" y="35" font-size="12" font-weight="800" fill="#475569">PILIHANMU</text>
+          <text x="212" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">MEREKA MENAHAN</text>
+          <text x="332" y="35" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">MEREKA MENAMBAH</text>
+          <rect x="8" y="54" width="374" height="52" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="16" y="76" font-size="12" font-weight="800" fill="#15803d">Kamu menahan diri</text>
+          <text x="16" y="94" font-size="11.5" fill="#166534">padang sehat, bagian adil</text>
+          <text x="170" y="86" font-size="13" font-weight="800" fill="#15803d">+2 (baik)</text>
+          <text x="310" y="76" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">−5 (padang habis,</text>
+          <text x="310" y="94" text-anchor="middle" font-size="11.5" fill="#b91c1c">kamu tak kebagian)</text>
+          <rect x="8" y="110" width="374" height="52" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="16" y="132" font-size="12" font-weight="800" fill="#b91c1c">Kamu menambah domba</text>
+          <text x="16" y="150" font-size="11.5" fill="#991b1b">domba ekstra = untung pribadi</text>
+          <text x="170" y="142" font-size="13" font-weight="800" fill="#15803d">+4 (terbaik!)</text>
+          <text x="312" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">−3 (hancur)</text>
+          <rect x="8" y="170" width="374" height="40" rx="9" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+          <text x="195" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Menambah menang di KEDUA kolom → semua menambah</text>
+          <text x="195" y="204" text-anchor="middle" font-size="11.5" fill="#9a3412">→ padang habis. Itulah "tragedi"-nya.</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Bukan Keserakahan — Tapi Struktur</h2>
+    <div class="sub">Orang baik di sistem buruk tetap menghasilkan tragedi.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Insight paling penting dari Hardin: tragedi ini <b>bukan cerita tentang manusia jahat</b>. Ganti semua gembala dengan orang paling baik di desa — selama aturannya sama, padangnya tetap habis. Yang rusak adalah <b>struktur insentifnya</b>, bukan orangnya.</p>
+      <p>Tiga syarat yang membuat sebuah commons rapuh:</p>
+      <ul class="list" style="--accent:#8b5cf6;">
+        <li><b>Rival tapi tak ekskludabel</b> — konsumsimu mengurangi jatah orang lain, tapi tidak ada yang bisa melarangmu ikut memakai (ikan di laut, udara bersih, jalan raya).</li>
+        <li><b>Tidak ada harga</b> — memakai lebih banyak tidak membuatmu membayar lebih mahal.</li>
+        <li><b>Tidak ada umpan balik cepat</b> — kerusakan baru terasa bertahun-tahun kemudian, saat semua sudah terlambat.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Dan satu fakta yang jarang disadari: <b>pemakaian wajar oleh semua orang sekaligus bisa jadi berlebihan.</b> Tidak perlu ada yang serakah — cukup semua orang memakai "jatah wajarnya" pada saat bersamaan.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Kapasitas vs Pemakaian Kolektif</div>
+        <svg width="100%" viewBox="0 0 380 216">
+          <defs>
+            <marker id="arr16c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#8b5cf6"/>
+            </marker>
+          </defs>
+          <line x1="30" y1="190" x2="355" y2="190" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="30" y1="190" x2="30" y2="20" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- garis kapasitas -->
+          <line x1="30" y1="80" x2="355" y2="80" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 8"/>
+          <text x="350" y="72" text-anchor="end" font-size="11.5" font-weight="800" fill="#dc2626">BATAS REGENERASI PADANG</text>
+          <!-- kurva pemakaian -->
+          <path d="M30 165 C110 155, 180 130, 250 95 C300 72, 330 55, 350 45" fill="none" stroke="#8b5cf6" stroke-width="4"/>
+          <circle cx="252" cy="94" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+          <text x="262" y="112" font-size="11" font-weight="800" fill="#b45309">titik lewat batas:</text>
+          <text x="262" y="128" font-size="11" font-weight="700" fill="#b45309">semua merasa "wajar"</text>
+          <circle cx="345" cy="48" r="7" fill="#dc2626"/>
+          <text x="337" y="40" text-anchor="end" font-size="11" font-weight="800" fill="#b91c1c">kehancuran total</text>
+          <text x="190" y="208" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">WAKTU → (tiap orang "+1 domba" per tahun)</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Tragedi commons jarang terasa saat terjadi — ia terasa <b>bertahun-tahun setelahnya</b>, saat stoknya sudah tidak bisa pulih.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Kamu Hidup di Dalam Puluhan Commons</h2>
+    <div class="sub">Sebagian sudah hancur, sebagian sedang menuju ke sana.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #0e7490;">
+        <h3>🐟 Perikanan laut dunia</h3>
+        <p style="font-size:15.5px;">Contoh buku teks paling nyata: stok ikan cod Atlantik Utara <b>kolaps total di 1992</b> setelah puluhan tahun setiap kapal menambah jaring dan tenaga — 35.000 nelayan kehilangan pekerjaan, dan stoknya tidak pulih sampai sekarang. Tidak ada kapal yang "jahat"; semua hanya menangkap "sedikit lebih banyak".</p>
+      </div>
+      <div class="card" style="border-left:6px solid #dc2626;">
+        <h3>🌍 Iklim &amp; atmosfer</h3>
+        <p style="font-size:15.5px;">Atmosfer adalah commons terbesar di planet ini. Untung ekonomi dari membakar karbon = privat (negaraku, perusahaanku). Biayanya = dibagi 8 miliar manusia dan generasi berikutnya. Persis rumus Hardin — dan kenapa perjanjian iklim begitu sulit: <b>setiap negara lebih untung jadi free-rider.</b></p>
+      </div>
+      <div class="card" style="border-left:6px solid #8b5cf6;">
+        <h3>🚗 Macet di jalan raya</h3>
+        <p style="font-size:15.5px;">Jalan tol gratis: tiap pengemudi berpikir "satu mobil lagi tak apa" → jam sibuk semua terjebak. Inilah alasan <b>road pricing</b> (ERP, ganjil-genap, congestion charge London) bekerja — ia memberi harga pada commons.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f59e0b;">
+        <h3>💧 Air tanah</h3>
+        <p style="font-size:15.5px;">Di banyak daerah, setiap petani memompa air tanah "sedikit lebih dalam" tiap tahun. Secara individu masuk akal — sampai permukaan air turun puluhan meter dan sumur semua orang kering bersamaan. Terjadi dari California sampai India.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a;">
+        <h3>🏢 Commons mini di kantor</h3>
+        <p style="font-size:15.5px;">Kulkas bersama yang selalu kotor, meeting tanpa agenda yang memakan waktu semua orang, "siapa pun boleh pinjem" yang berujung barang hilang — tragedi commons skala kecil yang kamu temui tiap minggu. Struktur persis sama, taruhannya lebih kecil.</p>
+      </div>
+      <div class="quote" style="--accent:#047857; background:#ecfdf5; border-color:#34d399;">“Kebebasan di dalam commons membawa kehancuran bagi semua.”<span class="who">— Garrett Hardin, The Tragedy of the Commons (1968)</span></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Puzzle Kelima dalam Peta Game Theory-mu</h2>
+    <div class="sub">Edisi ini menyatukan semua edisi sebelumnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <ul class="list" style="--accent:#0e7490;">
+        <li><b>#011 Prisoner's Dilemma:</b> commons adalah PD N-pemain. "Menambah domba" = defect; "menahan diri" = kooperasi. Equilibrium-nya sama: semua defect, semua rugi.</li>
+        <li><b>#012 Nash Equilibrium:</b> eksploitasi berlebihan <b>adalah</b> Nash equilibrium — tidak ada satu pemain pun yang bisa untung dengan menahan diri sendirian. Itulah kenapa kesadaran pribadi ("aku pakai plastik lebih sedikit") tidak cukup.</li>
+        <li><b>#013 Zero-Sum vs Negative-Sum:</b> commons yang hancur adalah permainan <b>negative-sum terbesar</b> — total kerugian jauh melebihi total keuntungan yang pernah dipetik.</li>
+        <li><b>#014 Tit-for-Tat:</b> di komunitas kecil yang saling kenal, TfT bekerja — reputasi dan sanksi sosial menjaga kerja sama. Inilah celah yang nanti dibuktikan Elinor Ostrom.</li>
+        <li><b>#015 Chicken Game:</b> negosiasi iklim antarnegara adalah Chicken <b>di atas</b> commons — semua menunggu siapa yang berkorban duluan, sementara biaya deadlock naik terus.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Eskalasi Skala Dilema</div>
+        <svg width="100%" viewBox="0 0 390 216">
+          <defs>
+            <marker id="arr16k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0e7490"/>
+            </marker>
+          </defs>
+          <rect x="20" y="14" width="350" height="44" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+          <text x="195" y="33" text-anchor="middle" font-size="12.5" font-weight="800" fill="#155e75">#011 PD — 2 pemain</text>
+          <text x="195" y="50" text-anchor="middle" font-size="11" fill="#0e7490">bisa diselesaikan lewat kepercayaan berdua</text>
+          <line x1="195" y1="58" x2="195" y2="76" stroke="#0e7490" stroke-width="3" marker-end="url(#arr16k)"/>
+          <rect x="20" y="80" width="350" height="44" rx="10" fill="#a5f3fc" stroke="#0891b2" stroke-width="2"/>
+          <text x="195" y="99" text-anchor="middle" font-size="12.5" font-weight="800" fill="#155e75">#014 TfT — 2 pemain, berulang</text>
+          <text x="195" y="116" text-anchor="middle" font-size="11" fill="#0e7490">kerja sama bisa tumbuh dari interaksi</text>
+          <line x1="195" y1="124" x2="195" y2="142" stroke="#0e7490" stroke-width="3" marker-end="url(#arr16k)"/>
+          <rect x="20" y="146" width="350" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="195" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">#016 COMMONS — N pemain, anonim</text>
+          <text x="195" y="186" text-anchor="middle" font-size="11" fill="#991b1b">kepercayaan personal mustahil → butuh ATURAN, bukan niat baik</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Makin banyak pemain, makin mustahil solusi moral-individual — dan makin penting <b>desain aturan</b>. Itulah topik slide berikutnya.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SOLUSI OSTROM ================= -->
+<section class="slide" style="--accent:#047857">
+  <header>
+    <span class="tag">Jalan Keluar</span>
+    <h2>Elinor Ostrom: Tragedi Itu Tidak Ditakdirkan</h2>
+    <div class="sub">Wanita pertama peraih Nobel Ekonomi (2009) — dan ia membawa bukti, bukan teori.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Hardin bilang hanya ada dua jalan: <b>privatisasi</b> (jadikan milik seseorang) atau <b>regulasi negara</b> (atur dari atas). Selama 40 tahun dunia percaya itu. Lalu <b>Elinor Ostrom</b> keliling dunia meneliti komunitas nyata — dan menemukan <b>jalan ketiga</b>.</p>
+      <p>Dari petani irigasi di Bali (subak, 1.000 tahun lestari), nelayan di Turki, sampai hutan komunal di Nepal, ia menemukan komunitas yang mengelola commons <b>selama berabad-abad tanpa runtuh</b> — tanpa pasar, tanpa pemerintah pusat.</p>
+      <p>Rahasianya bukan manusia yang lebih baik, melainkan <b>desain aturan yang lebih cerdas</b>. Inti prinsip Ostrom:</p>
+      <ul class="list" style="--accent:#047857;">
+        <li><b>Batas keanggotaan jelas</b> — siapa yang boleh memakai, siapa yang tidak.</li>
+        <li><b>Aturan dibuat oleh pemakai sendiri</b> — bukan dijatuhkan dari atas.</li>
+        <li><b>Monitoring oleh sesama anggota</b> — yang mengawasi adalah yang terkena dampak.</li>
+        <li><b>Sanksi bertingkat</b> — pelanggar pertama diperingatkan, bukan langsung dihukum mati sosial.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Tiga Cara Menjinakkan Commons</div>
+        <svg width="100%" viewBox="0 0 380 216">
+          <rect x="15" y="12" width="350" height="56" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+          <text x="32" y="35" font-size="13.5" font-weight="800" fill="#334155">① PRIVATISASI <tspan font-weight="400" fill="#64748b">— beri pemilik → ia jaga asetnya</tspan></text>
+          <text x="32" y="55" font-size="11.5" fill="#64748b">gagal untuk: laut lepas, atmosfer (tak bisa dipagari)</text>
+          <rect x="15" y="78" width="350" height="56" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+          <text x="32" y="101" font-size="13.5" font-weight="800" fill="#334155">② REGULASI NEGARA <tspan font-weight="400" fill="#64748b">— kuota, pajak, larangan</tspan></text>
+          <text x="32" y="121" font-size="11.5" fill="#64748b">gagal saat: pengawasan mahal, aturan tak cocok lokal</text>
+          <rect x="15" y="144" width="350" height="60" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+          <text x="32" y="167" font-size="13.5" font-weight="800" fill="#065f46">③ TATA KELOLA KOMUNITAS (OSTROM)</text>
+          <text x="32" y="187" font-size="11.5" fill="#047857">aturan lokal + monitoring sosial + sanksi bertingkat</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Ostrom tidak bilang ③ selalu menang — ia bilang <b>jangan anggap tragedi itu otomatis</b>. Komunitas yang rancangannya benar bisa lestari lebih lama dari regulasi mana pun.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#047857">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Prosedur 4 Langkah Menyelamatkan Commons-mu</h2>
+    <div class="sub">Berlaku dari kulkas kantor sampai grup chat keluarga.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05; justify-content:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs>
+          <marker id="arr16s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#047857"/>
+          </marker>
+        </defs>
+        <rect x="30" y="30" width="255" height="120" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+        <text x="50" y="62" font-size="15" font-weight="800" fill="#065f46">① NAMAI COMMONS-NYA</text>
+        <text x="50" y="88" font-size="12.5" fill="#064e3b">Apa sumber daya bersamanya? Siapa</text>
+        <text x="50" y="108" font-size="12.5" fill="#064e3b">pemakainya? Apa yang menipis? Kalau</text>
+        <text x="50" y="128" font-size="12.5" fill="#064e3b">tak bisa dinamai, tak bisa dikelola.</text>
+        <rect x="335" y="30" width="255" height="120" rx="16" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+        <text x="355" y="62" font-size="15" font-weight="800" fill="#854d0e">② UKUR STOK &amp; ARUS</text>
+        <text x="355" y="88" font-size="12.5" fill="#713f12">Berapa kapasitas regenerasinya? Berapa</text>
+        <text x="355" y="108" font-size="12.5" fill="#713f12">pemakaian total sekarang? Data kecil</text>
+        <text x="355" y="128" font-size="12.5" fill="#713f12">mengalahkan debat panjang.</text>
+        <rect x="335" y="230" width="255" height="120" rx="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+        <text x="355" y="262" font-size="15" font-weight="800" fill="#5b21b6">③ ATURAN DARI PEMAKAI</text>
+        <text x="355" y="288" font-size="12.5" fill="#4c1d95">Kumpulkan yang terkena dampak, buat</text>
+        <text x="355" y="308" font-size="12.5" fill="#4c1d95">aturan bersama (bukan titip ke "manajemen").</text>
+        <text x="355" y="328" font-size="12.5" fill="#4c1d95">Aturan buatan sendiri dijaga sendiri.</text>
+        <rect x="30" y="230" width="255" height="120" rx="16" fill="#cffafe" stroke="#0891b2" stroke-width="3"/>
+        <text x="50" y="262" font-size="15" font-weight="800" fill="#155e75">④ MONITOR + SANKSI RINGAN</text>
+        <text x="50" y="288" font-size="12.5" fill="#155e75">Pengawas = sesama pemakai. Pelanggar</text>
+        <text x="50" y="308" font-size="12.5" fill="#155e75">pertama: teguran ramah. Berulang: sanksi</text>
+        <text x="50" y="328" font-size="12.5" fill="#155e75">naik. Cepat memaafkan, seperti TfT.</text>
+        <line x1="285" y1="90" x2="335" y2="90" stroke="#047857" stroke-width="3.5" marker-end="url(#arr16s)"/>
+        <line x1="462" y1="150" x2="462" y2="230" stroke="#047857" stroke-width="3.5" marker-end="url(#arr16s)"/>
+        <line x1="335" y1="290" x2="285" y2="290" stroke="#047857" stroke-width="3.5" marker-end="url(#arr16s)"/>
+        <line x1="157" y1="230" x2="157" y2="150" stroke="#047857" stroke-width="3.5" marker-end="url(#arr16s)"/>
+        <text x="310" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">SIKLUS</text>
+        <text x="310" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">PENGELOLAAN</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p class="lead">Kabar baiknya: kamu tidak perlu menunggu pemerintah atau CEO untuk memperbaiki commons di sekitarmu. Komunitas kecil adalah tempat tata kelola Ostrom <b>paling mudah dimulai</b>.</p>
+      <p>Contoh penerapan minggu ini:</p>
+      <ul class="list" style="--accent:#047857;">
+        <li><b>Kulkas kantor</b> — bukan memo "diharap kerja samanya", tapi aturan tertulis + jadwal piket bersama + label nama. Itu ①③④ sekaligus.</li>
+        <li><b>Grup chat komunitas</b> — aturan topik, jam posting promosi, admin dari anggota sendiri (bukan "ditunjuk").</li>
+        <li><b>Uang kas bersama</b> — laporan terbuka tiap bulan (monitoring) + bendahara bergilir (batas keanggotaan jelas).</li>
+      </ul>
+      <div class="callout" style="margin-top:10px;">💡 Pola yang sama selalu menang: <b>aturan jelas + diawasi sesama + sanksi bertingkat.</b> Bukan kampanye moral.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor &amp; Latihan 5 Menit</h2>
+    <div class="sub">Satu commons di hidupmu yang sedang menipis pelan-pelan.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #dc2626; padding:14px 20px;">
+        <h3>🚩 Alarm: ini commons yang menuju tragedi bila…</h3>
+        <ul class="list" style="--accent:#dc2626; margin-top:8px;">
+          <li style="font-size:15.5px;">Semua orang bilang <b>"bukan urusanku"</b> — tapi semua ikut memakai.</li>
+          <li style="font-size:15.5px;">Kualitasnya <b>menurun pelan-pelan</b> dan tidak ada yang bisa menyalahkan siapa pun.</li>
+          <li style="font-size:15.5px;">Solusi yang ditawarkan cuma <b>"ayo lebih sadar dong"</b> — moral tanpa aturan, tanpa monitoring.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Setiap kali mendengar <i>"kok begini terus ya"</i> tentang sesuatu yang dipakai bersama, tanya: <b>"aturannya apa, siapa yang mengawasi, dan apa sanksinya?"</b> Kalau tiga-tiganya kosong — kamu sudah menemukan tragedinya sebelum terjadi.</p>
+      </div>
+      <div class="quote" style="--accent:#047857; background:#ecfdf5; border-color:#34d399;">“Tidak ada solusi teknis untuk masalah yang sebenarnya adalah masalah tata kelola.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pilih satu sumber daya bersama di hidupmu (kulkas, kas, grup chat, waktu meeting, bahkan "perhatian" di grup keluarga), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#047857;">
+          <li style="font-size:15.5px;"><b>1.</b> Apa yang sedang menipis? Siapa saja pemakainya — dan bisakah kamu menyebut batas keanggotaannya?</li>
+          <li style="font-size:15.5px;"><b>2.</b> Aturan apa yang <b>sekarang</b> berlaku — tertulis atau cuma "asumsi"? Siapa yang mengawasi?</li>
+          <li style="font-size:15.5px;"><b>3.</b> Rancang satu aturan ala Ostrom untuknya: jelas, dibuat bersama, dengan sanksi ringan untuk pelanggar pertama.</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> usulkan <b>satu aturan konkret</b> (bukan imbauan moral) untuk satu commons kecil di sekitarmu — dan lihat bagaimana reaksi orang berubah saat aturannya masuk akal.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #016 · Tragedy of the Commons</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #022c22 0%, #065f46 55%, #059669 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#6ee7b7; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #016</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Tragedy of the Commons — Enam Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(110,231,183,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#6ee7b7; font-weight:800; font-size:15px; margin-bottom:6px;">① Definisi</div>
+        <div style="color:#d1fae5; font-size:14.5px; line-height:1.45;">Sumber daya bersama habis karena untung bersifat pribadi, sementara biayanya dibagi semua orang.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(110,231,183,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#6ee7b7; font-weight:800; font-size:15px; margin-bottom:6px;">② PD versi N-pemain</div>
+        <div style="color:#d1fae5; font-size:14.5px; line-height:1.45;">"Menambah" selalu langkah terbaik apa pun pilihan orang lain → semua menambah → semua rugi.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(110,231,183,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#6ee7b7; font-weight:800; font-size:15px; margin-bottom:6px;">③ Bukan keserakahan, tapi struktur</div>
+        <div style="color:#d1fae5; font-size:14.5px; line-height:1.45;">Orang baik dalam sistem tanpa harga, tanpa batas, tanpa umpan balik tetap menghasilkan tragedi.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(110,231,183,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#6ee7b7; font-weight:800; font-size:15px; margin-bottom:6px;">④ Solusi Ostrom (Nobel 2009)</div>
+        <div style="color:#d1fae5; font-size:14.5px; line-height:1.45;">Jalan ketiga: komunitas mengatur dirinya — batas jelas, aturan buatan pemakai, monitoring sosial, sanksi bertingkat.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(110,231,183,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#6ee7b7; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Moral tanpa aturan selalu kalah</div>
+        <div style="color:#d1fae5; font-size:14.5px; line-height:1.45;">Kampanye "lebih sadar dong" tidak mengubah insentif. Aturan + pengawasan + sanksi ringan yang mengubahnya.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#059669; border:1px solid #6ee7b7; border-radius:14px; padding:16px 18px;">
+        <div style="color:#d1fae5; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #017 Signaling &amp; Lemon Market</div>
+        <div style="color:#ecfdf5; font-size:14.5px; line-height:1.45;">Kenapa mobil bekas bagus susah dijual — dan bagaimana "sinyal mahal" membuktikan kualitas yang tak terlihat.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#34d399;">
+    <span>Daily Wisdom #016 · Tragedy of the Commons</span>
+    <span style="color:#6ee7b7; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>
