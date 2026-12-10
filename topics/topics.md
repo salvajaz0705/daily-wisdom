@@ -21,7 +21,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 014 — Tit-for-Tat: strategi terbaik untuk interaksi berulang *(done)*
 - [x] 015 — Chicken Game: siapa yang mundur duluan *(done)*
 - [x] 016 — Tragedy of the Commons *(done)*
-- [ ] 017 — Signaling & Information Asymmetry (lemon market)
+- [x] 017 — Signaling & Information Asymmetry (lemon market) *(done)*
 - [ ] 018 — First-Mover Advantage vs Second-Mover Advantage
 
 ## Finance & Investasi

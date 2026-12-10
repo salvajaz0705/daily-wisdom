@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #017 — Signaling & Lemon Market</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #7c3aed 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:75px; opacity:.95" width="420" height="290" viewBox="0 0 420 290" fill="none">
+      <defs>
+        <marker id="arr17c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#c4b5fd"/>
+        </marker>
+      </defs>
+      <!-- dua mobil: peach vs lemon -->
+      <g>
+        <rect x="40" y="105" width="90" height="36" rx="9" fill="#059669" stroke="#6ee7b7" stroke-width="3"/>
+        <rect x="60" y="86" width="52" height="25" rx="7" fill="#059669" stroke="#6ee7b7" stroke-width="3"/>
+        <circle cx="62" cy="145" r="11" fill="#1c1917" stroke="#6ee7b7" stroke-width="3"/>
+        <circle cx="112" cy="145" r="11" fill="#1c1917" stroke="#6ee7b7" stroke-width="3"/>
+        <text x="85" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#6ee7b7">mobil bagus (peach)</text>
+      </g>
+      <g>
+        <rect x="290" y="105" width="90" height="36" rx="9" fill="#ca8a04" stroke="#fde047" stroke-width="3"/>
+        <rect x="310" y="86" width="52" height="25" rx="7" fill="#ca8a04" stroke="#fde047" stroke-width="3"/>
+        <circle cx="312" cy="145" r="11" fill="#1c1917" stroke="#fde047" stroke-width="3"/>
+        <circle cx="362" cy="145" r="11" fill="#1c1917" stroke="#fde047" stroke-width="3"/>
+        <text x="335" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#fde047">mobil jelek (lemon)</text>
+      </g>
+      <!-- pembeli di tengah -->
+      <circle cx="210" cy="95" r="20" fill="#4c1d95" stroke="#c4b5fd" stroke-width="4"/>
+      <path d="M182 150 C182 118, 238 118, 238 150 Z" fill="#4c1d95" stroke="#c4b5fd" stroke-width="4"/>
+      <text x="210" y="101" text-anchor="middle" font-size="15" font-weight="800" fill="#c4b5fd">?</text>
+      <line x1="182" y1="115" x2="142" y2="120" stroke="#c4b5fd" stroke-width="3" marker-end="url(#arr17c)" stroke-dasharray="5 4"/>
+      <line x1="238" y1="115" x2="278" y2="120" stroke="#c4b5fd" stroke-width="3" marker-end="url(#arr17c)" stroke-dasharray="5 4"/>
+      <text x="210" y="205" text-anchor="middle" font-size="13" font-weight="800" fill="#c4b5fd">pembeli tidak bisa membedakan</text>
+      <text x="210" y="228" text-anchor="middle" font-size="12.5" fill="#ddd6fe">penjual TAHU kualitasnya — pembeli hanya bisa menebak</text>
+      <text x="210" y="250" text-anchor="middle" font-size="12.5" fill="#ddd6fe">maka harga pasar = rata-rata… dan mobil bagus mundur dari pasar</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#c4b5fd; font-weight:700;">DAILY WISDOM · EDISI #017 · ECONOMICS</div>
+    <h1 style="font-size:56px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:700px;">
+      Signaling &amp;<br>Lemon Market
+    </h1>
+    <p style="font-size:24px; color:#ddd6fe; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Kenapa mobil bekas bagus susah dijual — dan bagaimana "sinyal mahal"
+      membuktikan kualitas yang tak terlihat.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(196,181,253,.14); border:1px solid #c4b5fd; color:#ddd6fe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Economics</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Informasi Asimetris</span>
+      <span style="background:rgba(110,231,183,.14); border:1px solid #6ee7b7; color:#a7f3d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Sinyal Kredibel</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#a78bfa;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#c4b5fd; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#6d28d9">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Pasar yang Hancur Karena Terlalu Banyak Tanya</h2>
+    <div class="sub">Satu makalah 1970 yang memenangkan Nobel — hanya 13 halaman.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead">Tahun 1970, ekonom <b>George Akerlof</b> menulis <i>"The Market for Lemons"</i> — makalah yang awalnya <b>ditolak tiga jurnal</b> karena dianggap "terlalu sederhana". Tiga puluh tahun kemudian ia memenangkan Nobel untuknya.</p>
+      <p>Idenya: di pasar mobil bekas, ada dua jenis mobil — <b>bagus</b> (peach) dan <b>jelek</b> (lemon, slang Amerika untuk mobil cacat). Masalahnya: <b>hanya penjual yang tahu</b> mobilnya jenis mana. Pembeli tidak bisa membedakan.</p>
+      <p>Ini namanya <b>information asymmetry</b> (informasi asimetris): satu pihak tahu lebih banyak dari pihak lain. Dan asimetri ini bukan cuma bikin transaksi tidak adil — Akerlof menunjukkan ia bisa <b>menghancurkan seluruh pasar</b> lewat mekanisme bernama <b>adverse selection</b>.</p>
+      <p style="font-size:16.5px; color:#475569;">Definisi formalnya: <b>situasi di mana satu pihak dalam transaksi memiliki informasi yang tidak dimiliki pihak lain — dan pihak yang kurang informasi membuat keputusan berdasarkan rata-rata, bukan kualitas sesungguhnya.</b></p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Dua Jenis, Satu Tampilan</div>
+        <svg width="100%" viewBox="0 0 380 214">
+          <rect x="15" y="14" width="168" height="88" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="99" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#065f46">PEACH 🍑</text>
+          <text x="99" y="64" text-anchor="middle" font-size="12" fill="#047857">mesin sehat, nilai: 100</text>
+          <text x="99" y="84" text-anchor="middle" font-size="11.5" fill="#047857">penjual minta harga tinggi</text>
+          <rect x="197" y="14" width="168" height="88" rx="12" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="281" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#854d0e">LEMON 🍋</text>
+          <text x="281" y="64" text-anchor="middle" font-size="12" fill="#a16207">rusak tersembunyi, nilai: 40</text>
+          <text x="281" y="84" text-anchor="middle" font-size="11.5" fill="#a16207">penjual pura-pura bagus</text>
+          <rect x="15" y="116" width="350" height="82" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+          <text x="190" y="144" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">PEMBELI HANYA LIHAT LUARNYA</text>
+          <text x="190" y="166" text-anchor="middle" font-size="12" fill="#6d28d9">maka ia menawar harga rata-rata: (100+40)/2 = 70</text>
+          <text x="190" y="186" text-anchor="middle" font-size="12" fill="#6d28d9">…harga yang TIDAK MAU diterima pemilik peach</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Kuncinya: masalah bukan "ada barang jelek" — melainkan <b>tidak ada cara membuktikan barangmu bagus.</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Spiral Kematian Pasar (Adverse Selection)</h2>
+    <div class="sub">Kenapa barang bagus pelan-pelan menghilang dari pasar.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Tonton spiralnya. Karena pembeli hanya berani membayar <b>harga rata-rata</b>, pemilik peach merasa harga itu merugikan — dan memilih <b>tidak menjual</b>. Peach keluar dari pasar.</p>
+      <p>Tapi cerita belum selesai: setelah peach pergi, <b>komposisi pasar makin jelek</b>. Rata-rata kualitas turun → harga tawar turun lagi → peach kelas dua ikut mundur → rata-rata turun lagi. Spiral ini berulang sampai yang tersisa di pasar <b>hanya lemon</b>.</p>
+      <p>Ini <b>adverse selection</b>: yang "terpilih" untuk tetap bertransaksi justru pemain paling buruk. Dan ia bekerja di mana-mana:</p>
+      <ul class="list" style="--accent:#dc2626;">
+        <li><b>Asuransi kesehatan</b> — yang paling rajin beli asuransi adalah yang paling sakit; premi naik, orang sehat keluar, premi naik lagi.</li>
+        <li><b>Freelance marketplace</b> — klien berani bayar rata-rata; freelancer bagus menolak; tinggal yang murah dan buruk.</li>
+        <li><b>Pinjaman bank</b> — makin tinggi bunga, makin hanya peminjam nekat yang tersisa.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Spiral: Peach Mundur, Harga Anjlok</div>
+        <svg width="100%" viewBox="0 0 380 216">
+          <defs>
+            <marker id="arr17a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#dc2626"/>
+            </marker>
+          </defs>
+          <!-- tahap 1 -->
+          <rect x="20" y="16" width="160" height="52" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="100" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">AWAL: 50% peach</text>
+          <text x="100" y="56" text-anchor="middle" font-size="11" fill="#047857">harga tawar: 70</text>
+          <rect x="200" y="16" width="160" height="52" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="280" y="37" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">peach kelas 1 mundur</text>
+          <text x="280" y="56" text-anchor="middle" font-size="11" fill="#a16207">"70? sayang sekali."</text>
+          <line x1="190" y1="68" x2="190" y2="86" stroke="#dc2626" stroke-width="3" marker-end="url(#arr17a)"/>
+          <!-- tahap 2 -->
+          <rect x="20" y="92" width="160" height="52" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="100" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">RATA-RATA TURUN</text>
+          <text x="100" y="132" text-anchor="middle" font-size="11" fill="#a16207">harga tawar: 55</text>
+          <rect x="200" y="92" width="160" height="52" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="280" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#854d0e">peach kelas 2 mundur</text>
+          <text x="280" y="132" text-anchor="middle" font-size="11" fill="#a16207">spiral berulang…</text>
+          <line x1="190" y1="144" x2="190" y2="162" stroke="#dc2626" stroke-width="3" marker-end="url(#arr17a)"/>
+          <!-- tahap 3 -->
+          <rect x="20" y="168" width="340" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="190" y="193" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">AKHIR: pasar tinggal lemon — atau runtuh</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Sinyal Itu Harus Mahal — Kalau Tidak, Ia Bisa Dipalsukan</h2>
+    <div class="sub">Michael Spence: Nobel kedua dari topik yang sama.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Kalau masalahnya "kata-kata murah" (semua orang bisa bilang <i>"mobil saya bagus"</i>), solusinya harus berupa bukti yang <b>tidak bisa diucapkan murah</b>. Inilah <b>signaling</b> — dikembangkan <b>Michael Spence</b> (Nobel 2001, tahun yang sama dengan Akerlof).</p>
+      <p>Syarat sebuah sinyal bisa dipercaya:</p>
+      <ul class="list" style="--accent:#8b5cf6;">
+        <li><b>Mahal untuk yang palsu, murah untuk yang asli</b> — inilah kuncinya. Garansi 2 tahun murah untuk pabrikan bagus (jarang klaim), mahal untuk pabrikan jelek (klaim membanjir).</li>
+        <li><b>Sulit dipalsukan</b> — ijazah asli universitas ternama, sertifikat audit Big-4, track record terverifikasi.</li>
+        <li><b>Bisa diverifikasi lawan</b> — kalau pihak lain tidak bisa mengeceknya, itu bukan sinyal, itu cerita.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Paradoksnya: sinyal sering <b>tidak berguna secara langsung</b> (gelar sarjana tidak menjamin skill), tapi tetap berharga <b>murni karena sulit didapat</b>. Orang yang tidak berkualitas tidak mampu menempuhnya — dan justru itulah pesannya.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Sinyal Kuat vs Sinyal Lemah</div>
+        <svg width="100%" viewBox="0 0 380 216">
+          <rect x="15" y="14" width="350" height="58" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="32" y="38" font-size="13.5" font-weight="800" fill="#b91c1c">SINYAL LEMAH (murah, mudah dipalsu)</text>
+          <text x="32" y="60" font-size="12" fill="#991b1b">"Mobil mulus!" · "Saya pekerja keras" · "Produk terbaik!"</text>
+          <rect x="15" y="82" width="350" height="58" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="32" y="106" font-size="13.5" font-weight="800" fill="#065f46">SINYAL KUAT (mahal untuk yang palsu)</text>
+          <text x="32" y="128" font-size="12" fill="#047857">garansi 2 tahun · ijazah · money-back · audit independen</text>
+          <rect x="15" y="150" width="350" height="54" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+          <text x="195" y="172" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">UJI: apakah pihak jelek MAMPU bayar sinyal ini?</text>
+          <text x="195" y="192" text-anchor="middle" font-size="11.5" fill="#6d28d9">kalau ya → sinyal tidak memisahkan apa-apa</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Prinsip ini disebut <b>costly signaling</b> — dan ia menjelaskan mulai dari merak yang ekornya boros energi sampai gelar MBA yang mahalnya minta ampun.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Signaling Mengatur Hidupmu Setiap Hari</h2>
+    <div class="sub">Dari gelar sarjana sampai alasan kantor minta sertifikat.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #8b5cf6;">
+        <h3>🎓 Gelar sarjana = sinyal, bukan ilmu</h3>
+        <p style="font-size:15.5px;">Ini contoh asli Spence: perusahaan tidak bisa melihat kemampuanmu, jadi gelar universitas ternama dipakai sebagai sinyal "orang ini sanggup bertahan 4 tahun". Itulah kenapa gelar kampus top bernilai bahkan <b>sebelum kamu menunjukkan apa pun</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #059669;">
+        <h3>🛡 Garansi, refund, dan money-back</h3>
+        <p style="font-size:15.5px;">Kenapa brand berani kasih garansi 2 tahun sementara toko abal-abal tidak? Karena untuk produk jelek, garansi itu <b>mahal</b> — klaim akan membanjir. Garansi panjang bukan fitur produk; itu adalah <b>sinyal mahal yang hanya bisa dibeli kualitas asli</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #dc2626;">
+        <h3>📉 IPO underpricing</h3>
+        <p style="font-size:15.5px;">Perusahaan yang IPO sering sengaja memasang harga saham <b>di bawah nilai wajarnya</b>. Itu costly signal: "kami begitu yakin saham akan naik, kami berani memberi diskon dulu."</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f59e0b;">
+        <h3>💼 Interview &amp; lowongan kerja</h3>
+        <p style="font-size:15.5px;">Semua pelamar bilang "saya termotivasi". Kata-kata murah. Sinyal kuatnya: <b>portofolio nyata, referensi yang bisa ditelepon, uji kerja langsung (work trial)</b> — semua mahal untuk dipalsukan, murah untuk yang memang kompeten.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0e7490;">
+        <h3>🐦 Sinyal di alam liar</h3>
+        <p style="font-size:15.5px;">Ekor merak yang tidak praktis, rusa jantan dengan tanduk berat, kijang yang melompat-lompat di depan singa (stotting) — semua itu costly signal: <b>"aku begitu kuat sampai bisa memboroskan energi ini"</b>. Alam menemukan signaling jauh sebelum ekonomi.</p>
+      </div>
+      <div class="quote" style="--accent:#8b5cf6; background:#f5f3ff; border-color:#c4b5fd;">“Pendidikan bukan tentang apa yang kamu pelajari — melainkan tentang apa yang kamu buktikan sanggup kamu tahan.”<span class="who">— parafrase dari teori signaling Michael Spence</span></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Sinyal Adalah Cara Mengalahkan Dilema-Dilema Sebelumnya</h2>
+    <div class="sub">Benang merah edisi ini dengan #011–#016.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <ul class="list" style="--accent:#0e7490;">
+        <li><b>#011 Prisoner's Dilemma:</b> di PD, kata-kata "aku akan kooperatif" murah. <b>Sinyal mahal</b> (misal deposit yang hangus bila mengkhianati) membuat janji bisa dipercaya — mengubah payoff permainan.</li>
+        <li><b>#012 Nash Equilibrium:</b> signaling menciptakan <b>separating equilibrium</b> — kondisi di mana pemain bagus dan jelek memilih sinyal berbeda, sehingga kualitas terbaca. Tanpa sinyal mahal, keduanya melebur (pooling) dan pasar lemon lahir.</li>
+        <li><b>#015 Chicken Game:</b> commitment Schelling (lempar setir) adalah signaling juga — sinyal yang menghilangkan opsi mundur. Sama-sama tentang membuat klaim kredibel.</li>
+        <li><b>#016 Tragedy of the Commons:</b> aturan Ostrom bekerja karena monitoring — yaitu <b>mengurangi informasi asimetris</b> tentang siapa melanggar. Sinyal dan aturan sama-sama menyelesaikan masalah kepercayaan.</li>
+        <li><b>#014 Tit-for-Tat:</b> reputasi yang dibangun TfT pada dasarnya <b>sinyal kumulatif</b> — track record yang mahal dipalsukan karena butuh waktu bertahun-tahun.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Dua Equilibrium Sinyal</div>
+        <svg width="100%" viewBox="0 0 390 206">
+          <defs>
+            <marker id="arr17k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0e7490"/>
+            </marker>
+          </defs>
+          <rect x="20" y="14" width="350" height="62" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+          <text x="195" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">SEPARATING EQUILIBRIUM ✓</text>
+          <text x="195" y="60" text-anchor="middle" font-size="11.5" fill="#047857">bagus memberi sinyal, jelek tak mampu → terbaca</text>
+          <rect x="20" y="88" width="350" height="62" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="195" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">POOLING EQUILIBRIUM ✗</text>
+          <text x="195" y="134" text-anchor="middle" font-size="11.5" fill="#991b1b">sinyal murah → semua ikut → tak membedakan apa-apa</text>
+          <text x="195" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#0e7490">Desain sinyal yang benar = mendorong pasar ke equilibrium atas.</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Contoh nyata: ketika ijazah palsu mudah dibuat, gelar berubah dari separating jadi pooling — dan perusahaan mulai beralih ke <b>tes kerja nyata</b>.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SCREENING ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Sisi Sebaliknya</span>
+    <h2>Screening: Kalau Mereka Mengirim Sinyal, Kamu Bisa Menjebaknya</h2>
+    <div class="sub">Dua cara memperbaiki informasi asimetris — dan kamu bisa memakai keduanya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Signaling adalah aksi <b>pihak yang tahu</b> (penjual, pelamar): mereka mengirim bukti. Kebalikannya adalah <b>screening</b> — aksi pihak yang <b>tidak</b> tahu: kamu merancang situasi yang memaksa lawan membocorkan kualitasnya sendiri.</p>
+      <p>Tiga teknik screening klasik yang dipakai profesional:</p>
+      <ul class="list" style="--accent:#8b5cf6;">
+        <li><b>Tawar dua menu</b> — asuransi menawarkan premi murah + risiko sendiri besar vs premi mahal + proteksi penuh. Pilihanmu <b>membocorkan</b> risikomu yang sebenarnya.</li>
+        <li><b>Uji langsung</b> — jangan tanya "bisa coding?", beri tugas 2 jam. Jangan tanya "jujur?", amati saat tak ada yang melihat. Tindakan mahal membuktikan.</li>
+        <li><b>Cari sinyal yang tidak disengaja</b> — restoran bagus penuh pelanggan lokal (bukan turis); freelancer bagus penuh order ulangan, bukan diskon besar. <b>Reputasi historis &gt; janji lisan.</b></li>
+      </ul>
+      <p style="font-size:15.5px; color:#475569;">Kombinasi terkuat: <b>minta sinyal mahal, lalu verifikasi dengan screening</b>.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Signaling vs Screening — Sama Tujuan, Beda Arah</div>
+        <svg width="100%" viewBox="0 0 380 208">
+          <defs>
+            <marker id="arr17b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#8b5cf6"/>
+            </marker>
+          </defs>
+          <rect x="15" y="14" width="350" height="64" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+          <text x="190" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5b21b6">SIGNALING — pihak yang TAHU mengirim bukti</text>
+          <text x="190" y="60" text-anchor="middle" font-size="11.5" fill="#6d28d9">garansi · ijazah · portofolio · money-back · deposit</text>
+          <rect x="15" y="88" width="350" height="64" rx="12" fill="#cffafe" stroke="#0891b2" stroke-width="2.5"/>
+          <text x="190" y="112" text-anchor="middle" font-size="13.5" font-weight="800" fill="#155e75">SCREENING — pihak yang TAK TAHU menjebak</text>
+          <text x="190" y="134" text-anchor="middle" font-size="11.5" fill="#0e7490">dua menu · uji kerja · cek reputasi · masa percobaan</text>
+          <line x1="190" y1="152" x2="190" y2="170" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arr17b)"/>
+          <text x="190" y="193" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">Keduanya menghancurkan lemon market dari dua arah.</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Di transaksi penting, jangan jadi pihak pasif. Kalau lawanmu tidak mengirim sinyal kuat — <b>rancang screening-mu sendiri.</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#6d28d9">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Prosedur 4 Langkah Menghadapi Pasar Lemon</h2>
+    <div class="sub">Sebelum membeli, merekrut, atau mempercayai siapa pun.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05; justify-content:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs>
+          <marker id="arr17s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#6d28d9"/>
+          </marker>
+        </defs>
+        <rect x="30" y="30" width="255" height="120" rx="16" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+        <text x="50" y="62" font-size="15" font-weight="800" fill="#5b21b6">① DETEKSI ASIMETRINYA</text>
+        <text x="50" y="88" font-size="12.5" fill="#4c1d95">Tanya: siapa yang tahu lebih banyak</text>
+        <text x="50" y="108" font-size="12.5" fill="#4c1d95">di sini? Kalau bukan kamu — kamu</text>
+        <text x="50" y="128" font-size="12.5" fill="#4c1d95">sedang di pasar lemon.</text>
+        <rect x="335" y="30" width="255" height="120" rx="16" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+        <text x="355" y="62" font-size="15" font-weight="800" fill="#854d0e">② TOLAK KATA-KATA MURAH</text>
+        <text x="355" y="88" font-size="12.5" fill="#713f12">Klaim, janji, "percaya sama saya" —</text>
+        <text x="355" y="108" font-size="12.5" fill="#713f12">semua bisa diucapkan lemon. Jangan</text>
+        <text x="355" y="128" font-size="12.5" fill="#713f12">bayar harga peach untuk kata-kata.</text>
+        <rect x="335" y="230" width="255" height="120" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+        <text x="355" y="262" font-size="15" font-weight="800" fill="#065f46">③ MINTA SINYAL MAHAL</text>
+        <text x="355" y="288" font-size="12.5" fill="#064e3b">Garansi tertulis, deposit, reputasi</text>
+        <text x="355" y="308" font-size="12.5" fill="#064e3b">terverifikasi, uji coba dulu. Mahal</text>
+        <text x="355" y="328" font-size="12.5" fill="#064e3b">untuk yang palsu, murah untuk asli.</text>
+        <rect x="30" y="230" width="255" height="120" rx="16" fill="#cffafe" stroke="#0891b2" stroke-width="3"/>
+        <text x="50" y="262" font-size="15" font-weight="800" fill="#155e75">④ RANCANG SCREENING-MU</text>
+        <text x="50" y="288" font-size="12.5" fill="#155e75">Tes langsung, dua menu, cek track</text>
+        <text x="50" y="308" font-size="12.5" fill="#155e75">record. Buat situasi yang memaksa</text>
+        <text x="50" y="328" font-size="12.5" fill="#155e75">kualitas asli terbuka sendiri.</text>
+        <line x1="285" y1="90" x2="335" y2="90" stroke="#6d28d9" stroke-width="3.5" marker-end="url(#arr17s)"/>
+        <line x1="462" y1="150" x2="462" y2="230" stroke="#6d28d9" stroke-width="3.5" marker-end="url(#arr17s)"/>
+        <line x1="335" y1="290" x2="285" y2="290" stroke="#6d28d9" stroke-width="3.5" marker-end="url(#arr17s)"/>
+        <line x1="157" y1="230" x2="157" y2="150" stroke="#6d28d9" stroke-width="3.5" marker-end="url(#arr17s)"/>
+        <text x="310" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">SIKLUS</text>
+        <text x="310" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">ANTI-LEMON</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p class="lead">Dan sisi sebaliknya: kalau <b>kamu</b> yang menjual (jasa, produk, bahkan dirimu di interview) — jangan berharap orang mempercayai kata-katamu. <b>Desain sinyal mahalmu sendiri</b> sebelum ditanya.</p>
+      <p>Contoh sinyal yang bisa kamu bangun minggu ini:</p>
+      <ul class="list" style="--accent:#6d28d9;">
+        <li><b>Portofolio nyata</b> — bukan CV tulisan, tapi hasil kerja yang bisa disentuh dan diverifikasi.</li>
+        <li><b>Garansi kerja</b> — "kalau hasilnya tidak sesuai, saya perbaiki gratis / kembalikan uang". Mahal untuk yang tidak kompeten, murah untukmu.</li>
+        <li><b>Track record publik</b> — tulisan, testimoni, proyek terdokumentasi. Reputasi adalah sinyal yang paling mahal dipalsukan karena butuh waktu.</li>
+      </ul>
+      <div class="callout" style="margin-top:10px;">💡 Aturan praktisnya: <b>kalau kamu lemon, hindari sinyal mahal. Kalau kamu peach — kirim sinyal mahal sebanyak-banyaknya.</b></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor &amp; Latihan 5 Menit</h2>
+    <div class="sub">Satu transaksi di mana kamu sedang jadi pihak yang tidak tahu.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #dc2626; padding:14px 20px;">
+        <h3>🚩 Alarm: kamu sedang di lemon market bila…</h3>
+        <ul class="list" style="--accent:#dc2626; margin-top:8px;">
+          <li style="font-size:15.5px;">Kamu hanya bisa menilai dari <b>klaim penjual</b> — dan tidak ada cara mengeceknya.</li>
+          <li style="font-size:15.5px;">Penjual <b>menolak memberi garansi / uji coba</b>, tapi terus minta kamu percaya.</li>
+          <li style="font-size:15.5px;">Harga pasar terasa "terlalu murah untuk kualitas yang dijanjikan" — tanda harga sudah menyesuaikan dengan rata-rata jelek.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Ganti pertanyaan <i>"apakah dia jujur?"</i> menjadi <b>"apakah dia berani memasang bukti yang mahal untuk dipalsukan?"</b> Jujur tidak bisa diukur — keberanian menanggung biaya sinyal bisa.</p>
+      </div>
+      <div class="quote" style="--accent:#dc2626; background:#fff1f2; border-color:#f87171;">“Jangan dengarkan apa yang orang katakan tentang kualitasnya. Lihat apa yang berani ia pertaruhkan untuk membuktikannya.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pilih satu situasi di mana kamu harus menilai kualitas yang tidak terlihat (vendor, kandidat, barang, jasa), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#6d28d9;">
+          <li style="font-size:15.5px;"><b>1.</b> Apa saja "kata-kata murah" yang sedang dikirim ke arahmu? (klaim, janji, testimoni anonim)</li>
+          <li style="font-size:15.5px;"><b>2.</b> Sinyal mahal apa yang sudah ada — garansi, track record, referensi yang bisa dicek? Nilai 1–10 kredibilitasnya.</li>
+          <li style="font-size:15.5px;"><b>3.</b> Screening apa yang bisa kamu rancang untuk memaksa kualitas asli terbuka? (uji coba, dua menu, cek langsung)</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> sebelum menyetujui satu hal, minta <b>satu sinyal mahal</b> — garansi tertulis, uji coba, atau bukti terverifikasi. Perhatikan bagaimana lemon mundur dengan sendirinya.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #2e1065 0%, #5b21b6 55%, #7c3aed 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#c4b5fd; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #017</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Signaling &amp; Lemon Market — Enam Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(196,181,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#c4b5fd; font-weight:800; font-size:15px; margin-bottom:6px;">① Informasi asimetris</div>
+        <div style="color:#ede9fe; font-size:14.5px; line-height:1.45;">Penjual tahu kualitasnya, pembeli tidak. Pembeli menawar harga rata-rata — dan pemilik peach mundur dari pasar.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(196,181,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#c4b5fd; font-weight:800; font-size:15px; margin-bottom:6px;">② Adverse selection</div>
+        <div style="color:#ede9fe; font-size:14.5px; line-height:1.45;">Spiral: peach pergi → rata-rata turun → harga turun → peach berikutnya pergi. Pasar berakhir hanya berisi lemon.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(196,181,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#c4b5fd; font-weight:800; font-size:15px; margin-bottom:6px;">③ Kata-kata murah tidak berharga</div>
+        <div style="color:#ede9fe; font-size:14.5px; line-height:1.45;">Semua orang bisa bilang "bagus". Yang memisahkan peach dari lemon adalah bukti yang mahal untuk dipalsukan.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(196,181,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#c4b5fd; font-weight:800; font-size:15px; margin-bottom:6px;">④ Costly signaling (Spence)</div>
+        <div style="color:#ede9fe; font-size:14.5px; line-height:1.45;">Sinyal kuat: mahal untuk yang palsu, murah untuk yang asli, dan bisa diverifikasi. Garansi, ijazah, reputasi.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(196,181,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#c4b5fd; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Screening melengkapi signaling</div>
+        <div style="color:#ede9fe; font-size:14.5px; line-height:1.45;">Pihak yang tak tahu bisa merancang jebakan: dua menu, uji kerja, cek track record — memaksa kualitas terbuka.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#7c3aed; border:1px solid #c4b5fd; border-radius:14px; padding:16px 18px;">
+        <div style="color:#ede9fe; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #018 First-Mover vs Second-Mover</div>
+        <div style="color:#f5f3ff; font-size:14.5px; line-height:1.45;">Kapan menjadi yang pertama itu senjata — dan kapan justru menjadikanmu target bagi yang datang belakangan.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#a78bfa;">
+    <span>Daily Wisdom #017 · Signaling &amp; Lemon Market</span>
+    <span style="color:#c4b5fd; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>
