@@ -22,7 +22,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 015 — Chicken Game: siapa yang mundur duluan *(done)*
 - [x] 016 — Tragedy of the Commons *(done)*
 - [x] 017 — Signaling & Information Asymmetry (lemon market) *(done)*
-- [ ] 018 — First-Mover Advantage vs Second-Mover Advantage
+- [x] 018 — First-Mover Advantage vs Second-Mover Advantage *(done)*
 
 ## Finance & Investasi
 - [ ] 019 — Financial Statement 101: neraca, laba rugi, arus kas

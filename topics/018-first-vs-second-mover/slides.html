@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #018 — First-Mover vs Second-Mover</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:70px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <defs>
+        <marker id="arr18c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#fda4af"/>
+        </marker>
+      </defs>
+      <!-- lintasan -->
+      <path d="M30 250 C130 200, 290 200, 390 250" stroke="#fda4af" stroke-width="3" fill="none" stroke-dasharray="10 8" opacity=".6"/>
+      <!-- pelari pertama: tersandung -->
+      <circle cx="120" cy="150" r="16" fill="#9f1239" stroke="#fda4af" stroke-width="4"/>
+      <line x1="120" y1="166" x2="120" y2="205" stroke="#fda4af" stroke-width="4"/>
+      <line x1="120" y1="180" x2="95" y2="195" stroke="#fda4af" stroke-width="4"/>
+      <line x1="120" y1="180" x2="145" y2="190" stroke="#fda4af" stroke-width="4"/>
+      <line x1="120" y1="205" x2="105" y2="235" stroke="#fda4af" stroke-width="4"/>
+      <line x1="120" y1="205" x2="140" y2="230" stroke="#fda4af" stroke-width="4"/>
+      <text x="120" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#fda4af">first mover: buka jalan…</text>
+      <!-- pelari kedua: sprint -->
+      <circle cx="290" cy="130" r="16" fill="#059669" stroke="#6ee7b7" stroke-width="4"/>
+      <line x1="290" y1="146" x2="290" y2="185" stroke="#6ee7b7" stroke-width="4"/>
+      <line x1="290" y1="160" x2="315" y2="150" stroke="#6ee7b7" stroke-width="4"/>
+      <line x1="290" y1="160" x2="268" y2="172" stroke="#6ee7b7" stroke-width="4"/>
+      <line x1="290" y1="185" x2="272" y2="215" stroke="#6ee7b7" stroke-width="4"/>
+      <line x1="290" y1="185" x2="312" y2="210" stroke="#6ee7b7" stroke-width="4"/>
+      <text x="290" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#6ee7b7">…second mover: menyalip</text>
+      <line x1="160" y1="170" x2="245" y2="150" stroke="#fda4af" stroke-width="3" marker-end="url(#arr18c)" stroke-dasharray="6 5"/>
+      <text x="200" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fecdd3">belajar dari jatuhnya</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#fda4af; font-weight:700;">DAILY WISDOM · EDISI #018 · GAME THEORY</div>
+    <h1 style="font-size:56px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:720px;">
+      First-Mover vs<br>Second-Mover
+    </h1>
+    <p style="font-size:24px; color:#fecdd3; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Kapan menjadi yang pertama itu senjata — dan kapan justru
+      menjadikanmu target bagi yang datang belakangan.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(253,164,175,.14); border:1px solid #fda4af; color:#fecdd3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Game Theory</span>
+      <span style="background:rgba(110,231,183,.14); border:1px solid #6ee7b7; color:#a7f3d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi Bisnis</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Timing</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#fb7185;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#fda4af; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#be123c">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Dua Cara Memenangkan Perlombaan yang Sama</h2>
+    <div class="sub">Pertanyaan strategis tertua: maju duluan atau tunggu?</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead"><b>First-mover advantage</b>: keuntungan yang didapat pemain yang bergerak pertama — mengklaim wilayah, membangun brand, mengunci pelanggan, dan menetapkan aturan main sebelum orang lain datang.</p>
+      <p><b>Second-mover advantage</b>: keuntungan yang justru didapat pengikut — ia menonton sang pelopor membayar semua biaya kesalahan, lalu masuk dengan produk yang lebih baik, lebih murah, dan lebih tepat sasaran.</p>
+      <p>Kontrasnya nyata: <b>Friendster</b> membuka jalan, <b>Facebook</b> yang mengambil pasarnya. <b>Netscape</b> merintis browser, <b>Internet Explorer</b> (lalu Chrome) yang menang. Tapi sebaliknya: <b>Amazon</b> bertahan sebagai first mover buku online, dan tidak ada yang pernah menyalipnya.</p>
+      <p style="font-size:16.5px; color:#475569;">Jadi pertanyaannya bukan "mana yang lebih baik" — melainkan <b>"di kondisi seperti apa yang pertama menang, dan di kondisi seperti apa yang kedua menyalip?"</b> Itulah isi edisi ini.</p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Siapa Membayar Biaya Kesalahan?</div>
+        <svg width="100%" viewBox="0 0 380 214">
+          <rect x="15" y="14" width="350" height="58" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="32" y="38" font-size="13.5" font-weight="800" fill="#9f1239">FIRST MOVER: membayar "pajak pelopor"</text>
+          <text x="32" y="60" font-size="12" fill="#be123c">riset mahal · edukasi pasar · kesalahan pertama · jalan buntu</text>
+          <rect x="15" y="82" width="350" height="58" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="32" y="106" font-size="13.5" font-weight="800" fill="#065f46">SECOND MOVER: memanen pelajarannya</text>
+          <text x="32" y="128" font-size="12" fill="#047857">tahu apa yang laku · teknologi lebih murah · pasar sudah paham</text>
+          <rect x="15" y="150" width="350" height="54" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+          <text x="195" y="172" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">Pemenangnya bukan yang paling cepat —</text>
+          <text x="195" y="192" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">melainkan yang timing-nya cocok dengan kondisinya.</text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Slogan Silicon Valley yang terkenal: <b>"Pioneers get the arrows, settlers get the land."</b> Pelopor dapat panahnya, pendatang dapat tanahnya.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : KAPAN FIRST MENANG ================= -->
+<section class="slide" style="--accent:#059669">
+  <header>
+    <span class="tag">Analisis 1</span>
+    <h2>Kapan First Mover Menang Telak</h2>
+    <div class="sub">Empat kondisi di mana bergerak duluan mengunci kemenangan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">First mover menang ketika ia bisa mengubah keunggulan awalnya menjadi <b>tembok yang tidak bisa dilewati pengikut</b>. Empat tembok utamanya:</p>
+      <ul class="list" style="--accent:#059669;">
+        <li><b>Network effect</b> — nilai produk naik seiring jumlah pengguna (media sosial, marketplace). Yang pertama mengumpulkan pengguna, yang kedua datang ke pesta yang sudah selesai.</li>
+        <li><b>Switching cost tinggi</b> — kalau pindah itu menyakitkan (ekosistem Apple, software akuntansi), pelanggan pertama yang kamu dapat jadi milikmu hampir selamanya.</li>
+        <li><b>Sumber daya langka</b> — lokasi terbaik, spektrum frekuensi, paten kunci, talenta langka. Yang pertama menyapu, yang kedua kebagian sisa.</li>
+        <li><b>Standar &amp; brand</b> — menjadi kata ganti produknya ("googling", "photoshop") berarti namamu sendiri adalah temboknya.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Network Effect: Yang Besar Makin Besar</div>
+        <svg width="100%" viewBox="0 0 380 208">
+          <line x1="34" y1="180" x2="356" y2="180" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="34" y1="180" x2="34" y2="18" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- kurva snowball -->
+          <path d="M34 172 C120 168, 190 150, 250 105 C295 72, 330 40, 352 22" fill="none" stroke="#059669" stroke-width="4"/>
+          <!-- pengikut -->
+          <path d="M180 178 C240 174, 290 162, 330 140" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+          <circle cx="180" cy="178" r="6" fill="#94a3b8"/>
+          <text x="186" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">pengikut masuk</text>
+          <text x="186" y="210" text-anchor="middle" font-size="10.5" fill="#64748b">(terlambat)</text>
+          <circle cx="352" cy="22" r="7" fill="#059669"/>
+          <text x="342" y="14" text-anchor="end" font-size="11.5" font-weight="800" fill="#065f46">titel "default" terkunci</text>
+          <text x="195" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">tiap pengguna baru membuatnya makin menarik</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Di pasar network effect, <b>juara dua sering tidak dapat apa-apa.</b> Itulah kenapa Facebook tak tersalip — dan kenapa Google+ mati.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : KAPAN SECOND MENANG ================= -->
+<section class="slide" style="--accent:#8b5cf6">
+  <header>
+    <span class="tag">Analisis 2</span>
+    <h2>Kapan Second Mover Menyalip dari Belakang</h2>
+    <div class="sub">Empat kondisi di mana jadi pengikut justru posisi terbaik.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Second mover menang ketika <b>biaya merintis lebih besar dari manfaat menjadi pertama</b> — dan pengikut bisa menikmati hasilnya gratis. Empat kondisinya:</p>
+      <ul class="list" style="--accent:#8b5cf6;">
+        <li><b>Pasar belum paham</b> — pelopor harus membayar "biaya edukasi" (menjelaskan apa itu video call, apa itu EV). Pengikut masuk saat pasar sudah mengerti dan tinggal menjual.</li>
+        <li><b>Teknologi berubah cepat</b> — pelopor terkunci pada teknologi lama (BlackBerry dengan keyboard fisiknya); pengikut langsung lompat ke generasi berikutnya (iPhone).</li>
+        <li><b>Model bisnis belum terbukti</b> — biarkan orang lain membayar percobaan mahalnya; kamu masuk dengan formula yang sudah teruji (Google datang setelah Yahoo membuktikan pasar iklan pencarian ada).</li>
+        <li><b>Kesalahan pelopor terlihat gratis</b> — desain buruk, fitur gagal, harga salah — semua pelajaran itu kamu dapat tanpa membayar apa pun.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Kuburan Pelopor, Tahta Pengikut</div>
+        <svg width="100%" viewBox="0 0 380 210">
+          <rect x="15" y="12" width="350" height="44" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="32" y="30" font-size="12" font-weight="800" fill="#64748b">PIONIR: Friendster · MySpace · SixDegrees</text>
+          <text x="32" y="48" font-size="12" font-weight="800" fill="#065f46">PEMENANG: Facebook (datang ke-6+)</text>
+          <rect x="15" y="62" width="350" height="44" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="32" y="80" font-size="12" font-weight="800" fill="#64748b">PIONIR: Altavista · Yahoo · Lycos</text>
+          <text x="32" y="98" font-size="12" font-weight="800" fill="#065f46">PEMENANG: Google (mesin cari ke-12)</text>
+          <rect x="15" y="112" width="350" height="44" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="32" y="130" font-size="12" font-weight="800" fill="#64748b">PIONIR: Rio · Nomad (MP3 player)</text>
+          <text x="32" y="148" font-size="12" font-weight="800" fill="#065f46">PEMENANG: iPod (datang 3 tahun kemudian)</text>
+          <rect x="15" y="162" width="350" height="36" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.5"/>
+          <text x="195" y="185" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">Pemenangnya: peniru terbaik, bukan penemu pertama.</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#f59e0b">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Pertarungan Timing di Sekitar Kita</h2>
+    <div class="sub">Bukan cuma startup — keputusan timing ada di mana-mana.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #059669;">
+        <h3>🛒 Amazon: first mover yang bertahan</h3>
+        <p style="font-size:15.5px;">Bezos sengaja merugi bertahun-tahun untuk membangun <b>gudang, logistik, dan reputasi</b> — switching cost dan skala yang membuat pengikut tidak pernah bisa mengejar. Ia menang bukan karena pertama, tapi karena <b>mengubah keunggulan pertama menjadi tembok</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #8b5cf6;">
+        <h3>📱 iPhone: second mover legendaris</h3>
+        <p style="font-size:15.5px;">Apple bukan pembuat smartphone pertama — ada BlackBerry, Palm, Windows Mobile. Apple menonton semua kesalahan mereka, lalu masuk 2007 dengan layar sentuh penuh <b>saat teknologinya sudah matang</b>. Pelopornya jadi pelajaran; pengikutnya jadi raja.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #dc2626;">
+        <h3>⚖ Negosiasi: siapa buka harga duluan?</h3>
+        <p style="font-size:15.5px;">Versi game theory dari masalah ini: yang menawar duluan bisa <b>menjadi anchor</b> (first-mover advantage) — tapi juga membocorkan kartunya (second-mover advantage). Aturan praktisnya: tawar duluan <b>kalau kamu tahu harga pasar</b>; tunggu kalau kamu buta.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="border-left:6px solid #f59e0b;">
+        <h3>🎮 Catur &amp; game kompetitif</h3>
+        <p style="font-size:15.5px;">Di catur, putih (jalan duluan) menang ~55% — first-mover advantage nyata dan terukur. Tapi di <b>Ultimatum Game</b>, pemain kedua punya kuasa veto — kadang posisi terkuat justru yang merespons. Setiap permainan punya jawabannya sendiri.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0e7490;">
+        <h3>🚀 Karier &amp; konten</h3>
+        <p style="font-size:15.5px;">Masuk ke tren AI/tiktok/kripto <b>terlalu awal</b>: kamu membayar biaya edukasi pasar. <b>Terlalu lambat</b>: semua niche sudah penuh. Sweet spot-nya sering jadi <b>fast follower</b> — masuk tepat setelah terbukti ada pasarnya, sebelum kerumunan datang.</p>
+      </div>
+      <div class="quote" style="--accent:#be123c; background:#fff1f2; border-color:#fb7185;">“The early bird gets the worm, but the second mouse gets the cheese.”<span class="who">— pepatah, anonim</span></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Timing Adalah Dimensi Keenam dari Strategimu</h2>
+    <div class="sub">Edisi ini melengkapi peta game theory-mu.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <ul class="list" style="--accent:#0e7490;">
+        <li><b>#012 Nash Equilibrium:</b> urutan langkah mengubah equilibrium itu sendiri. Permainan simultan (tebak bersamaan) dan sekuensial (satu-satu) bisa punya hasil berlawanan — <b>siapa jalan duluan menentukan titik akhirnya.</b></li>
+        <li><b>#015 Chicken Game:</b> commitment Schelling adalah first-mover move murni — yang duluan mengunci posisi ("aku tidak bisa mundur") memaksa lawan menyesuaikan diri.</li>
+        <li><b>#017 Signaling:</b> jadi yang pertama sering <b>sinyal mahal</b> tersendiri — berani masuk pasar yang belum terbukti menunjukkan keyakinan yang tidak bisa dipalsukan.</li>
+        <li><b>#014 Tit-for-Tat:</b> TfT membuka dengan kooperasi — first move yang <b>membangun reputasi</b>, bukan mengklaim wilayah. Dalam permainan berulang, langkah pertamamu adalah identitasmu.</li>
+        <li><b>#016 Commons:</b> di sumber daya terbatas, first mover menyapu yang terbaik — itulah kenapa antrean, kuota, dan undian diciptakan sebagai "penghapus first-mover advantage".</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Peta Keputusan: Maju atau Tunggu?</div>
+        <svg width="100%" viewBox="0 0 390 218">
+          <defs>
+            <marker id="arr18k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#0e7490"/>
+            </marker>
+          </defs>
+          <rect x="45" y="10" width="300" height="40" rx="10" fill="#cffafe" stroke="#0891b2" stroke-width="2.5"/>
+          <text x="195" y="35" text-anchor="middle" font-size="12.5" font-weight="800" fill="#155e75">Apakah ada network effect / tembok yang bisa dikunci?</text>
+          <line x1="130" y1="50" x2="130" y2="78" stroke="#059669" stroke-width="3" marker-end="url(#arr18k)"/>
+          <text x="104" y="68" font-size="11" font-weight="800" fill="#065f46">YA</text>
+          <line x1="265" y1="50" x2="265" y2="78" stroke="#dc2626" stroke-width="3" marker-end="url(#arr18k)"/>
+          <text x="285" y="68" font-size="11" font-weight="800" fill="#b91c1c">TIDAK</text>
+          <rect x="15" y="82" width="176" height="52" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="103" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">MAJU DULUAN, CEPAT</text>
+          <text x="103" y="123" text-anchor="middle" font-size="10.5" fill="#047857">kunci pengguna &amp; standar</text>
+          <rect x="199" y="82" width="176" height="52" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5"/>
+          <text x="287" y="104" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">PASAR SUDAH PAHAM?</text>
+          <text x="287" y="123" text-anchor="middle" font-size="10.5" fill="#be123c">belum → jangan bayar edukasi</text>
+          <line x1="260" y1="134" x2="260" y2="158" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arr18k)"/>
+          <rect x="90" y="162" width="210" height="46" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2.5"/>
+          <text x="195" y="182" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">JADI FAST FOLLOWER</text>
+          <text x="195" y="200" text-anchor="middle" font-size="11" fill="#6d28d9">masuk setelah terbukti, sebelum ramai</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : ANALISIS KASUS ================= -->
+<section class="slide" style="--accent:#be123c">
+  <header>
+    <span class="tag">Studi Kasus</span>
+    <h2>Anatomi Salip-Menyalip: Empat Pelajaran Angka</h2>
+    <div class="sub">Data sederhana yang menghancurkan mitos "harus jadi yang pertama".</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Studi klasik Golder &amp; Tellis (1993) meneliti ratusan kategori produk dan menemukan fakta mengejutkan: <b>hanya sekitar separuh "pionir" yang masih jadi pemimpin</b> — dan pemimpin pasar jangka panjang rata-rata <b>bukan pionirnya</b>, melainkan perusahaan yang masuk kemudian dengan eksekusi lebih baik.</p>
+      <p>Empat pelajaran dari kuburan para pelopor:</p>
+      <ul class="list" style="--accent:#be123c;">
+        <li><b>Pionir salah waktu = mahal</b> — Newton (PDA Apple, 1993) terlalu dini 15 tahun; iPhone memetik pasarnya di 2007. Teknologi sama, timing beda.</li>
+        <li><b>Pionir mendidik, pengikut menjual</b> — TikTok bukan video pendek pertama (ada Vine); ia datang saat pasar sudah teredukasi.</li>
+        <li><b>Tembok lebih penting dari kecepatan</b> — Amazon "lambat untung" tapi membangun tembok logistik; pelopor lain yang cepat malah hilang.</li>
+        <li><b>Fast follower = posisi termanis</b> — bukan pertama, bukan kelima: masuk tepat setelah pasar terbukti.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Kurva Adopsi: Di Mana Kamu Masuk?</div>
+        <svg width="100%" viewBox="0 0 380 216">
+          <line x1="30" y1="185" x2="355" y2="185" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="30" y1="185" x2="30" y2="16" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- kurva bell adopsi -->
+          <path d="M30 182 C90 178, 120 160, 160 105 C195 58, 215 58, 250 105 C290 160, 320 178, 355 182" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+          <!-- zona pionir -->
+          <path d="M30 182 C60 180, 85 172, 105 158 L105 182 Z" fill="#fecdd3" opacity=".8"/>
+          <text x="62" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">PIONIR</text>
+          <!-- zona sweet spot -->
+          <path d="M105 182 L105 158 C120 143, 138 122, 160 105 C172 82, 186 68, 192 64 L192 182 Z" fill="#a7f3d0" opacity=".85"/>
+          <text x="148" y="196" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">FAST FOLLOWER ★</text>
+          <!-- zona terlambat -->
+          <path d="M280 182 L280 152 C305 168, 330 178, 355 182 Z" fill="#e2e8f0" opacity=".9"/>
+          <text x="322" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="#64748b">TELAT</text>
+          <text x="192" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">WAKTU ADOPSI PASAR →</text>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Sweet spot bukan di ujung kiri — tapi tepat saat kurva mulai menanjak: <b>pasarnya sudah terbukti, kerumunannya belum datang.</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#be123c">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Prosedur 4 Langkah Memutuskan: Maju atau Tunggu</h2>
+    <div class="sub">Checklist sebelum kamu terjun ke peluang berikutnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05; justify-content:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs>
+          <marker id="arr18s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#be123c"/>
+          </marker>
+        </defs>
+        <rect x="30" y="30" width="255" height="120" rx="16" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+        <text x="50" y="62" font-size="15" font-weight="800" fill="#9f1239">① IDENTIFIKASI TEMBOKNYA</text>
+        <text x="50" y="88" font-size="12.5" fill="#881337">Ada network effect? Switching cost?</text>
+        <text x="50" y="108" font-size="12.5" fill="#881337">Sumber daya langka? Kalau ya —</text>
+        <text x="50" y="128" font-size="12.5" fill="#881337">jadi pertama itu kunci kemenangan.</text>
+        <rect x="335" y="30" width="255" height="120" rx="16" fill="#fef9c3" stroke="#eab308" stroke-width="3"/>
+        <text x="355" y="62" font-size="15" font-weight="800" fill="#854d0e">② HITUNG BIAYA EDUKASI</text>
+        <text x="355" y="88" font-size="12.5" fill="#713f12">Apakah pasar sudah paham produk ini?</text>
+        <text x="355" y="108" font-size="12.5" fill="#713f12">Kalau belum, siapa yang akan membayar</text>
+        <text x="355" y="128" font-size="12.5" fill="#713f12">biaya menjelaskannya — kamu atau rival?</text>
+        <rect x="335" y="230" width="255" height="120" rx="16" fill="#ede9fe" stroke="#8b5cf6" stroke-width="3"/>
+        <text x="355" y="262" font-size="15" font-weight="800" fill="#5b21b6">③ CEK KECEPATAN TEKNOLOGI</text>
+        <text x="355" y="288" font-size="12.5" fill="#4c1d95">Teknologi berubah cepat? Pelopor</text>
+        <text x="355" y="308" font-size="12.5" fill="#4c1d95">terkunci versi lama. Stabil? Pelopor</text>
+        <text x="355" y="328" font-size="12.5" fill="#4c1d95">menumpuk keunggulan tak terkejar.</text>
+        <rect x="30" y="230" width="255" height="120" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+        <text x="50" y="262" font-size="15" font-weight="800" fill="#065f46">④ PILIH POSISI: FIRST / FOLLOWER</text>
+        <text x="50" y="288" font-size="12.5" fill="#064e3b">First bila tembok bisa dikunci. Fast</text>
+        <text x="50" y="308" font-size="12.5" fill="#064e3b">follower bila pasar butuh edukasi dan</text>
+        <text x="50" y="328" font-size="12.5" fill="#064e3b">teknologi masih bergerak cepat.</text>
+        <line x1="285" y1="90" x2="335" y2="90" stroke="#be123c" stroke-width="3.5" marker-end="url(#arr18s)"/>
+        <line x1="462" y1="150" x2="462" y2="230" stroke="#be123c" stroke-width="3.5" marker-end="url(#arr18s)"/>
+        <line x1="335" y1="290" x2="285" y2="290" stroke="#be123c" stroke-width="3.5" marker-end="url(#arr18s)"/>
+        <line x1="157" y1="230" x2="157" y2="150" stroke="#be123c" stroke-width="3.5" marker-end="url(#arr18s)"/>
+        <text x="310" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">SIKLUS</text>
+        <text x="310" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">TIMING</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p class="lead">Kesalahan paling umum: orang memilih posisi berdasarkan <b>sifat bawaan</b> ("aku orangnya suka duluan!") — padahal posisi terbaik ditentukan oleh <b>struktur pasarnya</b>, bukan kepribadianmu.</p>
+      <p>Dua pertanyaan pamungkas sebelum memutuskan:</p>
+      <ul class="list" style="--accent:#be123c;">
+        <li><b>"Kalau aku menang duluan, apakah ada yang bisa menyalipku?"</b> Kalau jawabannya mudah — keunggulanmu sementara, jangan bayar harga pelopor.</li>
+        <li><b>"Kalau aku menunggu, apa yang aku pelajari gratis?"</b> Kalau jawabannya banyak — menunggu itu bukan penundaan, itu strategi.</li>
+      </ul>
+      <div class="callout" style="margin-top:10px;">💡 Ingat: <b>yang menang bukan yang pertama bergerak — tapi yang pertama bergerak dengan benar</b> pada waktu yang tepat.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor &amp; Latihan 5 Menit</h2>
+    <div class="sub">Satu keputusan timing yang sedang kamu tunda-tunda.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #dc2626; padding:14px 20px;">
+        <h3>🚩 Alarm: timing-mu salah bila…</h3>
+        <ul class="list" style="--accent:#dc2626; margin-top:8px;">
+          <li style="font-size:15.5px;">Kamu membayar <b>biaya edukasi pasar</b> — menjelaskan konsepnya, bukan menjual produknya.</li>
+          <li style="font-size:15.5px;">Kamu jadi yang pertama tapi <b>tidak punya tembok</b> — pengikut bisa menyalinmu minggu depan.</li>
+          <li style="font-size:15.5px;">Kamu menunggu "sempurna" sementara <b>network effect</b> rival makin tak terkejar.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Ganti pertanyaan <i>"cepat atau lambat?"</i> menjadi <b>"apa yang bisa dikunci kalau aku duluan — dan apa yang bisa kupelajari kalau aku menunggu?"</b> Jawaban yang lebih besar itulah strategimu.</p>
+      </div>
+      <div class="quote" style="--accent:#dc2626; background:#fff1f2; border-color:#f87171;">“Terlalu dini dan terlambat terlihat sama dari luar — keduanya gagal. Bedanya cuma satu: siapa yang membayar pelajarannya.”</div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Pilih satu keputusan yang bergantung pada timing (mulai proyek, pindah karier, luncurkan sesuatu, masuk pasar baru), lalu jawab tertulis:</p>
+        <ul class="list" style="--accent:#be123c;">
+          <li style="font-size:15.5px;"><b>1.</b> Apa "tembok" yang bisa kamu kunci kalau bergerak sekarang? (pengguna, posisi, reputasi, standar)</li>
+          <li style="font-size:15.5px;"><b>2.</b> Apa yang bisa kamu pelajari <b>gratis</b> kalau menunggu 3–6 bulan? Dari siapa?</li>
+          <li style="font-size:15.5px;"><b>3.</b> Berdasarkan dua jawaban itu: kamu harus jadi first, fast follower, atau menunggu?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> tulis satu kalimat keputusan — <b>"Aku akan jadi ____ karena ____"</b> — dan tempel di tempat yang bisa kamu lihat besok pagi.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #018 · First-Mover vs Second-Mover</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #e11d48 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#fda4af; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #018</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">First vs Second Mover — Enam Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,164,175,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fda4af; font-weight:800; font-size:15px; margin-bottom:6px;">① Dua keuntungan berbeda</div>
+        <div style="color:#ffe4e6; font-size:14.5px; line-height:1.45;">First mover mengklaim wilayah; second mover memanen pelajaran dari biaya kesalahan yang dibayar pelopor.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,164,175,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fda4af; font-weight:800; font-size:15px; margin-bottom:6px;">② First menang bila ada tembok</div>
+        <div style="color:#ffe4e6; font-size:14.5px; line-height:1.45;">Network effect, switching cost, sumber daya langka, standar brand — tanpa itu, jadi pertama hanya jadi target.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,164,175,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fda4af; font-weight:800; font-size:15px; margin-bottom:6px;">③ Second menang bila pasar butuh edukasi</div>
+        <div style="color:#ffe4e6; font-size:14.5px; line-height:1.45;">Facebook, Google, iPod — semuanya pengikut yang masuk setelah pelopor membayar biaya edukasi dan kesalahan.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,164,175,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fda4af; font-weight:800; font-size:15px; margin-bottom:6px;">④ Teknologi cepat = musuh pelopor</div>
+        <div style="color:#ffe4e6; font-size:14.5px; line-height:1.45;">Pelopor terkunci generasi lama; pengikut lompat ke generasi baru. BlackBerry belajar ini dengan cara pahit.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(253,164,175,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#fda4af; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Fast follower = posisi termanis</div>
+        <div style="color:#ffe4e6; font-size:14.5px; line-height:1.45;">Masuk setelah pasar terbukti, sebelum kerumunan datang. Bukan pertama, bukan kelima.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#e11d48; border:1px solid #fda4af; border-radius:14px; padding:16px 18px;">
+        <div style="color:#ffe4e6; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #019 Financial Statement 101</div>
+        <div style="color:#fff1f2; font-size:14.5px; line-height:1.45;">Tiga dokumen yang menceritakan kesehatan perusahaan — dan cara membacanya dalam 15 menit.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#fb7185;">
+    <span>Daily Wisdom #018 · First-Mover vs Second-Mover</span>
+    <span style="color:#fda4af; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>
