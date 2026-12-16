@@ -86,3 +86,369 @@
 </style>
 </head>
 <body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #500724 0%, #9d174d 55%, #db2777 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <defs>
+        <linearGradient id="snow20" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#fbcfe8"/><stop offset="1" stop-color="#f472b6"/>
+        </linearGradient>
+      </defs>
+      <path d="M 20 250 L 400 110 L 400 280 L 20 280 Z" fill="rgba(255,255,255,.08)" stroke="#f9a8d4" stroke-width="2"/>
+      <circle cx="70" cy="235" r="15" fill="url(#snow20)"/>
+      <circle cx="170" cy="205" r="25" fill="url(#snow20)"/>
+      <circle cx="275" cy="168" r="40" fill="url(#snow20)"/>
+      <circle cx="365" cy="118" r="55" fill="url(#snow20)"/>
+      <path d="M 85 229 Q 125 220 145 212" stroke="#fbcfe8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+      <path d="M 195 194 Q 220 184 238 178" stroke="#fbcfe8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+      <path d="M 315 152 Q 330 142 342 136" stroke="#fbcfe8" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+      <text x="210" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fbcfe8">bola salju eksponensial</text>
+      <text x="70" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f9a8d4">awal</text>
+      <text x="275" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f9a8d4">sabar...</text>
+      <text x="355" y="205" text-anchor="middle" font-size="12" font-weight="800" fill="#fbcfe8">tak terhentikan</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#f9a8d4; font-weight:700;">DAILY WISDOM · EDISI #020 · FINANCE</div>
+    <h1 style="font-size:56px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:680px;">
+      Compound<br>Interest
+    </h1>
+    <p style="font-size:24px; color:#fbcfe8; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Bunga berbunga: mesin waktu yang diam-diam membangun — atau
+      menghancurkan — kekayaanmu.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(249,168,212,.14); border:1px solid #f9a8d4; color:#fbcfe8; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Finance</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Waktu</span>
+      <span style="background:rgba(74,222,128,.14); border:1px solid #4ade80; color:#bbf7d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Kebiasaan</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(249,168,212,.25); color:#f472b6;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#f9a8d4; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Bunga yang Melahirkan Bunga</h2>
+    <div class="sub">Compound interest = bunga di atas pokok <i>plus</i> bunga di atas bunga sebelumnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p><b>Bunga tunggal</b> membayar kamu hanya dari modal awal. <b>Bunga majemuk</b> membayar dari modal <i>dan</i> seluruh bunga yang sudah menempel — setiap periode bolanya makin besar, dan laju pertambahannya ikut membesar.</p>
+      <div style="display:flex; gap:18px;">
+        <div class="card" style="flex:1; border-top:5px solid #94a3b8;">
+          <h3>Bunga Tunggal (linear)</h3>
+          <p style="font-size:15.5px;">Rp10 jt, 10%/thn:<br>thn 1 → 11 jt · thn 2 → 12 jt · thn 10 → <b>20 jt</b>.<br>Nambahnya selalu Rp1 jt — datar, selamanya.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #db2777;">
+          <h3>Bunga Majemuk (eksponensial)</h3>
+          <p style="font-size:15.5px;">Rp10 jt, 10%/thn:<br>thn 1 → 11 jt · thn 2 → 12,1 jt · thn 10 → <b>25,9 jt</b>.<br>Nambahnya ikut membesar tiap tahun.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:6px solid #db2777; background:#fdf2f8;">
+        <p style="font-size:21px; text-align:center; margin:0;"><b>FV = P × (1 + r)<sup>n</sup></b></p>
+        <p style="text-align:center; font-size:14.5px; color:#64748b; margin-top:6px;">P = modal awal · r = bunga per periode · n = jumlah periode — <b>n adalah bintangnya</b>, karena dia pangkat.</p>
+      </div>
+      <p style="font-size:14.5px; color:#64748b;">⚠️ Kutipan "keajaiban dunia ke-8" yang dilekatkan pada Einstein sebenarnya <b>apokrif</b> — tak ada bukti dia pernah mengatakannya. Konsepnya tetap berdiri sendiri tanpa embel-embel jenius.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME + RULE OF 72 ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Kenapa Kurvanya "Menipu" di Awal</h2>
+    <div class="sub">Eksponensial terasa lambat bertahun-tahun… lalu tiba-tiba vertikal.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Linear vs Eksponensial</div>
+        <svg width="100%" viewBox="0 0 560 330">
+          <line x1="60" y1="290" x2="530" y2="290" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="60" y1="290" x2="60" y2="25" stroke="#94a3b8" stroke-width="2"/>
+          <text x="295" y="318" font-size="14" fill="#64748b" text-anchor="middle">waktu (tahun)</text>
+          <text x="28" y="160" font-size="14" fill="#64748b" text-anchor="middle" transform="rotate(-90 28 160)">nilai</text>
+          <line x1="60" y1="290" x2="530" y2="150" stroke="#94a3b8" stroke-width="4"/>
+          <text x="415" y="142" font-size="14" fill="#475569" font-weight="700">bunga tunggal</text>
+          <path d="M 60 290 Q 300 276 400 235 T 530 50" stroke="#db2777" stroke-width="5" fill="none"/>
+          <text x="370" y="215" font-size="14" fill="#db2777" font-weight="700">majemuk</text>
+          <rect x="60" y="252" width="235" height="38" fill="#fdf2f8" opacity=".8"/>
+          <text x="177" y="276" font-size="13" fill="#9d174d" text-anchor="middle" font-weight="700">zona "kok gak kerasa?"</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col" style="flex:.9;">
+      <p>Di 5-10 tahun pertama, selisih majemuk vs tunggal nyaris tak terlihat — di sinilah kebanyakan orang <b>menyerah dan berhenti</b>.</p>
+      <p>Padahal justru di titik itulah mesin sedang dipanaskan. Bagian "ajaib" selalu datang di <b>ujung kurva</b>, bukan di awal.</p>
+      <div class="card" style="border-left:6px solid #db2777; background:#fdf2f8;">
+        <h3>🧮 Rule of 72</h3>
+        <p style="font-size:15.5px;">Kalkulator mental tercepat di finance:<br><b>72 ÷ bunga per tahun = tahun untuk 2× lipat.</b></p>
+        <p style="font-size:15px; margin-top:6px;">6% → 12 thn · 8% → 9 thn · 12% → 6 thn · pinjol 24% → <b>hutang 2× lipat dalam 3 thn 😬</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Waktu Mengalahkan Besar Uang</h2>
+    <div class="sub">Kapan kamu mulai lebih menentukan daripada berapa banyak kamu menyisihkan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p>Dua orang, sama-sama nabung <b>Rp1 juta/bulan</b> dengan return 8%/tahun, berhenti di umur 60:</p>
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Andi (mulai 25) vs Budi (mulai 35)</div>
+        <svg width="100%" viewBox="0 0 1000 222">
+          <line x1="60" y1="196" x2="960" y2="196" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="140" y="41" width="230" height="155" rx="10" fill="#db2777"/>
+          <text x="255" y="28" font-size="16" fill="#9d174d" text-anchor="middle" font-weight="800">± Rp3,4 M</text>
+          <text x="255" y="122" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Andi</text>
+          <text x="255" y="146" font-size="13.5" fill="#fbcfe8" text-anchor="middle">mulai umur 25 · setor 35 thn</text>
+          <text x="255" y="167" font-size="13.5" fill="#fbcfe8" text-anchor="middle">total setoran Rp420 jt</text>
+          <rect x="480" y="126" width="230" height="70" rx="10" fill="#94a3b8"/>
+          <text x="595" y="114" font-size="16" fill="#475569" text-anchor="middle" font-weight="800">± Rp1,5 M</text>
+          <text x="595" y="156" font-size="15.5" fill="#fff" text-anchor="middle" font-weight="700">Budi · mulai 35 · setor Rp300 jt</text>
+          <text x="850" y="95" font-size="38" text-anchor="middle">😱</text>
+          <text x="850" y="130" font-size="16" fill="#9d174d" text-anchor="middle" font-weight="800">2,3× lebih kaya</text>
+          <text x="850" y="153" font-size="13.5" fill="#475569" text-anchor="middle">hanya karena mulai</text>
+          <text x="850" y="172" font-size="13.5" fill="#475569" text-anchor="middle">10 tahun lebih awal</text>
+        </svg>
+      </div>
+      <p>Andi hanya menabung Rp120 juta lebih banyak, tapi hasil akhirnya <b>selisih Rp1,9 miliar</b> — murni dari <b>10 tahun ekstra pangkat n</b>, bukan dari gaji atau kepintaran.</p>
+      <div class="quote" style="font-size:16px; padding:12px 16px;">"Compound interest bekerja untuk siapa saja — tapi hanya membayar penuh mereka yang datang lebih awal dan pulang paling akhir."</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Tiga Wajah Efek Bola Salju</h2>
+    <div class="sub">Uang, kebiasaan, dan reputasi — semuanya mematuhi rumus yang sama.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #db2777;">
+        <h3>💰 Warren Buffett: mesin waktu berjalan</h3>
+        <p style="font-size:15.5px;">Sekitar <b>99% kekayaan Buffett terkumpul setelah umur 50</b>. Bukan karena dia baru pintar di usia tua — return-nya konsisten ±20%/tahun sejak muda. Rahasianya: mulai umur 11 dan <i>tidak pernah berhenti</i>. Panjang trek mengalahkan kecepatan sprint.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #9d174d;">
+        <h3>📚 1% lebih baik tiap hari = 37× setahun</h3>
+        <p style="font-size:15.5px;">(1,01)<sup>365</sup> ≈ <b>37,8</b>. Sebaliknya (0,99)<sup>365</sup> ≈ 0,03 — memburuk 1% tiap hari menghapus hampir semuanya. Belajar 20 menit/hari terasa remeh di minggu pertama; setahun kemudian kamu orang yang berbeda. Ini compound interest versi skill.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💳 Sisi gelap: bunga yang memakanmu</h3>
+        <p style="font-size:15.5px;">Kartu kredit &amp; pinjol menagih 2-3% <b>per bulan</b> (≈ 27-43% per tahun majemuk). Hutang Rp5 juta yang cuma dibayar minimum bisa jadi Rp10 juta dalam ~2-3 tahun. Rumus yang sama — kali ini <b>kamu yang jadi mesin uang pihak lain</b>.</p>
+      </div>
+      <p style="font-size:15.5px;">Pola yang sama berlaku di mana-mana: <b>reputasi</b> (konsisten jujur 10 tahun → kepercayaan besar), <b>relasi</b>, bahkan <b>kesehatan</b>. Apa pun yang kamu lakukan berulang, waktu akan mengalikannya.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Benang Merah dengan Edisi Lain</h2>
+    <div class="sub">Compound interest bukan pulau — dia muncul di hampir semua edisi yang sudah kamu baca.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #db2777;">
+          <h3>🔗 #014 Tit-for-Tat</h3>
+          <p style="font-size:15px;">Kerja sama menang lewat <b>konsistensi berulang</b>, bukan satu aksi heroik. Persis compounding: imbalan datang dari iterasi panjang, bukan langkah tunggal.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #9d174d;">
+          <h3>🔗 #019 Financial Statement</h3>
+          <p style="font-size:15px;">Laporan arus kas menjawab "<b>ada sisa untuk digulung?</b>" — tanpa surplus kas, tak ada P yang bisa dipangkatkan. Neraca adalah potret compounding masa lalumu.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #f59e0b;">
+          <h3>🔗 #001 Dunning-Kruger</h3>
+          <p style="font-size:15px;">Orang menyerah di "lembah keputusasaan" kurva belajar — padahal itu zona datar kurva eksponensial. Bertahan di fase lambat adalah syarat lolos keduanya.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #10b981;">
+          <h3>🔗 #002 Prisoner's Dilemma</h3>
+          <p style="font-size:15px;">Menabung = kooperasi dengan "dirimu di masa depan"; gaya hidup konsumtif = defeksi terhadapnya. Compound interest adalah bayaran dari kooperasi lintas-waktu itu.</p>
+        </div>
+      </div>
+      <div class="quote">Satu benang merah: <b>hasil besar hampir tidak pernah datang dari keputusan besar — melainkan dari keputusan kecil yang diulang cukup lama.</b></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Saat Bola Salju Menggulungmu</h2>
+    <div class="sub">Rumusnya netral — dia bekerja untuk siapa pun yang memegang buku besar.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Hutang Rp5 jt, bunga 3%/bulan, tanpa cicilan</div>
+        <svg width="100%" viewBox="0 0 560 300">
+          <line x1="55" y1="255" x2="530" y2="255" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="55" y1="255" x2="55" y2="20" stroke="#94a3b8" stroke-width="2"/>
+          <text x="292" y="282" font-size="13.5" fill="#64748b" text-anchor="middle">bulan</text>
+          <path d="M 55 245 Q 240 232 340 195 T 520 40" stroke="#b91c1c" stroke-width="5" fill="none"/>
+          <line x1="55" y1="245" x2="530" y2="245" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="125" y="237" font-size="12.5" fill="#475569" font-weight="700">pokok pinjaman</text>
+          <circle cx="280" cy="218" r="7" fill="#b91c1c"/>
+          <text x="262" y="188" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="800">bulan ~24: 2× lipat</text>
+          <text x="468" y="120" font-size="13" fill="#b91c1c" font-weight="700">3%/bulan</text>
+          <text x="500" y="38" font-size="26" text-anchor="middle">💀</text>
+        </svg>
+        <div class="chart-note">Bunga 3%/bulan terlihat kecil — tapi 72 ÷ 3 = hutang menggandakan diri tiap ±24 bulan.</div>
+      </div>
+    </div>
+    <div class="col" style="flex:.95;">
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>Jebakan "bayar minimum"</h3>
+        <p style="font-size:15px;">Minimum payment sengaja didesain kecil agar sisanya terus berbunga. Kamu merasa "sudah bayar", padahal pokoknya nyaris tak berkurang — bola salju tetap utuh.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>Psikologi angka kecil</h3>
+        <p style="font-size:15px;">"Cuma 0,1% per hari" terdengar ramah. Setahun majemuk? ±44%. Otak kita lemah menghitung eksponensial — dan industri hutang tahu persis itu.</p>
+      </div>
+      <p style="font-size:15.5px;">Aturan praktis: <b>kalau kamu tidak paham bunga per tahunnya, jangan sentuh.</b> Compound interest di sisi hutang adalah pajak atas ketidaksabaran.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Siklus Mengaktifkan Bola Salju</h2>
+    <div class="sub">Empat langkah berulang — sekali diatur, berjalan nyaris tanpa usaha.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1; align-items:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs><marker id="arr20" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#db2777"/></marker></defs>
+        <path d="M 300 90 Q 430 90 445 130" stroke="#db2777" stroke-width="3.5" fill="none" marker-end="url(#arr20)"/>
+        <path d="M 505 250 Q 470 320 340 322" stroke="#db2777" stroke-width="3.5" fill="none" marker-end="url(#arr20)"/>
+        <path d="M 280 322 Q 150 320 118 250" stroke="#db2777" stroke-width="3.5" fill="none" marker-end="url(#arr20)"/>
+        <path d="M 100 130 Q 118 62 240 88" stroke="#db2777" stroke-width="3.5" fill="none" marker-end="url(#arr20)"/>
+        <rect x="55" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#db2777" stroke-width="2.5"/>
+        <text x="75" y="64" font-size="14.5" fill="#db2777" font-weight="800">1 · MULAI DINI, SEADANYA</text>
+        <text x="75" y="92" font-size="13.5" fill="#334155">Jangan tunggu "gajian besar".</text>
+        <text x="75" y="112" font-size="13.5" fill="#334155">Rp100 rb hari ini &gt; Rp1 jt</text>
+        <text x="75" y="132" font-size="13.5" fill="#334155">10 tahun lagi.</text>
+        <rect x="365" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#db2777" stroke-width="2.5"/>
+        <text x="385" y="64" font-size="14.5" fill="#db2777" font-weight="800">2 · OTOMATISKAN</text>
+        <text x="385" y="92" font-size="13.5" fill="#334155">Autodebet investasi tepat</text>
+        <text x="385" y="112" font-size="13.5" fill="#334155">setelah gajian — hapus</text>
+        <text x="385" y="132" font-size="13.5" fill="#334155">drama niat &amp; lupa.</text>
+        <rect x="365" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#db2777" stroke-width="2.5"/>
+        <text x="385" y="264" font-size="14.5" fill="#db2777" font-weight="800">3 · REINVESTASI HASIL</text>
+        <text x="385" y="292" font-size="13.5" fill="#334155">Dividen &amp; bunga diputar lagi,</text>
+        <text x="385" y="312" font-size="13.5" fill="#334155">jangan dicairkan. Di sinilah</text>
+        <text x="385" y="332" font-size="13.5" fill="#334155">"bunga di atas bunga" hidup.</text>
+        <rect x="55" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#db2777" stroke-width="2.5"/>
+        <text x="75" y="264" font-size="14.5" fill="#db2777" font-weight="800">4 · BASMI HUTANG MAHAL</text>
+        <text x="75" y="292" font-size="13.5" fill="#334155">Lunasi "compound negatif" —</text>
+        <text x="75" y="312" font-size="13.5" fill="#334155">hutang konsumtif berbunga tinggi</text>
+        <text x="75" y="332" font-size="13.5" fill="#334155">dulu, return terjamin terbaik.</text>
+        <circle cx="337" cy="190" r="50" fill="#fdf2f8" stroke="#db2777" stroke-width="2.5"/>
+        <text x="337" y="185" font-size="14" fill="#9d174d" text-anchor="middle" font-weight="800">ulangi</text>
+        <text x="337" y="203" font-size="14" fill="#9d174d" text-anchor="middle" font-weight="800">tiap bulan</text>
+      </svg>
+      <p style="text-align:center; font-size:16px; color:#475569;">Keempatnya cukup diatur <b>satu kali</b> — setelah itu waktu yang bekerja, bukan kamu.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK HARI INI ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latihan 5 Menit: Hitung Bola Saljumu</h2>
+    <div class="sub">Satu angka yang kamu hitung sendiri lebih nempel daripada sepuluh slide teori.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🚩 Detektor compound negatif</h3>
+          <p style="font-size:15px;">Buka tagihan/pinjaman aktifmu. Ada yang bunganya &gt; 1,5% per bulan? Itu bola salju arah mundur — prioritaskan lunasi sebelum investasi apa pun.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #10b981;">
+          <h3>✅ Refleks Rule of 72</h3>
+          <p style="font-size:15px;">Setiap melihat tawaran "return X%" atau "bunga cuma X%", langsung bagi 72. Lima detik, dan kamu tahu kapan uang (atau hutang) itu menggandakan diri.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:6px solid #db2777; background:#fdf2f8;">
+        <h3>🧮 Latihan utama (5 menit)</h3>
+        <p style="font-size:15.5px; line-height:1.6;">1️⃣ Ambil angka tabungan/investasimu sekarang = P.<br>2️⃣ Pakai r = 8% (return indeks saham jangka panjang) → 72 ÷ 8 = uang 2× tiap <b>9 tahun</b>.<br>3️⃣ Proyeksikan sampai umur 60: berapa kali melipat? (umur 25 → hampir 4× penggandaan = 16×; umur 35 → 3× penggandaan = 8×).<br>4️⃣ Tulis angkanya. Itu hadiah dari "dirimu hari ini" untuk "dirimu nanti".</p>
+      </div>
+      <div class="quote" style="font-size:16.5px;">"Waktu adalah teman dari bisnis yang indah, dan musuh dari yang biasa-biasa saja — termasuk keuangan pribadi yang biasa-biasa saja."<span class="who">— Warren Buffett (diparafrasekan)</span></div>
+      <div class="callout" style="font-size:15.5px;">🎯 <b>Tantangan minggu ini:</b> aktifkan satu transfer otomatis — sekecil apa pun — ke instrumen yang kamu pahami. Bukan soal nominalnya; kamu sedang memulai <i>iterasi pertama</i> bola salju.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#db2777">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>6 Hal untuk Diingat</h2>
+    <div class="sub">Kalau cuma satu hal yang kamu bawa: mulai sekarang, sekecil apa pun.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card" style="border-top:5px solid #db2777;">
+          <h3>① Bunga di atas bunga</h3>
+          <p style="font-size:15px;">FV = P(1+r)ⁿ. Yang membuatnya eksplosif bukan r, melainkan <b>n — waktu</b>.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #db2777;">
+          <h3>② Zona datar itu normal</h3>
+          <p style="font-size:15px;">Eksponensial terasa lambat di awal. Menyerah di fase ini = berhenti tepat sebelum kurva menanjak.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #db2777;">
+          <h3>③ Rule of 72</h3>
+          <p style="font-size:15px;">72 ÷ bunga = tahun menuju 2× lipat. Berlaku dua arah: asetmu… dan hutangmu.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #db2777;">
+          <h3>④ Waktu &gt; nominal</h3>
+          <p style="font-size:15px;">Mulai 10 tahun lebih awal bisa bernilai miliaran — mengalahkan menabung lebih besar belakangan.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #db2777;">
+          <h3>⑤ Hutang = compound terbalik</h3>
+          <p style="font-size:15px;">Bunga tinggi di sisi hutang adalah mesin uang untuk pihak lain. Lunasi dulu, baru investasi.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #9d174d; background:#fdf2f8;">
+          <h3>⑥ Besok: #021 Inflasi</h3>
+          <p style="font-size:15px;">Compound interest menumbuhkan uangmu — inflasi diam-diam menggerogotinya. Besok kita bedah pencuri senyap ini &amp; cara menghitung <i>return riil</i>.</p>
+        </div>
+      </div>
+      <div class="quote" style="font-size:17px;">Sampai besok — bola salju tidak menunggu, tapi dia selalu membalas yang sabar. ❄️</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #020 · Compound Interest</span><span class="pageno">10 / 10</span></footer>
+</section>
+</body>
+</html>
