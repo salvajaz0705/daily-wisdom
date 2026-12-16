@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #019 — Financial Statement 101</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #3b82f6 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:70px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <!-- tiga dokumen -->
+      <g>
+        <rect x="30" y="55" width="105" height="140" rx="8" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/>
+        <line x1="45" y1="80" x2="120" y2="80" stroke="#93c5fd" stroke-width="3"/>
+        <line x1="45" y1="100" x2="105" y2="100" stroke="#60a5fa" stroke-width="2.5"/>
+        <line x1="45" y1="118" x2="115" y2="118" stroke="#60a5fa" stroke-width="2.5"/>
+        <line x1="45" y1="136" x2="100" y2="136" stroke="#60a5fa" stroke-width="2.5"/>
+        <rect x="45" y="155" width="74" height="24" rx="4" fill="#1d4ed8"/>
+        <text x="82" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#93c5fd">NERACA</text>
+        <text x="82" y="260" text-anchor="middle" font-size="11" fill="#bfdbfe">foto kondisi</text>
+      </g>
+      <g>
+        <rect x="158" y="55" width="105" height="140" rx="8" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/>
+        <polyline points="168,165 190,135 210,150 232,110 252,90" fill="none" stroke="#4ade80" stroke-width="3.5"/>
+        <line x1="168" y1="175" x2="252" y2="175" stroke="#60a5fa" stroke-width="2"/>
+        <text x="210" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#93c5fd">LABA RUGI</text>
+        <text x="210" y="260" text-anchor="middle" font-size="11" fill="#bfdbfe">rekaman performa</text>
+      </g>
+      <g>
+        <rect x="286" y="55" width="105" height="140" rx="8" fill="#1e3a8a" stroke="#93c5fd" stroke-width="3"/>
+        <path d="M298 100 L310 130 L320 105 L332 145 L342 115 L354 150 L366 110 L378 140" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <text x="338" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#93c5fd">ARUS KAS</text>
+        <text x="338" y="260" text-anchor="middle" font-size="11" fill="#bfdbfe">nadi uang nyata</text>
+      </g>
+      <text x="210" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#bfdbfe">tiga dokumen, satu cerita lengkap</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#93c5fd; font-weight:700;">DAILY WISDOM · EDISI #019 · FINANCE</div>
+    <h1 style="font-size:56px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:720px;">
+      Financial<br>Statement 101
+    </h1>
+    <p style="font-size:24px; color:#bfdbfe; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Tiga dokumen yang menceritakan kesehatan perusahaan — dan cara
+      membacanya dalam 15 menit, tanpa latar belakang akuntansi.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(147,197,253,.14); border:1px solid #93c5fd; color:#bfdbfe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Finance</span>
+      <span style="background:rgba(74,222,128,.14); border:1px solid #4ade80; color:#bbf7d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Investasi</span>
+      <span style="background:rgba(251,191,36,.14); border:1px solid #fbbf24; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Literasi Keuangan</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#60a5fa;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#93c5fd; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#1d4ed8">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Kartu Kesehatan Sebuah Bisnis</h2>
+    <div class="sub">Kalau perusahaan adalah pasien, inilah hasil lab-nya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.15;">
+      <p class="lead"><b>Financial statement</b> (laporan keuangan) adalah laporan resmi yang menceritakan kondisi keuangan sebuah bisnis. Setiap perusahaan publik wajib menerbitkannya — dan siapa pun bisa membacanya gratis.</p>
+      <p>Kenapa harus <b>tiga</b> dokumen, tidak satu saja? Karena masing-masing menjawab pertanyaan berbeda — dan hanya menjawab satu berarti buta terhadap dua lainnya:</p>
+      <ul class="list" style="--accent:#1d4ed8;">
+        <li><b>Neraca (Balance Sheet)</b> — <i>"Perusahaan ini punya apa dan berutang apa?"</i> Foto kondisi pada satu tanggal tertentu.</li>
+        <li><b>Laba Rugi (Income Statement)</b> — <i>"Apakah bisnisnya menghasilkan untung?"</i> Rekaman performa selama satu periode.</li>
+        <li><b>Arus Kas (Cash Flow)</b> — <i>"Uangnya benar-benar masuk atau cuma di atas kertas?"</i> Nadi uang tunai yang sesungguhnya.</li>
+      </ul>
+      <p style="font-size:16.5px; color:#475569;">Analogi dokter: neraca = <b>foto rontgen</b>, laba rugi = <b>rekaman denyut jantung</b>, arus kas = <b>aliran darah</b>. Tiga-tiganya dibutuhkan untuk diagnosis yang benar.</p>
+    </div>
+    <div class="col" style="flex:.85; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Satu Perusahaan, Tiga Pertanyaan</div>
+        <svg width="100%" viewBox="0 0 380 218">
+          <circle cx="190" cy="82" r="46" fill="#1e40af"/>
+          <text x="190" y="78" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">PERUSAHAAN</text>
+          <text x="190" y="95" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">"KopiSenja"</text>
+          <rect x="12" y="150" width="116" height="56" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="70" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#1e40af">NERACA</text>
+          <text x="70" y="192" text-anchor="middle" font-size="10.5" fill="#1d4ed8">punya apa?</text>
+          <rect x="132" y="150" width="116" height="56" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="190" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">LABA RUGI</text>
+          <text x="190" y="192" text-anchor="middle" font-size="10.5" fill="#047857">untung tidak?</text>
+          <rect x="252" y="150" width="116" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="310" y="172" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">ARUS KAS</text>
+          <text x="310" y="192" text-anchor="middle" font-size="10.5" fill="#b45309">duitnya ada?</text>
+          <line x1="160" y1="110" x2="80" y2="148" stroke="#3b82f6" stroke-width="2.5"/>
+          <line x1="190" y1="128" x2="190" y2="148" stroke="#059669" stroke-width="2.5"/>
+          <line x1="220" y1="110" x2="300" y2="148" stroke="#d97706" stroke-width="2.5"/>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Investor legendaris tidak membaca ketiganya karena hobi angka — tapi karena <b>cerita bohong tidak bisa konsisten di tiga dokumen sekaligus.</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : NERACA ================= -->
+<section class="slide" style="--accent:#1d4ed8">
+  <header>
+    <span class="tag">Dokumen 1</span>
+    <h2>Neraca: Foto Kekayaan di Satu Hari</h2>
+    <div class="sub">Satu persamaan yang tidak pernah bohong: Aset = Liabilitas + Ekuitas.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Neraca menjawab: <b>apa yang perusahaan miliki (aset)</b> dan <b>dari mana uang untuk memilikinya berasal</b> — utang (liabilitas) atau modal pemilik (ekuitas).</p>
+      <p>Tiga komponennya dalam bahasa warung kopi:</p>
+      <ul class="list" style="--accent:#1d4ed8;">
+        <li><b>Aset</b> — semua yang dimiliki: mesin kopi, kas di laci, stok biji, bahkan piutang pelanggan yang "bayar besok".</li>
+        <li><b>Liabilitas</b> — semua yang harus dibayar: utang bank, tagihan supplier, gaji karyawan yang belum keluar.</li>
+        <li><b>Ekuitas</b> — sisa milik pemilik: <i>Aset − Liabilitas</i>. Kalau semua dijual dan semua utang dilunasi, inilah yang tersisa untukmu.</li>
+      </ul>
+      <p>Yang harus kamu cek pertama: <b>apakah ekuitasnya positif dan tumbuh?</b> Ekuitas negatif berarti perusahaan secara teknis "pailit di atas kertas" — menjual semua asetnya pun tidak cukup melunasi utang.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Timbangan yang Selalu Seimbang</div>
+        <svg width="100%" viewBox="0 0 380 214">
+          <!-- timbangan -->
+          <line x1="190" y1="30" x2="190" y2="150" stroke="#1e40af" stroke-width="4"/>
+          <line x1="60" y1="58" x2="320" y2="58" stroke="#1e40af" stroke-width="4"/>
+          <line x1="90" y1="58" x2="70" y2="90" stroke="#1e40af" stroke-width="2.5"/>
+          <line x1="90" y1="58" x2="110" y2="90" stroke="#1e40af" stroke-width="2.5"/>
+          <line x1="290" y1="58" x2="270" y2="90" stroke="#1e40af" stroke-width="2.5"/>
+          <line x1="290" y1="58" x2="310" y2="90" stroke="#1e40af" stroke-width="2.5"/>
+          <rect x="40" y="90" width="100" height="52" rx="10" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+          <text x="90" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">ASET</text>
+          <text x="90" y="132" text-anchor="middle" font-size="11" fill="#1d4ed8">yang dimiliki</text>
+          <rect x="230" y="90" width="120" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <text x="290" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">LIABILITAS +</text>
+          <text x="290" y="125" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">EKUITAS</text>
+          <text x="290" y="182" text-anchor="middle" font-size="11" fill="#b45309">utang + sisa milik pemilik</text>
+          <text x="90" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">=</text>
+          <path d="M160 150 L190 168 L220 150 Z" fill="#1e40af"/>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Persamaan ini <b>selalu</b> seimbang — kalau laporan tidak balance, itu bukan fleksibel, itu salah hitung (atau dimasak).</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : LABA RUGI ================= -->
+<section class="slide" style="--accent:#059669">
+  <header>
+    <span class="tag">Dokumen 2</span>
+    <h2>Laba Rugi: Rekaman Performa Satu Periode</h2>
+    <div class="sub">Kalau neraca itu foto, laba rugi itu video.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Laba rugi menjawab: <b>selama periode ini, bisnisnya menghasilkan untung atau membakar uang?</b> Strukturnya sederhana — mulai dari pendapatan, dikurangi berlapis-lapis biaya, sampai sisa paling bawah: <b>net income</b> (laba bersih).</p>
+      <p>Empat tingkatan "air terjun" yang harus kamu kenali:</p>
+      <ul class="list" style="--accent:#059669;">
+        <li><b>Revenue</b> — total uang masuk dari penjualan. Angka paling atas, paling sering dipamerkan.</li>
+        <li><b>Gross profit</b> — revenue dikurangi biaya langsung produksi (biji kopi, susu, cup). Mengukur apakah produkmu sendiri menguntungkan.</li>
+        <li><b>Operating profit</b> — dikurangi biaya operasional: gaji, sewa, marketing. Inilah untung dari <b>bisnis inti</b>.</li>
+        <li><b>Net income</b> — sisa akhir setelah bunga dan pajak. "Bottom line" yang sebenarnya.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Air Terjun Laba: Warung Kopi (sebulan)</div>
+        <svg width="100%" viewBox="0 0 380 218">
+          <!-- waterfall -->
+          <rect x="18" y="30" width="70" height="150" rx="6" fill="#1e40af"/>
+          <text x="53" y="50" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">REVENUE</text>
+          <text x="53" y="66" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">100 jt</text>
+          <rect x="98" y="90" width="70" height="90" rx="6" fill="#059669"/>
+          <text x="133" y="112" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">GROSS</text>
+          <text x="133" y="128" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">60 jt</text>
+          <rect x="178" y="120" width="70" height="60" rx="6" fill="#d97706"/>
+          <text x="213" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">OPERASI</text>
+          <text x="213" y="158" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">25 jt</text>
+          <rect x="258" y="140" width="70" height="40" rx="6" fill="#dc2626"/>
+          <text x="293" y="158" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">NET</text>
+          <text x="293" y="173" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">15 jt</text>
+          <!-- label biaya -->
+          <text x="133" y="84" text-anchor="middle" font-size="10" fill="#64748b">−bahan baku 40</text>
+          <text x="213" y="114" text-anchor="middle" font-size="10" fill="#64748b">−gaji, sewa 35</text>
+          <text x="293" y="134" text-anchor="middle" font-size="10" fill="#64748b">−bunga, pajak 10</text>
+          <line x1="18" y1="196" x2="328" y2="196" stroke="#cbd5e1" stroke-width="2"/>
+        </svg>
+        <p style="font-size:15px; margin-top:6px;">Perhatikan: revenue 100 juta, yang benar-benar tersisa <b>hanya 15</b>. Inilah kenapa "omzet besar" bukan berarti kaya.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : ARUS KAS ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Dokumen 3</span>
+    <h2>Arus Kas: Dokumen yang Paling Jujur</h2>
+    <div class="sub">Laba adalah opini — kas adalah fakta.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.1;">
+      <p class="lead">Inilah dokumen favorit para profesional, karena <b>paling sulit dimanipulasi</b>. Laba bisa "diatur" lewat trik akuntansi (menjual tapi belum dibayar sudah diakui sebagai pendapatan). Arus kas hanya mencatat satu hal: <b>uang yang benar-benar berpindah.</b></p>
+      <p>Tiga keran yang dicatatnya:</p>
+      <ul class="list" style="--accent:#d97706;">
+        <li><b>Operating</b> — kas dari bisnis inti. <b>Ini yang paling penting:</b> perusahaan sehat menghasilkan kas positif dari operasinya, bukan dari jual aset atau utang baru.</li>
+        <li><b>Investing</b> — beli/jual aset jangka panjang: mesin, gedung, saham anak usaha. Negatif di sini sering justru tanda perusahaan sedang bertumbuh.</li>
+        <li><b>Financing</b> — utang baru, bayar dividen, beli kembali saham. Perusahaan yang terus hidup dari keran ini sedang menambal lubang.</li>
+      </ul>
+      <p><b>Alarm klasik:</b> laba bersih naik terus, tapi arus kas operasi datar atau turun — pendapatan diakui di kertas, uangnya tidak pernah datang. Banyak skandal akuntansi dimulai persis dari pola ini.</p>
+    </div>
+    <div class="col" style="flex:.9; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Tiga Keran Arus Kas</div>
+        <svg width="100%" viewBox="0 0 380 216">
+          <defs>
+            <marker id="arr19c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/>
+            </marker>
+          </defs>
+          <!-- bak kas -->
+          <rect x="110" y="80" width="160" height="76" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <text x="190" y="112" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400e">KAS PERUSAHAAN</text>
+          <text x="190" y="134" text-anchor="middle" font-size="11.5" fill="#b45309">uang tunai yang benar-benar ada</text>
+          <!-- tiga keran -->
+          <rect x="8" y="14" width="112" height="46" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="64" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">OPERATING</text>
+          <text x="64" y="50" text-anchor="middle" font-size="10" fill="#047857">bisnis inti ★</text>
+          <rect x="134" y="14" width="112" height="46" rx="9" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="190" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e40af">INVESTING</text>
+          <text x="190" y="50" text-anchor="middle" font-size="10" fill="#1d4ed8">aset jangka panjang</text>
+          <rect x="260" y="14" width="112" height="46" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="316" y="33" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">FINANCING</text>
+          <text x="316" y="50" text-anchor="middle" font-size="10" fill="#991b1b">utang &amp; dividen</text>
+          <line x1="120" y1="60" x2="150" y2="80" stroke="#d97706" stroke-width="3" marker-end="url(#arr19c)"/>
+          <line x1="190" y1="60" x2="190" y2="80" stroke="#d97706" stroke-width="3" marker-end="url(#arr19c)"/>
+          <line x1="260" y1="60" x2="230" y2="80" stroke="#d97706" stroke-width="3" marker-end="url(#arr19c)"/>
+          <text x="190" y="185" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Perusahaan bisa bangkrut sambil "untung" —</text>
+          <text x="190" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">kalau kasnya habis.</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0e7490">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Bagaimana Ketiganya Bercerita Bersama</h2>
+    <div class="sub">Satu transaksi mengubah ketiga dokumen sekaligus.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <p class="lead">Ketiga dokumen ini bukan tiga laporan terpisah — mereka <b>satu sistem yang saling mengunci</b>. Contoh: warung kopimu jual kopi 10 juta, 4 jutanya belum dibayar pelanggan.</p>
+      <ul class="list" style="--accent:#0e7490;">
+        <li><b>Laba rugi:</b> revenue tercatat 10 juta (penjualan sudah terjadi).</li>
+        <li><b>Neraca:</b> kas naik 6 juta, <b>piutang</b> naik 4 juta — aset total naik 10 juta.</li>
+        <li><b>Arus kas:</b> hanya mencatat <b>6 juta</b> yang benar-benar masuk laci.</li>
+      </ul>
+      <p>Dari satu transaksi, kamu langsung bisa membaca: perusahaan "untung" 10 juta, tapi uangnya baru 6 juta. <b>Selisih antara laba dan kas = tempat semua risiko bersembunyi.</b></p>
+      <p>Dan koneksi ke edisi sebelumnya: laporan keuangan adalah <b>sinyal mahal</b> (#017) — audit independen mahal untuk dipalsukan; dan membaca arus kas adalah <b>screening</b> — cara investor yang "tidak tahu" menguji cerita manajemen yang "tahu".</p>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Satu Transaksi, Tiga Cerita</div>
+        <svg width="100%" viewBox="0 0 390 212">
+          <rect x="8" y="10" width="374" height="44" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="16" y="30" font-size="12" font-weight="800" fill="#475569">TRANSAKSI</text>
+          <text x="150" y="37" font-size="12" fill="#334155">jual kopi 10 jt · 4 jt belum dibayar</text>
+          <rect x="8" y="60" width="374" height="40" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="16" y="78" font-size="12" font-weight="800" fill="#065f46">LABA RUGI</text>
+          <text x="150" y="85" font-size="12" fill="#047857">revenue <tspan font-weight="800">+10 jt</tspan></text>
+          <rect x="8" y="106" width="374" height="40" rx="9" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="16" y="124" font-size="12" font-weight="800" fill="#1e40af">NERACA</text>
+          <text x="150" y="131" font-size="12" fill="#1d4ed8">kas +6 · piutang +4</text>
+          <rect x="8" y="152" width="374" height="40" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="16" y="170" font-size="12" font-weight="800" fill="#92400e">ARUS KAS</text>
+          <text x="150" y="177" font-size="12" fill="#b45309">kas masuk <tspan font-weight="800">hanya +6 jt</tspan></text>
+        </svg>
+        <p style="font-size:15px; margin-top:8px;">Celah 4 juta itu disebut <b>piutang</b> — sah, tapi berisiko. Kalau piutang perusahaan membengkak lebih cepat dari penjualannya, hati-hati.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : STUDI KASUS ================= -->
+<section class="slide" style="--accent:#1d4ed8">
+  <header>
+    <span class="tag">Studi Kasus</span>
+    <h2>Bedah "KopiSenja" dalam Satu Menit</h2>
+    <div class="sub">Tiga dokumen mini, satu diagnosis lengkap.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <p class="lead">Bayangkan kamu diminta menilai warung kopi ini untuk diinvestasi. Angka setahun terakhir:</p>
+      <ul class="list" style="--accent:#1d4ed8;">
+        <li><b>Neraca:</b> aset 300 jt (kas 50, alat 150, stok+piutang 100) · utang 180 jt · <b>ekuitas 120 jt</b> — positif, tapi utang 1,5× modal sendiri.</li>
+        <li><b>Laba rugi:</b> revenue 480 jt/tahun · net income <b>36 jt</b> — margin 7,5%. Tipis tapi nyata.</li>
+        <li><b>Arus kas:</b> operasi <b>+30 jt</b> · investing −80 jt (beli mesin baru) · financing +60 jt (utang baru).</li>
+      </ul>
+      <p><b>Diagnosis 60 detik:</b> bisnis inti sehat (kas operasi positif dan dekat dengan laba — kualitas laba bagus). Sedang ekspansi agresif (mesin baru dibiayai utang). Risiko: utang besar dengan margin tipis — aman selama penjualan stabil, rapuh kalau turun 20%.</p>
+      <p style="font-size:16.5px; color:#475569;">Keputusanmu mungkin "iya, dengan syarat" — dan kamu baru saja membaca laporan keuangan seperti analis.</p>
+    </div>
+    <div class="col" style="flex:.95; justify-content:center;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Papan Skor KopiSenja</div>
+        <svg width="100%" viewBox="0 0 390 216">
+          <rect x="8" y="10" width="374" height="38" rx="9" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+          <text x="16" y="34" font-size="12" font-weight="800" fill="#1e40af">EKUITAS POSITIF ✓</text>
+          <text x="368" y="34" text-anchor="end" font-size="12" fill="#1d4ed8">120 jt</text>
+          <rect x="8" y="54" width="374" height="38" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="16" y="78" font-size="12" font-weight="800" fill="#92400e">UTANG vs MODAL ⚠</text>
+          <text x="368" y="78" text-anchor="end" font-size="12" fill="#b45309">180 : 120 (agresif)</text>
+          <rect x="8" y="98" width="374" height="38" rx="9" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+          <text x="16" y="122" font-size="12" font-weight="800" fill="#065f46">KAS OPERASI ✓</text>
+          <text x="368" y="122" text-anchor="end" font-size="12" fill="#047857">+30 jt ≈ laba 36 jt</text>
+          <rect x="8" y="142" width="374" height="38" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+          <text x="16" y="166" font-size="12" font-weight="800" fill="#b91c1c">MARGIN TIPIS ⚠</text>
+          <text x="368" y="166" text-anchor="end" font-size="12" fill="#991b1b">7,5% — tak ada ruang salah</text>
+          <rect x="8" y="186" width="374" height="24" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="195" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">VONIS: sehat tapi rapuh — pantau, jangan dibutakan</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#1d4ed8">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Prosedur 4 Langkah Membaca Laporan dalam 15 Menit</h2>
+    <div class="sub">Urutan yang dipakai analis profesional — dipadatkan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05; justify-content:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs>
+          <marker id="arr19s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 Z" fill="#1d4ed8"/>
+          </marker>
+        </defs>
+        <rect x="30" y="30" width="255" height="120" rx="16" fill="#dbeafe" stroke="#3b82f6" stroke-width="3"/>
+        <text x="50" y="62" font-size="15" font-weight="800" fill="#1e40af">① ARUS KAS DULU</text>
+        <text x="50" y="88" font-size="12.5" fill="#1e3a8a">Apakah kas operasi positif dan naik?</text>
+        <text x="50" y="108" font-size="12.5" fill="#1e3a8a">Dokumen paling jujur — kalau ini</text>
+        <text x="50" y="128" font-size="12.5" fill="#1e3a8a">jelek, dua lainnya tidak penting.</text>
+        <rect x="335" y="30" width="255" height="120" rx="16" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+        <text x="355" y="62" font-size="15" font-weight="800" fill="#065f46">② BANDINGKAN DENGAN LABA</text>
+        <text x="355" y="88" font-size="12.5" fill="#064e3b">Kas operasi ≥ laba bersih? Bagus.</text>
+        <text x="355" y="108" font-size="12.5" fill="#064e3b">Laba naik tapi kas datar? Laba itu</text>
+        <text x="355" y="128" font-size="12.5" fill="#064e3b">cuma di atas kertas. Selidiki.</text>
+        <rect x="335" y="230" width="255" height="120" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+        <text x="355" y="262" font-size="15" font-weight="800" fill="#92400e">③ CEK NERACA: UTANGNYA</text>
+        <text x="355" y="288" font-size="12.5" fill="#78350f">Ekuitas positif? Utang ≤ 2× ekuitas?</text>
+        <text x="355" y="308" font-size="12.5" fill="#78350f">Kas cukup bayar utang jangka</text>
+        <text x="355" y="328" font-size="12.5" fill="#78350f">pendeknya? Itu ujian bertahan hidup.</text>
+        <rect x="30" y="230" width="255" height="120" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+        <text x="50" y="262" font-size="15" font-weight="800" fill="#b91c1c">④ CARI TREN, BUKAN ANGKA</text>
+        <text x="50" y="288" font-size="12.5" fill="#991b1b">Satu tahun tidak berarti. Bandingkan</text>
+        <text x="50" y="308" font-size="12.5" fill="#991b1b">3–5 tahun: revenue, margin, dan kas</text>
+        <text x="50" y="328" font-size="12.5" fill="#991b1b">bergerak ke arah yang sama?</text>
+        <line x1="285" y1="90" x2="335" y2="90" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#arr19s)"/>
+        <line x1="462" y1="150" x2="462" y2="230" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#arr19s)"/>
+        <line x1="335" y1="290" x2="285" y2="290" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#arr19s)"/>
+        <line x1="157" y1="230" x2="157" y2="150" stroke="#1d4ed8" stroke-width="3.5" marker-end="url(#arr19s)"/>
+        <text x="310" y="196" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">SIKLUS</text>
+        <text x="310" y="214" text-anchor="middle" font-size="13" font-weight="800" fill="#1e40af">15 MENIT</text>
+      </svg>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p class="lead">Perhatikan urutannya: <b>bukan</b> mulai dari laba rugi seperti kebanyakan orang — tapi dari arus kas. Alasannya sederhana: laba bisa diperdebatkan, kas tidak.</p>
+      <p>Tiga rasio pamungkas untuk langkah ③ (cukup hafal tiga ini dulu):</p>
+      <ul class="list" style="--accent:#1d4ed8;">
+        <li><b>Current ratio</b> — aset lancar ÷ utang jangka pendek. Di bawah 1 = bahaya likuiditas.</li>
+        <li><b>Debt-to-equity</b> — utang ÷ ekuitas. Di atas 2 = perusahaan hidup dari utang.</li>
+        <li><b>Net margin</b> — laba bersih ÷ revenue. Bandingkan dengan pesaing, bukan angka mutlak.</li>
+      </ul>
+      <div class="callout" style="margin-top:10px;">💡 Kamu tidak perlu jadi akuntan. Kamu hanya perlu tahu <b>tiga pertanyaan yang harus dijawab</b> — dan di dokumen mana jawabannya berada.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#dc2626">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Detektor &amp; Latihan 5 Menit</h2>
+    <div class="sub">Satu laporan keuangan nyata yang bisa kamu buka malam ini.</div>
+  </header>
+  <div class="body">
+    <div class="col">
+      <div class="card" style="border-left:6px solid #dc2626; padding:14px 20px;">
+        <h3>🚩 Red flag: waspada bila kamu menemukan…</h3>
+        <ul class="list" style="--accent:#dc2626; margin-top:8px;">
+          <li style="font-size:15.5px;">Laba naik terus, <b>arus kas operasi</b> datar atau turun — pola klasik akuntansi kreatif.</li>
+          <li style="font-size:15.5px;"><b>Piutang tumbuh jauh lebih cepat</b> dari revenue — penjualan "di atas kertas" menumpuk.</li>
+          <li style="font-size:15.5px;">Utang jangka pendek lebih besar dari kas — perusahaan hidup dengan menggali lubang baru.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; padding:14px 20px;">
+        <h3>✅ Refleks pengganti</h3>
+        <p style="font-size:15.5px;">Setiap mendengar "perusahaan itu untung besar", tanya balik: <b>"laba di dokumen mana — dan kas operasinya ikut naik tidak?"</b> Satu pertanyaan ini menyaring 90% cerita kosong.</p>
+      </div>
+      <div class="quote" style="--accent:#1d4ed8; background:#eff6ff; border-color:#93c5fd;">“Revenue is vanity, profit is sanity, but cash is king.”<span class="who">— pepatah Wall Street</span></div>
+    </div>
+    <div class="col">
+      <div class="card" style="padding:16px 20px;">
+        <h3>📝 Latihan 5 menit — malam ini</h3>
+        <p style="font-size:15.5px; margin-bottom:10px;">Buka laporan keuangan satu perusahaan publik yang kamu kenal (di IDX/website emiten, gratis), lalu isi tiga baris ini:</p>
+        <ul class="list" style="--accent:#1d4ed8;">
+          <li style="font-size:15.5px;"><b>1.</b> Kas operasi tahun ini: ____ . Positif dan naik dari tahun lalu? Ya / Tidak.</li>
+          <li style="font-size:15.5px;"><b>2.</b> Laba bersih: ____ . Lebih besar atau lebih kecil dari kas operasi? Apa artinya?</li>
+          <li style="font-size:15.5px;"><b>3.</b> Utang ÷ ekuitas: ____ . Di atas 2? Kalau ya, apa penjelasan bisnisnya?</li>
+        </ul>
+      </div>
+      <div class="callout">🎯 <b>Target hari ini:</b> kamu tidak harus paham semuanya — cukup temukan <b>tiga angka itu</b> di laporan nyata. Besok, dokumen "menakutkan" itu sudah tidak asing lagi.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #019 · Financial Statement 101</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #172554 0%, #1e40af 55%, #3b82f6 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px;">
+    <div style="font-size:16px; letter-spacing:4px; color:#93c5fd; font-weight:700; margin-bottom:16px;">RINGKASAN · DAILY WISDOM #019</div>
+    <h2 style="color:#fff; font-size:40px; margin:0 0 26px 0;">Financial Statement 101 — Enam Hal yang Harus Tinggal</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(147,197,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#93c5fd; font-weight:800; font-size:15px; margin-bottom:6px;">① Neraca = foto</div>
+        <div style="color:#dbeafe; font-size:14.5px; line-height:1.45;">Aset = Liabilitas + Ekuitas. Menjawab: punya apa, utang apa, sisa milik pemilik berapa.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(147,197,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#93c5fd; font-weight:800; font-size:15px; margin-bottom:6px;">② Laba rugi = video</div>
+        <div style="color:#dbeafe; font-size:14.5px; line-height:1.45;">Revenue → gross → operating → net income. Omzet besar bukan berarti untung besar.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(147,197,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#93c5fd; font-weight:800; font-size:15px; margin-bottom:6px;">③ Arus kas = fakta</div>
+        <div style="color:#dbeafe; font-size:14.5px; line-height:1.45;">Tiga keran: operating (paling penting), investing, financing. Perusahaan bisa bangkrut sambil "untung".</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(147,197,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#93c5fd; font-weight:800; font-size:15px; margin-bottom:6px;">④ Selisih laba vs kas = tempat risiko</div>
+        <div style="color:#dbeafe; font-size:14.5px; line-height:1.45;">Laba naik tapi kas datar = pendapatan di atas kertas. Hampir semua skandal dimulai dari pola ini.</div>
+      </div>
+      <div style="flex:1 1 30%; background:rgba(255,255,255,.08); border:1px solid rgba(147,197,253,.35); border-radius:14px; padding:16px 18px;">
+        <div style="color:#93c5fd; font-weight:800; font-size:15px; margin-bottom:6px;">⑤ Baca dari arus kas, bukan laba</div>
+        <div style="color:#dbeafe; font-size:14.5px; line-height:1.45;">Kas operasi → bandingkan dengan laba → cek utang di neraca → lihat tren 3–5 tahun.</div>
+      </div>
+      <div style="flex:1 1 30%; background:#3b82f6; border:1px solid #93c5fd; border-radius:14px; padding:16px 18px;">
+        <div style="color:#dbeafe; font-weight:800; font-size:15px; margin-bottom:6px;">⑥ Besok: #020 Compound Interest</div>
+        <div style="color:#eff6ff; font-size:14.5px; line-height:1.45;">Kenapa Einstein (katanya) menyebutnya keajaiban dunia ke-8 — dan kenapa waktu mengalahkan besar uang.</div>
+      </div>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(148,163,184,.25); color:#60a5fa;">
+    <span>Daily Wisdom #019 · Financial Statement 101</span>
+    <span style="color:#93c5fd; font-weight:700;">10 / 10</span>
+  </footer>
+</section>
+
+</body>
+</html>

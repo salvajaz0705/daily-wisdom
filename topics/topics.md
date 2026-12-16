@@ -25,7 +25,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 018 — First-Mover Advantage vs Second-Mover Advantage *(done)*
 
 ## Finance & Investasi
-- [ ] 019 — Financial Statement 101: neraca, laba rugi, arus kas
+- [x] 019 — Financial Statement 101: neraca, laba rugi, arus kas
 - [ ] 020 — Compound Interest: keajaiban dunia ke-8
 - [ ] 021 — Inflasi & time value of money
 - [ ] 022 — Diversifikasi: jangan taruh telur di satu keranjang
