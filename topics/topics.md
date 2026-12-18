@@ -26,7 +26,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 
 ## Finance & Investasi
 - [x] 019 — Financial Statement 101: neraca, laba rugi, arus kas
-- [ ] 020 — Compound Interest: keajaiban dunia ke-8
+- [x] 020 — Compound Interest *(done)*: keajaiban dunia ke-8
 - [ ] 021 — Inflasi & time value of money
 - [ ] 022 — Diversifikasi: jangan taruh telur di satu keranjang
 - [ ] 023 — Bull vs Bear Market & siklus pasar
@@ -35,7 +35,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [ ] 026 — Behavioral Finance: kenapa investor merugikan dirinya sendiri
 
 ## Konglomerasi & Bisnis
-- [ ] 027 — Kenapa konglomerasi ada: sinergi & diversifikasi
+- [x] 027 — Kenapa konglomerasi ada: sinergi & diversifikasi *(done)*
 - [ ] 028 — Vertical vs Horizontal Integration
 - [ ] 029 — Economies of Scale & Network Effect
 - [ ] 030 — Moat (parit pertahanan) ala Warren Buffett

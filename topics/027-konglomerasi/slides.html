@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #027 — Konglomerasi</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #451a03 0%, #92400e 55%, #d97706 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <!-- gedung induk -->
+      <rect x="150" y="40" width="120" height="110" rx="6" fill="#78350f" stroke="#fcd34d" stroke-width="3"/>
+      <rect x="168" y="58" width="20" height="16" fill="#fcd34d"/>
+      <rect x="200" y="58" width="20" height="16" fill="#fcd34d"/>
+      <rect x="232" y="58" width="20" height="16" fill="#fcd34d"/>
+      <rect x="168" y="86" width="20" height="16" fill="#fcd34d"/>
+      <rect x="200" y="86" width="20" height="16" fill="#fcd34d"/>
+      <rect x="232" y="86" width="20" height="16" fill="#fcd34d"/>
+      <rect x="195" y="118" width="30" height="32" fill="#fbbf24"/>
+      <text x="210" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fde68a">INDUK</text>
+      <!-- anak usaha -->
+      <rect x="20" y="210" width="76" height="60" rx="6" fill="#92400e" stroke="#fcd34d" stroke-width="2.5"/>
+      <text x="58" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">🍜 Food</text>
+      <rect x="126" y="210" width="76" height="60" rx="6" fill="#92400e" stroke="#fcd34d" stroke-width="2.5"/>
+      <text x="164" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">🏦 Bank</text>
+      <rect x="232" y="210" width="76" height="60" rx="6" fill="#92400e" stroke="#fcd34d" stroke-width="2.5"/>
+      <text x="270" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">📡 Telco</text>
+      <rect x="338" y="210" width="76" height="60" rx="6" fill="#92400e" stroke="#fcd34d" stroke-width="2.5"/>
+      <text x="376" y="245" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">⚡ Energi</text>
+      <!-- garis kepemilikan -->
+      <path d="M 180 150 L 58 210" stroke="#fcd34d" stroke-width="2.5"/>
+      <path d="M 196 150 L 164 210" stroke="#fcd34d" stroke-width="2.5"/>
+      <path d="M 226 150 L 270 210" stroke="#fcd34d" stroke-width="2.5"/>
+      <path d="M 244 150 L 376 210" stroke="#fcd34d" stroke-width="2.5"/>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#fcd34d; font-weight:700;">DAILY WISDOM · EDISI #027 · BISNIS</div>
+    <h1 style="font-size:56px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:680px;">
+      Konglomerasi:<br>Kerajaan Bisnis
+    </h1>
+    <p style="font-size:24px; color:#fde68a; margin-top:26px; max-width:600px; line-height:1.5; font-weight:400;">
+      Kenapa satu keluarga bisa punya pabrik mi, bank, menara telekomunikasi,
+      dan jalan tol sekaligus — dan kenapa itu (kadang) masuk akal.
+    </p>
+    <div style="margin-top:44px; display:flex; gap:14px;">
+      <span style="background:rgba(252,211,77,.14); border:1px solid #fcd34d; color:#fde68a; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(74,222,128,.14); border:1px solid #4ade80; color:#bbf7d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+      <span style="background:rgba(147,197,253,.14); border:1px solid #93c5fd; color:#bfdbfe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Ekonomi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(252,211,77,.25); color:#fbbf24;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#fcd34d; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Satu Induk, Banyak Kerajaan</h2>
+    <div class="sub">Konglomerasi = perusahaan induk yang memiliki banyak bisnis yang <i>tidak berkaitan</i> satu sama lain.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p>Bayangkan satu pemilik yang menguasai <b>pabrik mi instan</b>, <b>bank</b>, <b>operator telepon</b>, <b>perkebunan</b>, dan <b>jalan tol</b> sekaligus. Bisnis-bisnis itu tidak saling butuh satu sama lain — tapi semuanya menyetor laba ke satu "otak" di puncak.</p>
+      <p>Itulah konglomerasi: bukan perusahaan yang besar di satu bidang, melainkan <b>payung besar yang menaungi banyak bidang berbeda</b>.</p>
+      <div style="display:flex; gap:18px;">
+        <div class="card" style="flex:1; border-top:5px solid #d97706;">
+          <h3>Contoh dunia 🌏</h3>
+          <p style="font-size:15.5px;"><b>Berkshire Hathaway</b> (Buffett) — asuransi, permen, rel kereta, saham Apple.<br><b>Samsung</b> — HP, kapal, asuransi, hotel.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #92400e;">
+          <h3>Contoh Indonesia 🇮🇩</h3>
+          <p style="font-size:15.5px;"><b>Salim Group</b> — Indofood, BCA (dulu), Indomaret, jalan tol.<br><b>Lippo Group</b> — mall, rumah sakit, bank, media.</p>
+        </div>
+      </div>
+      <p style="font-size:15.5px; color:#64748b;">Lawan katanya: perusahaan <b>murni (pure play)</b> — seperti Ferrari yang hanya bikin mobil sport, atau studio roti di ujung jalanmu.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Dua Mesin: Sinergi & Diversifikasi</h2>
+    <div class="sub">Kenapa repot-repot punya banyak bisnis? Karena 1 + 1 bisa jadi 3.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #d97706;">
+        <h3>🤝 Sinergi — saling menopang</h3>
+        <p style="font-size:15.5px;">Anak usaha saling memakai jasa satu sama lain: tepung dari grup sendiri → mi instan grup sendiri → dijual di ritel grup sendiri → ditransaksikan lewat bank grup sendiri. Setiap rupiah berputar <b>di dalam keluarga</b> lebih lama sebelum keluar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #92400e;">
+        <h3>🌦️ Diversifikasi — payung sebelum hujan</h3>
+        <p style="font-size:15.5px;">Setiap industri punya "musim" berbeda. Saat properti lesu, orang tetap makan mi dan menelpon. Laba dari bisnis yang sedang panas <b>menambal</b> bisnis yang sedang dingin — pendapatan grup jadi jauh lebih stabil.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #f59e0b; background:#fffbeb;">
+        <h3>💧 Internal Capital Market — bank sentral keluarga</h3>
+        <p style="font-size:15.5px;">Ini rahasia terbesarnya: laba dari bisnis matang (mis. mi instan) <b>dipakai mendanai bisnis baru</b> (mis. data center) tanpa tergantung pinjaman luar. Induk bertindak seperti "bank sentral" yang memindahkan uang ke tempat paling menjanjikan.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Air Mengalir ke Tempat Paling Subur</h2>
+    <div class="sub">Laba tidak dibagi rata — ia dipindahkan ke ladang berikutnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Arus uang di dalam konglomerasi</div>
+        <svg width="100%" viewBox="0 0 1000 250">
+          <defs><marker id="arr27" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#d97706"/></marker></defs>
+          <!-- bisnis matang -->
+          <rect x="30" y="70" width="200" height="110" rx="12" fill="#fff" stroke="#059669" stroke-width="3"/>
+          <text x="130" y="105" font-size="15" fill="#065f46" text-anchor="middle" font-weight="800">BISNIS MATANG</text>
+          <text x="130" y="130" font-size="12.5" fill="#334155" text-anchor="middle">mi instan · bank</text>
+          <text x="130" y="150" font-size="12.5" fill="#059669" text-anchor="middle" font-weight="700">cetak laba stabil 💰</text>
+          <!-- induk -->
+          <rect x="400" y="80" width="200" height="90" rx="12" fill="#d97706"/>
+          <text x="500" y="118" font-size="15" fill="#fff" text-anchor="middle" font-weight="800">INDUK</text>
+          <text x="500" y="142" font-size="12.5" fill="#fef3c7" text-anchor="middle">alokasi modal</text>
+          <!-- bisnis baru -->
+          <rect x="770" y="70" width="200" height="110" rx="12" fill="#fff" stroke="#3b82f6" stroke-width="3"/>
+          <text x="870" y="105" font-size="15" fill="#1e40af" text-anchor="middle" font-weight="800">BISNIS BARU</text>
+          <text x="870" y="130" font-size="12.5" fill="#334155" text-anchor="middle">data center · EV</text>
+          <text x="870" y="150" font-size="12.5" fill="#3b82f6" text-anchor="middle" font-weight="700">masih bakar uang 🔥</text>
+          <path d="M 230 125 L 390 125" stroke="#d97706" stroke-width="4" marker-end="url(#arr27)"/>
+          <text x="310" y="112" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">laba 💰</text>
+          <path d="M 600 125 L 760 125" stroke="#d97706" stroke-width="4" marker-end="url(#arr27)"/>
+          <text x="680" y="112" font-size="13" fill="#92400e" text-anchor="middle" font-weight="700">modal 🌱</text>
+          <text x="500" y="225" font-size="13.5" fill="#64748b" text-anchor="middle">10 tahun kemudian, "bisnis baru" menjadi mesin laba berikutnya → siklus berulang</text>
+        </svg>
+      </div>
+      <p>Inilah alasan konglomerasi bisa hidup 50+ tahun: mereka tidak membela bisnis tua sampai mati — mereka <b>memanennya untuk menanam yang baru</b>. Bisnis adalah sawah, bukan pusaka.</p>
+      <div class="quote" style="font-size:16.5px;">"Jangan cintai produkmu; cintai arus kasnya. Laba hari ini adalah tiket ke ladang esok hari."</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Tiga Model Kerajaan Bisnis</h2>
+    <div class="sub">Sama-sama konglomerasi, beda cara mainnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #d97706;">
+        <h3>🍜 Salim Group — dari mi ke mana-mana</h3>
+        <p style="font-size:15px;">Berawal dari pabrik tepung dan Indofood, lalu merambat ke ritel (Indomaret), telekomunikasi, perkebunan, dan infrastruktur. Polanya klasik: <b>kuasai kebutuhan harian</b> (orang pasti makan), lalu pakai arus kasnya untuk membeli masa depan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #92400e;">
+        <h3>🎩 Berkshire Hathaway — konglomerasi investor</h3>
+        <p style="font-size:15px;">Buffett tidak mengelola pabrik — dia membeli perusahaan bagus dan <b>membiarkan manajemennya bekerja</b>. Mesinnya: "float" asuransi (uang premi yang mengendap) diputar ke saham & akuisisi. Konglomerasi versi kapitalis murni.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #f59e0b;">
+        <h3>🏙️ Chaebol Korea — tumbuh bareng negara</h3>
+        <p style="font-size:15px;">Samsung, Hyundai, LG tumbuh karena pemerintah Korea memberi akses kredit murah & proteksi — dengan imbalan mengejar target ekspor nasional. Hasilnya raksasa global; risikonya: <b>terlalu dekat dengan kekuasaan</b> (skandal, bantuan bailout).</p>
+      </div>
+      <p style="font-size:15px;">Pola umumnya selalu sama: <b>mulai dari satu bisnis tunai → diversifikasi → kuasai rantai nilai → jadi "negara di dalam negara".</b></p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Benang Merah dengan Edisi Lain</h2>
+    <div class="sub">Konglomerasi adalah tempat banyak konsep Daily Wisdom bertemu.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #d97706;">
+          <h3>🔗 #020 Compound Interest</h3>
+          <p style="font-size:15px;">Internal capital market = compounding versi korporat: laba <b>direinvestasi</b> ke bisnis baru, bukan dihabiskan. Rumus yang sama, skala miliaran dolar.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #059669;">
+          <h3>🔗 #016 Tragedy of the Commons</h3>
+          <p style="font-size:15px;">Tanpa aturan yang jelas, anak-anak usaha berebut jatah modal dari induk — "padang rumput bersama" versi korporat. Tata kelola adalah pagarnya.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #3b82f6;">
+          <h3>🔗 #017 Information Asymmetry</h3>
+          <p style="font-size:15px;">Investor luar sulit menilai konglomerasi karena laporannya "campur aduk" — inilah salah satu biang <b>conglomerate discount</b> di slide berikutnya.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #9333ea;">
+          <h3>🔗 #013 Positive-Sum Game</h3>
+          <p style="font-size:15px;">Sinergi adalah upaya menciptakan permainan positive-sum di dalam grup: anak usaha A dan B sama-sama untung karena saling melengkapi.</p>
+        </div>
+      </div>
+      <div class="quote">Konglomerasi adalah <b>portofolio</b> (diversifikasi) + <b>mesin compounding</b> (reinvestasi) + <b>jaringan kerja sama</b> (sinergi) — tiga konsep lama dalam satu baju.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Kenapa Pasar Sering "Menghukum" Konglomerasi</h2>
+    <div class="sub">Besar tidak otomatis berarti bernilai besar.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>📉 Conglomerate discount</h3>
+        <p style="font-size:15px;">Aneh tapi nyata: gabungan seluruh bisnis sebuah konglomerasi sering dihargai pasar <b>lebih murah</b> daripada jika bisnisnya dijual terpisah. Penyebabnya: laporan keuangan rumit, susah dinilai, dan investor curiga ada bisnis "zombie" yang disubsidi.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🧟 Anak manja & bisnis zombie</h3>
+        <p style="font-size:15px;">Godaan terbesar induk: terus menyuntik uang ke anak usaha yang sebenarnya sudah mati — karena gengsi, karena "proyek kesayangan bos", atau karena takut mengaku salah. Subsidi silang yang sehat berubah jadi <b>pendarahan kronis</b>.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🤝 Terlalu dekat dengan kekuasaan</h3>
+        <p style="font-size:15px;">Di banyak negara, konglomerasi tumbuh lewat lisensi, proteksi, dan kedekatan politik. Saat rezim berganti, "moat politik" bisa berubah jadi liabilitas — kasus 1998 di Indonesia adalah pelajaran mahalnya.</p>
+      </div>
+      <p style="font-size:15px;">Pelajarannya: diversifikasi bukan alasan untuk <b>sembunyi dari akuntabilitas</b>. Kerajaan tanpa transparansi adalah rumah kartu yang menunggu angin.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Berpikir ala Konglomerasi untuk Hidupmu</h2>
+    <div class="sub">Kamu juga punya "grup bisnis": waktu, uang, dan skill. Kelola seperti induk yang baik.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1; align-items:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs><marker id="arr27b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#d97706"/></marker></defs>
+        <path d="M 300 90 Q 430 90 445 130" stroke="#d97706" stroke-width="3.5" fill="none" marker-end="url(#arr27b)"/>
+        <path d="M 505 250 Q 470 320 340 322" stroke="#d97706" stroke-width="3.5" fill="none" marker-end="url(#arr27b)"/>
+        <path d="M 280 322 Q 150 320 118 250" stroke="#d97706" stroke-width="3.5" fill="none" marker-end="url(#arr27b)"/>
+        <path d="M 100 130 Q 118 62 240 88" stroke="#d97706" stroke-width="3.5" fill="none" marker-end="url(#arr27b)"/>
+        <rect x="55" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+        <text x="75" y="64" font-size="14.5" fill="#d97706" font-weight="800">1 · RAWAT MESIN KAS</text>
+        <text x="75" y="92" font-size="13.5" fill="#334155">Jaga sumber penghasilan</text>
+        <text x="75" y="112" font-size="13.5" fill="#334155">utamamu (pekerjaan/skill</text>
+        <text x="75" y="132" font-size="13.5" fill="#334155">inti) — itu "bisnis matang"-mu.</text>
+        <rect x="365" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+        <text x="385" y="64" font-size="14.5" fill="#d97706" font-weight="800">2 · TANAM ANAK BARU</text>
+        <text x="385" y="92" font-size="13.5" fill="#334155">Sisihkan laba & waktu untuk</text>
+        <text x="385" y="112" font-size="13.5" fill="#334155">"bisnis baru": skill kedua,</text>
+        <text x="385" y="132" font-size="13.5" fill="#334155">investasi, side project.</text>
+        <rect x="365" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+        <text x="385" y="264" font-size="14.5" fill="#d97706" font-weight="800">3 · CARI SINERGI</text>
+        <text x="385" y="292" font-size="13.5" fill="#334155">Pilih anak usaha yang saling</text>
+        <text x="385" y="312" font-size="13.5" fill="#334155">menopang: skill A membuat</text>
+        <text x="385" y="332" font-size="13.5" fill="#334155">skill B lebih bernilai.</text>
+        <rect x="55" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#d97706" stroke-width="2.5"/>
+        <text x="75" y="264" font-size="14.5" fill="#d97706" font-weight="800">4 · AUDIT TANPA GENGSI</text>
+        <text x="75" y="292" font-size="13.5" fill="#334155">Tiap beberapa bulan, evaluasi:</text>
+        <text x="75" y="312" font-size="13.5" fill="#334155">mana yang masih "bakar uang"?</text>
+        <text x="75" y="332" font-size="13.5" fill="#334155">Berani tutup bisnis zombie.</text>
+        <circle cx="337" cy="190" r="50" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+        <text x="337" y="185" font-size="14" fill="#92400e" text-anchor="middle" font-weight="800">induk =</text>
+        <text x="337" y="203" font-size="14" fill="#92400e" text-anchor="middle" font-weight="800">kamu</text>
+      </svg>
+      <p style="text-align:center; font-size:16px; color:#475569;">Kamu adalah <b>CEO dari Grup Dirimu</b> — pertanyaannya: apakah kamu mengalokasikan "modal" (waktu & uang) sebaik seorang konglomerat?</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK HARI INI ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latihan 5 Menit: Peta Kerajaanmu</h2>
+    <div class="sub">Gambar struktur "Grup Dirimu" di selembar kertas.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🚩 Detektor telur satu keranjang</h3>
+          <p style="font-size:15px;">Kalau 100% penghasilan, skill, dan jaringanmu bergantung pada <b>satu perusahaan/satu industri</b> — kamu adalah "pure play" tanpa payung. Bukan salah, tapi rapuh saat musim berganti.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #10b981;">
+          <h3>✅ Refleks internal capital market</h3>
+          <p style="font-size:15px;">Setiap ada "laba" (uang lebih, waktu luang, energi), tanya: <b>mau kuhabiskan, atau kutanam ke anak usaha berikutnya?</b> Konglomerat selalu memilih menanam dulu.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:6px solid #d97706; background:#fffbeb;">
+        <h3>🗺️ Latihan utama (5 menit)</h3>
+        <p style="font-size:15.5px; line-height:1.6;">1️⃣ Tulis semua "anak usahamu": pekerjaan, skill, investasi, relasi, kesehatan.<br>2️⃣ Tandai mana yang <b>mesin kas</b> 💰 dan mana yang masih <b>bakar uang/waktu</b> 🔥.<br>3️⃣ Cek arusnya: apakah laba mesin kas benar-benar mengalir ke anak baru — atau bocor ke konsumsi?<br>4️⃣ Pilih SATU "anak zombie" untuk dikurangi minggu ini.</p>
+      </div>
+      <div class="quote" style="font-size:16.5px;">"Diversifikasi adalah perlindungan terhadap ketidaktahuan. Tapi bagi yang tahu apa yang dilakukan, ia adalah cara menanam banyak masa depan."<span class="who">— Warren Buffett (diparafrasekan)</span></div>
+      <div class="callout" style="font-size:15.5px;">🎯 <b>Tantangan minggu ini:</b> alokasikan "dividen" pertamamu — sejumlah kecil uang atau 3 jam waktu — ke satu "anak usaha baru" (skill/kursus/instrumen investasi). Catat sebagai pendirian anak perusahaan.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#d97706">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>6 Hal untuk Diingat</h2>
+    <div class="sub">Konglomerasi = seni mengalokasikan modal lintas banyak ladang.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card" style="border-top:5px solid #d97706;">
+          <h3>① Satu induk, banyak bidang</h3>
+          <p style="font-size:15px;">Konglomerasi memiliki bisnis-bisnis yang tak berkaitan — dari mi instan sampai bank — di bawah satu payung.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #d97706;">
+          <h3>② Sinergi + diversifikasi</h3>
+          <p style="font-size:15px;">Anak usaha saling menopang (sinergi) dan saling menambal saat musim berbeda (diversifikasi).</p>
+        </div>
+        <div class="card" style="border-top:5px solid #d97706;">
+          <h3>③ Internal capital market</h3>
+          <p style="font-size:15px;">Senjata rahasianya: laba bisnis matang mendanai bisnis baru — compounding versi korporat.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #d97706;">
+          <h3>④ Conglomerate discount</h3>
+          <p style="font-size:15px;">Terlalu rumit dan tak transparan = dihukum pasar. Besar bukan jaminan bernilai besar.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #d97706;">
+          <h3>⑤ Bisnis zombie</h3>
+          <p style="font-size:15px;">Godaan terbesar: menyubsidi anak usaha yang sudah mati karena gengsi. Berani menutup adalah keahlian.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #92400e; background:#fffbeb;">
+          <h3>⑥ Besok: #028 Vertical vs Horizontal</h3>
+          <p style="font-size:15px;">Konglomerasi melebar ke bidang tak berkaitan — tapi ada cara lain tumbuh: menguasai rantai dari hulu ke hilir. Besok kita bedah bedanya.</p>
+        </div>
+      </div>
+      <div class="quote" style="font-size:17px;">Sampai besok — kelola "Grup Dirimu" seperti konglomerat: panen yang matang, tanam yang baru, tutup yang zombie. 🏛️</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #027 · Konglomerasi</span><span class="pageno">10 / 10</span></footer>
+</section>
+</body>
+</html>
