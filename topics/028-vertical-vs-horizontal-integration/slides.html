@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #028 — Vertical vs Horizontal Integration</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #052e16 0%, #14532d 55%, #15803d 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:80px; opacity:.95" width="420" height="320" viewBox="0 0 420 320" fill="none">
+      <defs><marker id="arr28c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#86efac"/></marker></defs>
+      <!-- rantai vertikal -->
+      <rect x="130" y="20" width="120" height="46" rx="8" fill="#14532d" stroke="#86efac" stroke-width="2.5"/>
+      <text x="190" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#bbf7d0">⛏️ BAHAN BAKU</text>
+      <path d="M 190 66 L 190 96" stroke="#86efac" stroke-width="3" marker-end="url(#arr28c)"/>
+      <rect x="130" y="102" width="120" height="46" rx="8" fill="#14532d" stroke="#86efac" stroke-width="2.5"/>
+      <text x="190" y="130" text-anchor="middle" font-size="12.5" font-weight="800" fill="#bbf7d0">🏭 PABRIK</text>
+      <path d="M 190 148 L 190 178" stroke="#86efac" stroke-width="3" marker-end="url(#arr28c)"/>
+      <rect x="130" y="184" width="120" height="46" rx="8" fill="#14532d" stroke="#86efac" stroke-width="2.5"/>
+      <text x="190" y="212" text-anchor="middle" font-size="12.5" font-weight="800" fill="#bbf7d0">🚚 DISTRIBUSI</text>
+      <path d="M 190 230 L 190 260" stroke="#86efac" stroke-width="3" marker-end="url(#arr28c)"/>
+      <rect x="130" y="266" width="120" height="46" rx="8" fill="#15803d" stroke="#86efac" stroke-width="3"/>
+      <text x="190" y="294" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">🛒 TOKO</text>
+      <!-- horizontal -->
+      <rect x="278" y="102" width="112" height="46" rx="8" fill="#052e16" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="334" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#86efac">+ PABRIK RIVAL</text>
+      <rect x="20" y="102" width="104" height="46" rx="8" fill="#052e16" stroke="#4ade80" stroke-width="2" stroke-dasharray="6 5"/>
+      <text x="72" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#86efac">+ PABRIK RIVAL</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#86efac; font-weight:700;">DAILY WISDOM · EDISI #028 · BISNIS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:700px;">
+      Vertical vs Horizontal Integration
+    </h1>
+    <p style="font-size:23px; color:#bbf7d0; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Dua cara perusahaan memperbesar kerajaannya: menguasai rantai
+      dari hulu ke hilir — atau menelan pesaing di level yang sama.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(134,239,172,.14); border:1px solid #86efac; color:#bbf7d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+      <span style="background:rgba(147,197,253,.14); border:1px solid #93c5fd; color:#bfdbfe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Rantai Nilai</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(134,239,172,.25); color:#4ade80;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#86efac; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Naik-Turun vs Kiri-Kanan</h2>
+    <div class="sub">Dua arah ekspansi yang sering disamakan — padahal logikanya sangat berbeda.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:18px;">
+        <div class="card" style="flex:1; border-top:5px solid #16a34a;">
+          <h3>⬆️⬇️ Integrasi Vertikal</h3>
+          <p style="font-size:15.5px;">Menguasai <b>tahapan lain dalam rantai produksimu sendiri</b>:<br>· <b>Backward</b> (ke hulu): beli pemasok — Tesla bikin baterai sendiri.<br>· <b>Forward</b> (ke hilir): kuasai penjualan — petani kopi buka kedai sendiri.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #14532d;">
+          <h3>⬅️➡️ Integrasi Horizontal</h3>
+          <p style="font-size:15.5px;">Melebar <b>di level yang sama</b>, biasanya dengan membeli pesaing atau membuka cabang sejenis:<br>· Facebook membeli Instagram &amp; WhatsApp.<br>· Kedai kopimu membeli kedai kopi tetangga.</p>
+        </div>
+      </div>
+      <p>Analogi restoran: <b>vertikal</b> = kamu punya sawah, dapur, dan ojek antar sendiri. <b>Horizontal</b> = kamu punya 10 restoran yang menunya mirip. Keduanya membesarkanmu — tapi dengan risiko dan modal yang sangat berbeda.</p>
+      <p style="font-size:15.5px; color:#64748b;">Catatan: beda dengan konglomerasi (#027) yang melebar ke bisnis <i>tak berkaitan</i> — integrasi vertikal &amp; horizontal masih di <b>arena permainan yang sama</b>.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Kenapa Perusahaan Menelan Rantainya</h2>
+    <div class="sub">Bukan karena rakus — tapi karena titik-titik tertentu terlalu penting untuk diserahkan ke orang lain.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #16a34a;">
+        <h3>🔒 Menghilangkan sandera</h3>
+        <p style="font-size:15.5px;">Kalau bahan bakumu cuma dari satu pemasok, dia bisa <b>menyanderamu</b> (naikkan harga seenaknya). Membeli pemasok = menghapus penyandera. Inilah alasan Tesla membangun Gigafactory baterai.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a;">
+        <h3>✂️ Memotong biaya koordinasi</h3>
+        <p style="font-size:15.5px;">Setiap transaksi antar-perusahaan ada ongkosnya: negosiasi, kontrak, cek kualitas, saling tunggu. Kalau semuanya satu atap, koordinasi jadi perintah internal — <b>lebih cepat &amp; lebih murah</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #14532d;">
+        <h3>👀 Mengontrol pengalaman konsumen</h3>
+        <p style="font-size:15.5px;">Zara menguasai desain → pabrik → toko sendiri sehingga tren baru bisa sampai ke rak dalam <b>±2 minggu</b>, bukan berbulan-bulan. Kecepatan itu mustahil kalau tiap tahap dimiliki pihak lain.</p>
+      </div>
+      <p style="font-size:15.5px;">Sementara itu, <b>horizontal</b> punya logika lain: menelan pesaing = <b>mengurangi perang harga</b>, menggabungkan pelanggan, dan menaikkan pangsa pasar dalam semalam.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Pertanyaan Sesungguhnya: "Make atau Buy?"</h2>
+    <div class="sub">Setiap tahap rantai nilai adalah keputusan ekonomi — bukan soal ego kepemilikan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Peta keputusan make vs buy</div>
+        <svg width="100%" viewBox="0 0 1000 235">
+          <line x1="70" y1="195" x2="950" y2="195" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="70" y1="195" x2="70" y2="25" stroke="#94a3b8" stroke-width="2"/>
+          <text x="510" y="222" font-size="13.5" fill="#64748b" text-anchor="middle">seberapa kritis &amp; langka inputnya →</text>
+          <text x="35" y="110" font-size="13.5" fill="#64748b" text-anchor="middle" transform="rotate(-90 35 110)">risiko disandera</text>
+          <rect x="90" y="40" width="400" height="70" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="290" y="68" font-size="14.5" fill="#14532d" text-anchor="middle" font-weight="800">MAKE (integrasi vertikal)</text>
+          <text x="290" y="92" font-size="12.5" fill="#166534" text-anchor="middle">input kritis + pasokan langka + beda mutu menentukan</text>
+          <rect x="520" y="125" width="410" height="70" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>
+          <text x="725" y="153" font-size="14.5" fill="#334155" text-anchor="middle" font-weight="800">BUY (serahkan ke pasar)</text>
+          <text x="725" y="177" font-size="12.5" fill="#475569" text-anchor="middle">input umum + banyak pemasok + harga transparan</text>
+          <text x="510" y="75" font-size="20" text-anchor="middle" fill="#94a3b8">?</text>
+        </svg>
+      </div>
+      <p>Aturan kasarnya: <b>semakin langka dan menentukan inputnya, semakin masuk akal untuk dimiliki.</b> Semakin umum dan banyak penjualnya, semakin bodoh membangunnya sendiri — pasar hampir selalu lebih murah.</p>
+      <div class="quote" style="font-size:16.5px;">"Pertanyaan strategisnya bukan 'apa yang bisa kumiliki?', melainkan 'apa yang tidak boleh lepas dari kendaliku?'"</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Siapa Menelan Apa</h2>
+    <div class="sub">Empat cerita integrasi — dua vertikal, dua horizontal.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:6px solid #16a34a;">
+          <h3>⬆️ Zara: vertikal untuk kecepatan</h3>
+          <p style="font-size:15px;">Inditex menguasai desain, sebagian produksi, logistik, dan toko. Hasilnya: tren dari catwalk bisa dijual dalam <b>±2 minggu</b> sementara rival butuh berbulan-bulan. Vertikal = senjata kecepatan.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:6px solid #16a34a;">
+          <h3>⬆️ Netflix: backward ke konten</h3>
+          <p style="font-size:15px;">Awalnya cuma "toko" penyalur film orang lain. Saat studio menaikkan harga lisensi dan jadi pesaing, Netflix mundur ke hulu: <b>produksi sendiri</b>. Stranger Things adalah Giga­factory-nya Netflix.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:6px solid #14532d;">
+          <h3>➡️ Grab × Uber: horizontal untuk mengakhiri perang</h3>
+          <p style="font-size:15px;">2018, Grab mengakuisisi operasi Uber di Asia Tenggara. Perang bakar uang promo berhenti, pangsa pasar menyatu. Horizontal sering bukan soal tumbuh — tapi soal <b>menghentikan perdarahan</b>.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:6px solid #14532d;">
+          <h3>➡️ Disney × Fox: horizontal untuk amunisi</h3>
+          <p style="font-size:15px;">Disney membeli 21st Century Fox ($71 M) bukan untuk pabriknya — melainkan untuk <b>gudang konten &amp; karakter</b> (X-Men, Avatar) demi perang streaming melawan Netflix.</p>
+        </div>
+      </div>
+      <p style="font-size:15px;">Pola bacanya: tanya selalu <b>"masalah apa yang diselesaikan akuisisi ini?"</b> — kalau jawabannya cuma "biar kelihatan besar", hampir pasti itu pertanda buruk.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Benang Merah dengan Edisi Lain</h2>
+    <div class="sub">Integrasi adalah saudara kandung konglomerasi — tapi beda arah tumbuh.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #d97706;">
+          <h3>🔗 #027 Konglomerasi</h3>
+          <p style="font-size:15px;">Konglomerasi melebar ke bidang <b>tak berkaitan</b>; integrasi vertikal-horizontal tumbuh di <b>arena yang sama</b>. Tiga strategi ekspansi, tiga logika risiko yang berbeda.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #16a34a;">
+          <h3>🔗 #030 Moat (besok!)</h3>
+          <p style="font-size:15px;">Integrasi vertikal yang sukses menciptakan <b>parit</b>: rival tak bisa meniru kecepatan Zara tanpa memiliki seluruh rantainya. Integrasi adalah cara membangun moat, bukan moat itu sendiri.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #3b82f6;">
+          <h3>🔗 #018 First vs Second Mover</h3>
+          <p style="font-size:15px;">Netflix adalah first mover yang <b>dipaksa</b> berintegrasi mundur ketika pemasoknya menjadi pesaing. Posisi di rantai nilai bisa berubah — pemain cerdas membaca ulang peta tiap tahun.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #9333ea;">
+          <h3>🔗 #012 Nash Equilibrium</h3>
+          <p style="font-size:15px;">Perang harga Grab vs Uber adalah ekuilibrium yang merugikan semua pihak. Merger horizontal adalah "jalan keluar" dari ekuilibrium buruk itu — dengan izin regulator.</p>
+        </div>
+      </div>
+      <div class="quote">Ekspansi yang benar menjawab <b>"masalah apa yang kuhapus?"</b> — sandera pemasok, biaya koordinasi, atau perang yang melelahkan.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Ketika Rantai Menjadi Borgol</h2>
+    <div class="sub">Integrasi yang salah mengubah kekuatan menjadi beban.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🧱 Vertikal = kaku</h3>
+        <p style="font-size:15px;">Punya pabrik sendiri berarti <b>biaya tetap raksasa</b> yang harus diisi terus — laku maupun tidak. Saat teknologi berubah, pesaing yang asetnya ringan bisa berpaling dalam seminggu; kamu terkunci pada mesinmu sendiri.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🐙 Horizontal = radar regulator</h3>
+        <p style="font-size:15px;">Menelan pesaing = berpotensi monopoli. KPPU dan otoritas antitrust di berbagai negara mengawasi merger horizontal paling ketat — beberapa akuisisi besar dibatalkan atau dipaksa membongkar diri.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>💸 Sinergi di atas kertas</h3>
+        <p style="font-size:15px;">Studi berulang menemukan <b>mayoritas M&amp;A gagal menciptakan nilai</b> (kita bedah di #031). Budaya bertabrakan, orang kunci kabur, dan "sinergi" yang dijanjikan tak pernah muncul — sementara premium akuisisi sudah terlanjur dibayar.</p>
+      </div>
+      <p style="font-size:15px;">Prinsip waspadanya: setiap tahap yang kamu telan adalah <b>tanggungan baru</b>. Rantai yang tidak kamu rawat berubah dari tangga menjadi borgol.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Siklus Make-or-Buy untuk Hidupmu</h2>
+    <div class="sub">Kamu punya "rantai nilai" pribadi: waktu, skill, energi. Integrasikan yang kritis saja.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1; align-items:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs><marker id="arr28" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#16a34a"/></marker></defs>
+        <path d="M 300 90 Q 430 90 445 130" stroke="#16a34a" stroke-width="3.5" fill="none" marker-end="url(#arr28)"/>
+        <path d="M 505 250 Q 470 320 340 322" stroke="#16a34a" stroke-width="3.5" fill="none" marker-end="url(#arr28)"/>
+        <path d="M 280 322 Q 150 320 118 250" stroke="#16a34a" stroke-width="3.5" fill="none" marker-end="url(#arr28)"/>
+        <path d="M 100 130 Q 118 62 240 88" stroke="#16a34a" stroke-width="3.5" fill="none" marker-end="url(#arr28)"/>
+        <rect x="55" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="75" y="64" font-size="14.5" fill="#15803d" font-weight="800">1 · PETAKAN RANTAI</text>
+        <text x="75" y="92" font-size="13.5" fill="#334155">Tulis alur kerja menghasilkan</text>
+        <text x="75" y="112" font-size="13.5" fill="#334155">uangmu: input → proses →</text>
+        <text x="75" y="132" font-size="13.5" fill="#334155">output → siapa yang membayar.</text>
+        <rect x="365" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="385" y="64" font-size="14.5" fill="#15803d" font-weight="800">2 · TEMUKAN TITIK KRITIS</text>
+        <text x="385" y="92" font-size="13.5" fill="#334155">Mana yang kalau "disandera"</text>
+        <text x="385" y="112" font-size="13.5" fill="#334155">membuatmu berhenti total?</text>
+        <text x="385" y="132" font-size="13.5" fill="#334155">Itu kandidat MAKE.</text>
+        <rect x="365" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="385" y="264" font-size="14.5" fill="#15803d" font-weight="800">3 · MAKE YANG KRITIS</text>
+        <text x="385" y="292" font-size="13.5" fill="#334155">Miliki kendali atas 1-2 hal</text>
+        <text x="385" y="312" font-size="13.5" fill="#334155">penentu: skill inti, relasi</text>
+        <text x="385" y="332" font-size="13.5" fill="#334155">klien, akses distribusi.</text>
+        <rect x="55" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="75" y="264" font-size="14.5" fill="#15803d" font-weight="800">4 · BUY SISANYA</text>
+        <text x="75" y="292" font-size="13.5" fill="#334155">Yang umum &amp; mudah diganti,</text>
+        <text x="75" y="312" font-size="13.5" fill="#334155">serahkan ke "pasar": tools,</text>
+        <text x="75" y="332" font-size="13.5" fill="#334155">jasa, template. Jangan dibangun.</text>
+        <circle cx="337" cy="190" r="50" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5"/>
+        <text x="337" y="185" font-size="13.5" fill="#14532d" text-anchor="middle" font-weight="800">evaluasi</text>
+        <text x="337" y="203" font-size="13.5" fill="#14532d" text-anchor="middle" font-weight="800">tiap tahun</text>
+      </svg>
+      <p style="text-align:center; font-size:16px; color:#475569;">Kesalahan umum: <b>make</b> hal yang remeh (habis waktu), <b>buy</b> hal yang menentukan nasib (disandera).</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK HARI INI ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latihan 5 Menit: Audit Rantai Nilaimu</h2>
+    <div class="sub">Satu peta kecil yang menunjukkan di mana kamu bisa disandera.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🚩 Detektor titik sandera</h3>
+          <p style="font-size:15px;">Ada satu platform/klien/pemasok yang kalau hilang besok, pendapatanmu hilang 80%? Itu titik sandera — dan kamu sedang jadi "pabrik tanpa sawah".</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #10b981;">
+          <h3>✅ Refleks make-or-buy</h3>
+          <p style="font-size:15px;">Sebelum belajar/membeli sesuatu yang baru, tanya: <b>ini tahap kritis atau komoditas?</b> Kritis → miliki (make). Komoditas → sewa/beli (buy) dan jangan dibanggakan.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>⛓️ Latihan utama (5 menit)</h3>
+        <p style="font-size:15.5px; line-height:1.6;">1️⃣ Gambar rantai nilai penghasilanmu: dari skill/waktu → sampai uang masuk.<br>2️⃣ Lingkari tahap yang <b>paling kritis</b> (kalau macet, semua macet).<br>3️⃣ Tanya: tahap itu kamu <b>miliki</b> atau sedang kamu <b>sewa</b> dari orang lain?<br>4️⃣ Tulis satu langkah "backward integration" kecil: memiliki aset/akses/skill di hulu.</p>
+      </div>
+      <div class="quote" style="font-size:16.5px;">"Kendalikan apa yang tak bisa digantikan orang lain; serahkan sisanya kepada mereka yang melakukannya lebih murah."<span class="who">— prinsip make-or-buy, versi pribadi</span></div>
+      <div class="callout" style="font-size:15.5px;">🎯 <b>Tantangan minggu ini:</b> pilih satu "titik sandera"-mu (satu klien, satu platform, satu skill pinjaman) dan mulai bangun alternatifnya — walau baru seujung kuku. Itu integrasi vertikal pertamamu.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#16a34a">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>6 Hal untuk Diingat</h2>
+    <div class="sub">Integrasi bukan soal besar — melainkan soal kendali di titik yang menentukan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card" style="border-top:5px solid #16a34a;">
+          <h3>① Vertikal = rantai, Horizontal = pesaing</h3>
+          <p style="font-size:15px;">Vertikal menelan tahap hulu-hilir; horizontal menelan pemain di level yang sama.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #16a34a;">
+          <h3>② Backward &amp; forward</h3>
+          <p style="font-size:15px;">Backward = mundur ke pemasok (Tesla bikin baterai); forward = maju ke konsumen (petani buka kedai).</p>
+        </div>
+        <div class="card" style="border-top:5px solid #16a34a;">
+          <h3>③ Alasan utamanya: sandera</h3>
+          <p style="font-size:15px;">Integrasi menghapus penyandera, memotong biaya koordinasi, dan mengontrol pengalaman konsumen.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #16a34a;">
+          <h3>④ Make vs Buy</h3>
+          <p style="font-size:15px;">Kritis + langka → miliki. Umum + banyak penjual → serahkan ke pasar. Ego bukan dasar keputusan.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #16a34a;">
+          <h3>⑤ Rantai bisa jadi borgol</h3>
+          <p style="font-size:15px;">Biaya tetap besar, kekakuan, radar regulator, dan "sinergi" yang cuma ada di presentasi.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #14532d; background:#f0fdf4;">
+          <h3>⑥ Besok: #029 Scale &amp; Network Effect</h3>
+          <p style="font-size:15px;">Kenapa bisnis digital bisa bernilai miliaran dolar dengan karyawan sedikit? Dua mesin paling kuat di ekonomi modern — besok.</p>
+        </div>
+      </div>
+      <div class="quote" style="font-size:17px;">Sampai besok — miliki yang menentukan, sewa yang remeh, dan jangan biarkan rantai berubah jadi borgol. ⛓️</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #028 · Vertical vs Horizontal</span><span class="pageno">10 / 10</span></footer>
+</section>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #029 — Economies of Scale & Network Effect</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:80px; opacity:.95" width="420" height="320" viewBox="0 0 420 320" fill="none">
+      <!-- jaringan node -->
+      <circle cx="210" cy="150" r="18" fill="#c7d2fe"/>
+      <circle cx="110" cy="80" r="13" fill="#818cf8"/>
+      <circle cx="310" cy="80" r="13" fill="#818cf8"/>
+      <circle cx="80" cy="200" r="13" fill="#818cf8"/>
+      <circle cx="340" cy="200" r="13" fill="#818cf8"/>
+      <circle cx="160" cy="260" r="11" fill="#6366f1"/>
+      <circle cx="270" cy="260" r="11" fill="#6366f1"/>
+      <circle cx="210" cy="45" r="11" fill="#6366f1"/>
+      <circle cx="45" cy="120" r="9" fill="#6366f1"/>
+      <circle cx="375" cy="120" r="9" fill="#6366f1"/>
+      <g stroke="#a5b4fc" stroke-width="2">
+        <line x1="210" y1="150" x2="110" y2="80"/>
+        <line x1="210" y1="150" x2="310" y2="80"/>
+        <line x1="210" y1="150" x2="80" y2="200"/>
+        <line x1="210" y1="150" x2="340" y2="200"/>
+        <line x1="210" y1="150" x2="160" y2="260"/>
+        <line x1="210" y1="150" x2="270" y2="260"/>
+        <line x1="210" y1="150" x2="210" y2="45"/>
+        <line x1="110" y1="80" x2="210" y2="45"/>
+        <line x1="310" y1="80" x2="210" y2="45"/>
+        <line x1="110" y1="80" x2="45" y2="120"/>
+        <line x1="310" y1="80" x2="375" y2="120"/>
+        <line x1="80" y1="200" x2="45" y2="120"/>
+        <line x1="340" y1="200" x2="375" y2="120"/>
+        <line x1="80" y1="200" x2="160" y2="260"/>
+        <line x1="340" y1="200" x2="270" y2="260"/>
+      </g>
+      <text x="210" y="308" text-anchor="middle" font-size="13" font-weight="800" fill="#c7d2fe">setiap pengguna baru → semua makin bernilai</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#a5b4fc; font-weight:700;">DAILY WISDOM · EDISI #029 · BISNIS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:660px;">
+      Economies of Scale &amp; Network Effect
+    </h1>
+    <p style="font-size:23px; color:#c7d2fe; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Dua mesin paling kuat di ekonomi modern: yang satu menekan biaya
+      sampai nol, yang lain menaikkan nilai tanpa biaya apa pun.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(165,180,252,.14); border:1px solid #a5b4fc; color:#c7d2fe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Ekonomi Digital</span>
+      <span style="background:rgba(74,222,128,.14); border:1px solid #4ade80; color:#bbf7d0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(165,180,252,.25); color:#818cf8;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#a5b4fc; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Dua Mesin yang Sering Tertukar</h2>
+    <div class="sub">Keduanya soal "makin besar makin kuat" — tapi bekerja di sisi yang berbeda.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:18px;">
+        <div class="card" style="flex:1; border-top:5px solid #4f46e5;">
+          <h3>🏭 Economies of Scale</h3>
+          <p style="font-size:15.5px;">Makin banyak kamu produksi, <b>biaya per unit makin murah</b>. Biaya tetap (pabrik, server, R&amp;D) dibagi ke lebih banyak barang. Bekerja di <b>sisi biaya</b>.<br><br>Contoh: 1 juta botol sampo jauh lebih murah per botol daripada 1.000 botol.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #3730a3;">
+          <h3>🕸️ Network Effect</h3>
+          <p style="font-size:15.5px;">Makin banyak orang memakai, <b>produknya makin bernilai bagi tiap pengguna</b>. Bekerja di <b>sisi nilai</b>, bukan biaya.<br><br>Contoh: WhatsApp berguna karena temanmu ada di sana. Satu telepon pertama di dunia = tidak berguna.</p>
+        </div>
+      </div>
+      <p>Kalimat pembedanya: <b>scale</b> menjawab "kenapa yang besar bisa jual lebih murah?" — <b>network effect</b> menjawab "kenapa yang besar makin susah ditinggalkan?"</p>
+      <p style="font-size:15.5px; color:#64748b;">Bisnis terkuat di dunia biasanya punya <b>keduanya</b>: Amazon menekan biaya lewat skala logistik <i>dan</i> makin bernilai karena makin banyak penjual &amp; pembeli di dalamnya.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME SKALA ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Mekanisme 1</span>
+    <h2>Skala: Membagi Biaya Tetap Sampai Tipis</h2>
+    <div class="sub">Biaya tetap itu kue yang sama — makin banyak yang makan, makin tipis potongannya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Biaya per unit vs volume produksi</div>
+        <svg width="100%" viewBox="0 0 560 300">
+          <line x1="60" y1="255" x2="530" y2="255" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="60" y1="255" x2="60" y2="25" stroke="#94a3b8" stroke-width="2"/>
+          <text x="295" y="282" font-size="13.5" fill="#64748b" text-anchor="middle">volume produksi →</text>
+          <text x="30" y="140" font-size="13.5" fill="#64748b" text-anchor="middle" transform="rotate(-90 30 140)">biaya / unit</text>
+          <path d="M 60 60 Q 180 190 320 225 T 530 240" stroke="#4f46e5" stroke-width="5" fill="none"/>
+          <text x="255" y="188" font-size="13.5" fill="#4f46e5" font-weight="700">biaya per unit turun</text>
+          <circle cx="100" cy="108" r="6" fill="#3730a3"/>
+          <text x="118" y="104" font-size="12.5" fill="#334155">1.000 unit: mahal</text>
+          <circle cx="470" cy="236" r="6" fill="#3730a3"/>
+          <text x="415" y="225" font-size="12.5" fill="#334155" text-anchor="middle">1.000.000 unit: murah</text>
+        </svg>
+        <div class="chart-note">Aplikasi adalah kasus ekstrem: biaya membuatnya besar, biaya menyalinnya ≈ nol. Inilah "software margin".</div>
+      </div>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p>Katakanlah membangun pabrik mi biayanya <b>Rp100 miliar</b> (biaya tetap). Kalau kamu cuma jual 1 juta bungkus, tiap bungkus menanggung Rp100 ribu biaya pabrik. Kalau jual <b>1 miliar bungkus</b>, tiap bungkus cuma menanggung Rp100.</p>
+      <p>Itulah kenapa pemain besar bisa <b>menjual lebih murah DAN tetap untung</b> — sementara pemain kecil banting harga = bunuh diri.</p>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>💡 Konsekuensinya</h3>
+        <p style="font-size:15px;">Di bisnis dengan biaya tetap besar (pabrik, software, konten), <b>pangsa pasar = nyawa</b>. Perang memperebutkan volume bukan gengsi — melainkan soal siapa yang bertahan hidup.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : MEKANISME NETWORK ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Mekanisme 2</span>
+    <h2>Network Effect: Nilai yang Membiak Sendiri</h2>
+    <div class="sub">Hukum Metcalfe: nilai jaringan tumbuh kira-kira secepat n² — kuadrat dari jumlah penggunanya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1.05;">
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Koneksi yang mungkin meledak secara kuadrat</div>
+        <svg width="100%" viewBox="0 0 560 290">
+          <g stroke="#a5b4fc" stroke-width="1.5">
+            <line x1="80" y1="70" x2="180" y2="70"/>
+            <line x1="290" y1="70" x2="390" y2="70"/>
+            <line x1="290" y1="70" x2="340" y2="160"/>
+            <line x1="390" y1="70" x2="340" y2="160"/>
+            <line x1="480" y1="60" x2="540" y2="60"/>
+            <line x1="480" y1="60" x2="470" y2="150"/>
+            <line x1="480" y1="60" x2="545" y2="150"/>
+            <line x1="540" y1="60" x2="470" y2="150"/>
+            <line x1="540" y1="60" x2="545" y2="150"/>
+            <line x1="470" y1="150" x2="545" y2="150"/>
+          </g>
+          <circle cx="80" cy="70" r="12" fill="#4f46e5"/>
+          <circle cx="180" cy="70" r="12" fill="#4f46e5"/>
+          <circle cx="290" cy="70" r="12" fill="#4f46e5"/>
+          <circle cx="390" cy="70" r="12" fill="#4f46e5"/>
+          <circle cx="340" cy="160" r="12" fill="#4f46e5"/>
+          <circle cx="480" cy="60" r="12" fill="#4f46e5"/>
+          <circle cx="540" cy="60" r="12" fill="#4f46e5"/>
+          <circle cx="470" cy="150" r="12" fill="#4f46e5"/>
+          <circle cx="545" cy="150" r="12" fill="#4f46e5"/>
+          <text x="130" y="110" font-size="13" fill="#334155" text-anchor="middle" font-weight="700">2 orang → 1 koneksi</text>
+          <text x="340" y="205" font-size="13" fill="#334155" text-anchor="middle" font-weight="700">3 orang → 3 koneksi</text>
+          <text x="495" y="205" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="700">4 orang → 6 koneksi</text>
+          <text x="280" y="262" font-size="14" fill="#3730a3" text-anchor="middle" font-weight="800">100 orang → 4.950 koneksi. Bukan tambah — tapi meledak.</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col" style="flex:.95;">
+      <p>Telepon pertama di dunia <b>tidak berguna</b> — tidak ada yang bisa ditelepon. Telepon ke-sejuta sangat berharga. Setiap pengguna baru menambah nilai untuk <b>semua</b> pengguna lama, tanpa perusahaan mengeluarkan biaya apa pun.</p>
+      <p>Inilah alasan startup rela <b>bakar uang bertahun-tahun</b>: mereka sedang membeli "n" — karena setelah ambang tertentu, jaringan tumbuh dan bertahan sendiri.</p>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>🥶 Cold start problem</h3>
+        <p style="font-size:15px;">Ayam-dan-telur: tak ada pengguna tanpa nilai, tak ada nilai tanpa pengguna. Solusi klasik: subsidi satu sisi (ojek digaji dulu), atau mulai dari komunitas kecil yang padat (kampus, satu kota).</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Dua Mesin, Empat Cerita</h2>
+    <div class="sub">Siapa menang karena murah, siapa menang karena tak bisa ditinggalkan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:6px solid #4f46e5;">
+          <h3>🏭 Costco: skala sebagai senjata</h3>
+          <p style="font-size:15px;">Beli dalam volume raksasa → harga dari pemasok ditekan → jual dengan margin tipis → member makin banyak → volume makin raksasa. Lingkaran skala yang makin sulit dikejar pesaing kecil.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:6px solid #4f46e5;">
+          <h3>🏭 TSMC: pabrik yang mustahil disaingi</h3>
+          <p style="font-size:15px;">Satu pabrik chip canggih berharga <b>$20 miliar+</b>. Hanya pemain dengan volume pesanan raksasa yang bisa menanggungnya — maka hampir semua chip dunia lahir dari pabrik yang sama.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:6px solid #3730a3;">
+          <h3>🕸️ Gojek: network dua sisi</h3>
+          <p style="font-size:15px;">Makin banyak driver → penumpang dapat ojek lebih cepat → makin banyak penumpang → driver makin banyak order. Dua sisi saling menguatkan — dan sisi yang disubsidi duluan adalah kuncinya.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:6px solid #3730a3;">
+          <h3>🕸️ WhatsApp: menang karena default</h3>
+          <p style="font-size:15px;">Secara fitur banyak chat app lebih canggih. Tapi kamu tidak bisa pindah sendirian — <b>seluruh keluargamu ada di sana</b>. Network effect mengalahkan fitur yang lebih baik.</p>
+        </div>
+      </div>
+      <p style="font-size:15px;">Pelajaran membacanya: saat menilai bisnis (atau ide bisnismu), tanya: mesinnya <b>menekan biaya</b>, <b>menaikkan nilai</b>, atau dua-duanya?</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Benang Merah dengan Edisi Lain</h2>
+    <div class="sub">Dua mesin ini adalah bahan baku parit pertahanan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #4f46e5;">
+          <h3>🔗 #030 Moat (besok!)</h3>
+          <p style="font-size:15px;">Buffett menyebut network effect dan cost advantage (hasil skala) sebagai <b>dua dari lima moat</b> terkuat. Edisi ini mesinnya, edisi besok bentengnya.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #d97706;">
+          <h3>🔗 #027 Konglomerasi</h3>
+          <p style="font-size:15px;">Internal capital market membiayai "bakar uang" membangun network effect. Salim bisa mensubsidi bisnis barunya bertahun-tahun — itulah kekuatan mesin kas tua.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #059669;">
+          <h3>🔗 #013 Positive-Sum Game</h3>
+          <p style="font-size:15px;">Network effect adalah positive-sum murni: setiap anggota baru membuat <b>semua</b> anggota lama lebih untung. Pertumbuhan yang tidak mencuri dari siapa pun.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #9333ea;">
+          <h3>🔗 #018 First-Mover Advantage</h3>
+          <p style="font-size:15px;">First mover menang <b>hanya jika</b> ada network effect atau skala yang mengunci. Tanpa keduanya, menjadi yang pertama cuma berarti menjadi kelinci percobaan gratis.</p>
+        </div>
+      </div>
+      <div class="quote">Skala membuatmu <b>sulit dikalahkan di harga</b>; network effect membuatmu <b>sulit ditinggalkan</b>. Keduanya adalah bahan beton untuk parit pertahanan.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Ketika Mesin Berbalik Arah</h2>
+    <div class="sub">Yang bisa menaikkanmu secara eksponensial bisa menjatuhkanmu dengan kecepatan yang sama.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🐘 Skala berubah jadi lamban</h3>
+        <p style="font-size:15px;">Di titik tertentu, membesar berhenti menurunkan biaya dan mulai menambah <b>birokrasi</b>: rapat berlapis, keputusan lambat, inovasi macet. Namanya <i>diseconomies of scale</i> — gajah yang kesulitan menari.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🚪 Network effect bisa berbalik</h3>
+        <p style="font-size:15px;">Mesin yang sama bekerja dua arah: kalau teman-temanmu mulai pindah, nilai jaringan runtuh <b>sama cepatnya</b>. Friendster dan Path dulu juga terasa "tak mungkin ditinggalkan" — sampai semua orang meninggalkannya bersama-sama.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>⚖️ Pemenang mengambil semua → radar regulator</h3>
+        <p style="font-size:15px;">Network effect secara alami melahirkan <b>monopoli</b>. Enak buat pemegangnya, tapi itu berarti harga seenaknya, inovasi yang diinjak, dan gugatan antitrust yang menunggu di ujung jalan.</p>
+      </div>
+      <p style="font-size:15px;">Pelajarannya: mesin ini netral — dia memperbesar apa pun yang kamu punya, <b>termasuk kesalahan</b>. Kualitas tetap fondasinya.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Siklus Membangun Mesinmu Sendiri</h2>
+    <div class="sub">Kamu tidak perlu jadi Amazon — dua mesin ini bekerja juga di skala satu orang.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1; align-items:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs><marker id="arr29" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#4f46e5"/></marker></defs>
+        <path d="M 300 90 Q 430 90 445 130" stroke="#4f46e5" stroke-width="3.5" fill="none" marker-end="url(#arr29)"/>
+        <path d="M 505 250 Q 470 320 340 322" stroke="#4f46e5" stroke-width="3.5" fill="none" marker-end="url(#arr29)"/>
+        <path d="M 280 322 Q 150 320 118 250" stroke="#4f46e5" stroke-width="3.5" fill="none" marker-end="url(#arr29)"/>
+        <path d="M 100 130 Q 118 62 240 88" stroke="#4f46e5" stroke-width="3.5" fill="none" marker-end="url(#arr29)"/>
+        <rect x="55" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="75" y="64" font-size="14.5" fill="#4f46e5" font-weight="800">1 · BUAT YANG SEKALI TULIS</text>
+        <text x="75" y="92" font-size="13.5" fill="#334155">Pilih output dengan "biaya</text>
+        <text x="75" y="112" font-size="13.5" fill="#334155">salin ≈ nol": konten, template,</text>
+        <text x="75" y="132" font-size="13.5" fill="#334155">kode, kursus, sistem.</text>
+        <rect x="365" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="385" y="64" font-size="14.5" fill="#4f46e5" font-weight="800">2 · SEBARKAN GRATIS DULU</text>
+        <text x="385" y="92" font-size="13.5" fill="#334155">Lewati cold start: bantu orang</text>
+        <text x="385" y="112" font-size="13.5" fill="#334155">tanpa tarif, bangun 100</text>
+        <text x="385" y="132" font-size="13.5" fill="#334155">penggemar pertama.</text>
+        <rect x="365" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="385" y="264" font-size="14.5" fill="#4f46e5" font-weight="800">3 · HUBUNGKAN ORANGNYA</text>
+        <text x="385" y="292" font-size="13.5" fill="#334155">Perkenalkan orang-orang di</text>
+        <text x="385" y="312" font-size="13.5" fill="#334155">jaringanmu satu sama lain —</text>
+        <text x="385" y="332" font-size="13.5" fill="#334155">kamu jadi "simpul" bernilai.</text>
+        <rect x="55" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="75" y="264" font-size="14.5" fill="#4f46e5" font-weight="800">4 · BIARKAN MESIN BEKERJA</text>
+        <text x="75" y="292" font-size="13.5" fill="#334155">Konten lama terus bekerja,</text>
+        <text x="75" y="312" font-size="13.5" fill="#334155">jaringan saling mereferensikan.</text>
+        <text x="75" y="332" font-size="13.5" fill="#334155">Tugasmu: konsisten &amp; jaga mutu.</text>
+        <circle cx="337" cy="190" r="50" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+        <text x="337" y="185" font-size="13.5" fill="#3730a3" text-anchor="middle" font-weight="800">nilai</text>
+        <text x="337" y="203" font-size="13.5" fill="#3730a3" text-anchor="middle" font-weight="800">membiak</text>
+      </svg>
+      <p style="text-align:center; font-size:16px; color:#475569;">Skill yang dibayar per jam = linear. Karya yang bisa disalin + jaringan yang saling terhubung = <b>eksponensial</b>.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK HARI INI ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latihan 5 Menit: Tes Dua Mesin</h2>
+    <div class="sub">Ukur apakah caramu menghasilkan nilai masih linear — atau sudah mulai eksponensial.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🚩 Detektor penghasilan linear</h3>
+          <p style="font-size:15px;">Kalau kamu berhenti bekerja seminggu dan nilai yang kamu hasilkan langsung <b>nol</b> — kamu 100% linear. Tidak salah, tapi tidak ada mesin yang bekerja saat kamu tidur.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #10b981;">
+          <h3>✅ Refleks "siapa yang diuntungkan"</h3>
+          <p style="font-size:15px;">Setiap kali bergabung ke platform/komunitas baru, tanya: <b>kehadiranku menambah nilai siapa?</b> Kalau jawabannya banyak orang — kamu sedang membangun network, bukan sekadar hadir.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>🧮 Latihan utama (5 menit)</h3>
+        <p style="font-size:15.5px; line-height:1.6;">1️⃣ Tulis 3 cara kamu menghasilkan nilai minggu ini.<br>2️⃣ Beri label tiap-tiap: <b>linear</b> (sekali kerja, sekali hasil) atau <b>skala</b> (sekali buat, berkali-kali dipakai).<br>3️⃣ Pilih satu yang linear dan tanya: bisakah ini dijadikan template/dokumen/video yang bisa dipakai orang lain tanpa kamu?<br>4️⃣ Tulis satu nama orang yang bisa kamu <b>hubungkan</b> dengan orang lain minggu ini.</p>
+      </div>
+      <div class="quote" style="font-size:16.5px;">"Cara tercepat membangun jaringan bukan mengumpulkan kartu nama — melainkan menjadi orang yang menghubungkan orang lain."<span class="who">— prinsip super-connector</span></div>
+      <div class="callout" style="font-size:15.5px;">🎯 <b>Tantangan minggu ini:</b> ubah SATU hal yang biasanya kamu jelaskan berulang (ke klien, teman, tim) menjadi satu dokumen/template/video — dan bagikan. Itu "pabrik" pertamamu.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>6 Hal untuk Diingat</h2>
+    <div class="sub">Murah karena besar, bernilai karena banyak — dua mesin penguat ekonomi modern.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card" style="border-top:5px solid #4f46e5;">
+          <h3>① Scale = sisi biaya</h3>
+          <p style="font-size:15px;">Biaya tetap dibagi volume → tiap unit makin murah. Pangsa pasar adalah nyawa.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #4f46e5;">
+          <h3>② Network = sisi nilai</h3>
+          <p style="font-size:15px;">Tiap pengguna baru menambah nilai bagi semua — tanpa biaya tambahan apa pun.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #4f46e5;">
+          <h3>③ Hukum Metcalfe (n²)</h3>
+          <p style="font-size:15px;">Nilai jaringan meledak secara kuadrat. 100 orang = 4.950 koneksi potensial.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #4f46e5;">
+          <h3>④ Cold start problem</h3>
+          <p style="font-size:15px;">Ayam-telur nilai-vs-pengguna: subsidi satu sisi atau mulai dari komunitas kecil yang padat.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #4f46e5;">
+          <h3>⑤ Mesin bekerja dua arah</h3>
+          <p style="font-size:15px;">Skala bisa jadi birokrasi; jaringan bisa runtuh secepat ia tumbuh. Mutu tetap fondasi.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #3730a3; background:#eef2ff;">
+          <h3>⑥ Besok: #030 Moat</h3>
+          <p style="font-size:15px;">Scale &amp; network effect adalah dua bahan beton — besok kita rangkai jadi benteng lengkap ala Warren Buffett.</p>
+        </div>
+      </div>
+      <div class="quote" style="font-size:17px;">Sampai besok — bangun sesuatu yang bekerja saat kamu tidur, dan hubungkan orang-orang di sekitarmu. 🕸️</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #029 · Scale &amp; Network Effect</span><span class="pageno">10 / 10</span></footer>
+</section>
+</body>
+</html>

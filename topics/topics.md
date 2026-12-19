@@ -36,9 +36,9 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 
 ## Konglomerasi & Bisnis
 - [x] 027 — Kenapa konglomerasi ada: sinergi & diversifikasi *(done)*
-- [ ] 028 — Vertical vs Horizontal Integration
-- [ ] 029 — Economies of Scale & Network Effect
-- [ ] 030 — Moat (parit pertahanan) ala Warren Buffett
+- [x] 028 — Vertical vs Horizontal Integration *(done)*
+- [x] 029 — Economies of Scale & Network Effect *(done)*
+- [x] 030 — Moat (parit pertahanan) ala Warren Buffett *(done)*
 - [ ] 031 — M&A: kenapa merger sering gagal
 - [ ] 032 — Flywheel Effect ala Amazon
 - [ ] 033 — Platform Business Model: Gojek, Tokopedia, dkk

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #030 — Moat: Parit Pertahanan Bisnis</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #b91c1c 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:80px; opacity:.95" width="420" height="320" viewBox="0 0 420 320" fill="none">
+      <!-- parit -->
+      <ellipse cx="210" cy="240" rx="190" ry="55" fill="#7f1d1d"/>
+      <ellipse cx="210" cy="235" rx="190" ry="55" fill="#991b1b" stroke="#fca5a5" stroke-width="2.5"/>
+      <!-- pulau & kastil -->
+      <ellipse cx="210" cy="228" rx="105" ry="32" fill="#450a0a"/>
+      <rect x="150" y="120" width="120" height="95" fill="#7f1d1d" stroke="#fca5a5" stroke-width="3"/>
+      <rect x="150" y="100" width="24" height="24" fill="#7f1d1d" stroke="#fca5a5" stroke-width="3"/>
+      <rect x="186" y="100" width="24" height="24" fill="#7f1d1d" stroke="#fca5a5" stroke-width="3"/>
+      <rect x="222" y="100" width="24" height="24" fill="#7f1d1d" stroke="#fca5a5" stroke-width="3"/>
+      <rect x="258" y="100" width="24" height="24" fill="#7f1d1d" stroke="#fca5a5" stroke-width="3" transform="translate(-12 0)"/>
+      <rect x="196" y="175" width="28" height="40" rx="12" fill="#450a0a" stroke="#fca5a5" stroke-width="2"/>
+      <rect x="160" y="140" width="16" height="20" fill="#fca5a5"/>
+      <rect x="244" y="140" width="16" height="20" fill="#fca5a5"/>
+      <line x1="210" y1="100" x2="210" y2="70" stroke="#fca5a5" stroke-width="3"/>
+      <path d="M 210 70 L 240 78 L 210 86 Z" fill="#fca5a5"/>
+      <text x="210" y="305" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fecaca">parit lebar = penyerang menyerah duluan</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#fca5a5; font-weight:700;">DAILY WISDOM · EDISI #030 · BISNIS</div>
+    <h1 style="font-size:52px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:680px;">
+      Moat:<br>Parit Pertahanan
+    </h1>
+    <p style="font-size:23px; color:#fecaca; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Konsep favorit Warren Buffett: bukan seberapa hebat kastilmu
+      menyerang — tapi seberapa lebar parit yang membuat penyerang menyerah.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(252,165,165,.14); border:1px solid #fca5a5; color:#fecaca; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Investasi</span>
+      <span style="background:rgba(147,197,253,.14); border:1px solid #93c5fd; color:#bfdbfe; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(252,165,165,.25); color:#f87171;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#fca5a5; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Keunggulan yang Bertahan Bertahun-Tahun</h2>
+    <div class="sub">Moat = alasan kenapa pesaing <i>tidak bisa</i> menirumu, bukan sekadar belum sempat.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p>Kastil yang bagus memenangkan pertempuran. Tapi <b>parit yang lebar membuat pertempuran tidak pernah terjadi</b> — penyerang melihatnya dan memilih sasaran lain. Itulah yang Buffett cari: bisnis yang keunggulannya <b>tahan lama</b>, bukan cuma jago musim ini.</p>
+      <p>Pembeda penting: <b>keunggulan sesaat</b> (produk paling baru, promo paling gede, lokasi paling ramai) bisa disalin dalam hitungan bulan. <b>Moat</b> adalah keunggulan struktural yang justru <b>menguat seiring waktu</b>.</p>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🎩 Pertanyaan ala Buffett</h3>
+        <p style="font-size:16px;">"Kalau aku kasih kamu <b>$10 miliar</b>, bisakah kamu merusak bisnis ini?"<br>Kalau jawabannya <b>tidak bisa</b> — itulah moat. Coca-Cola lolos: dengan uang sebanyak apa pun, kamu tidak bisa menghapus 100+ tahun asosiasi di kepala miliaran orang.</p>
+      </div>
+      <p style="font-size:15.5px; color:#64748b;">Istilahnya dipopulerkan Buffett dalam surat tahunan Berkshire — dan sejak itu jadi kosakata wajib investor &amp; pembuat strategi.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME — 5 MOAT ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Lima Jenis Parit</h2>
+    <div class="sub">Hampir semua bisnis hebat dilindungi satu (atau lebih) dari lima parit ini.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🎭 Intangible Assets</h3>
+          <p style="font-size:15px;"><b>Merek, paten, lisensi.</b> Coca-Cola bisa jual air berkarbonasi lebih mahal karena 100+ tahun cerita. Paten obat = hak menolak pesaing secara hukum.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🔒 Switching Cost</h3>
+          <p style="font-size:15px;"><b>Mahalnya pindah.</b> Migrasi data perusahaan dari SAP/Oracle butuh tahunan &amp; risiko besar — pelanggan "terkunci" dengan sukarela.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🕸️ Network Effect</h3>
+          <p style="font-size:15px;">Tiap pengguna baru menambah nilai bagi semua (edisi #029). Visa, WhatsApp, Gojek — makin besar, makin mustahil disalip.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🏭 Cost Advantage</h3>
+          <p style="font-size:15px;"><b>Bisa jual lebih murah &amp; tetap untung.</b> Skala raksasa (Costco), proses rahasia, atau lokasi sumber daya yang tak tersaingi.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:5px solid #7f1d1d; background:#fef2f2;">
+        <h3>🗜️ Efficient Scale (bonus)</h3>
+        <p style="font-size:15px;">Pasar yang <b>cuma muat 1-2 pemain</b>: pipa gas, bandara, rel kereta. Pemain kedua tidak masuk bukan karena tidak bisa — tapi karena dua-duanya akan rugi. Parit paling sepi, paling aman.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Ukurannya Satu: Pricing Power</h2>
+    <div class="sub">Moat itu abstrak — tapi buktinya bisa dihitung dari satu kemampuan sederhana.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p>Buffett menyebut <b>pricing power</b> — kemampuan menaikkan harga tanpa kehilangan pelanggan — sebagai <b>satu-satunya faktor terpenting</b> dalam menilai bisnis. Kenapa? Karena ia adalah <b>moat yang sudah jadi angka</b>.</p>
+      <div class="card">
+        <div class="chart-title" style="margin-bottom:8px;">Tes sederhana: kalau harga naik 10%, apa yang terjadi?</div>
+        <svg width="100%" viewBox="0 0 1000 210">
+          <rect x="30" y="40" width="450" height="130" rx="14" fill="#f0fdf4" stroke="#059669" stroke-width="3"/>
+          <text x="255" y="80" font-size="17" fill="#065f46" text-anchor="middle" font-weight="800">ADA MOAT ✅</text>
+          <text x="255" y="112" font-size="14" fill="#334155" text-anchor="middle">pelanggan menggerutu… tapi tetap bayar</text>
+          <text x="255" y="140" font-size="13.5" fill="#059669" text-anchor="middle" font-weight="700">contoh: iPhone, Coca-Cola, Netflix (dulu)</text>
+          <rect x="520" y="40" width="450" height="130" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="3"/>
+          <text x="745" y="80" font-size="17" fill="#7f1d1d" text-anchor="middle" font-weight="800">TANPA MOAT ❌</text>
+          <text x="745" y="112" font-size="14" fill="#334155" text-anchor="middle">pelanggan kabur ke pesaing dalam seminggu</text>
+          <text x="745" y="140" font-size="13.5" fill="#b91c1c" text-anchor="middle" font-weight="700">contoh: warung yang menunya sama dengan sebelah</text>
+        </svg>
+      </div>
+      <p style="font-size:16px;">Logikanya: pricing power → margin tebal → laba <b>direinvestasi</b> memperlebar parit → pricing power makin kuat. Lingkaran inilah yang membuat saham bermoat bisa <b>compounding</b> (#020) puluhan tahun.</p>
+      <div class="quote" style="font-size:15px; padding:11px 16px;">"Kalau kamu harus mengadakan rapat sebelum menaikkan harga 10%, bisnismu tidak sebagus yang kamu kira." — <b>Warren Buffett</b></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Benteng yang Bertahan, Benteng yang Jebol</h2>
+    <div class="sub">Moat bukan jaminan abadi — ia harus dirawat, atau teknologi akan mengeringkannya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:6px solid #059669;">
+          <h3>✅ Coca-Cola: parit di dalam kepala</h3>
+          <p style="font-size:15px;">Resepnya bisa ditiru, harganya bisa dikalahkan — tapi 100+ tahun iklan membuat "minum cola" terasa seperti <b>kebahagiaan itu sendiri</b>. Kamu tidak bersaing dengan produknya; kamu bersaing dengan ingatan miliaran orang.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:6px solid #059669;">
+          <h3>✅ Microsoft Excel: switching cost legendaris</h3>
+          <p style="font-size:15px;">Banyak spreadsheet gratis yang bagus. Tapi triliunan rumus, makro, dan <b>otot jari jutaan pekerja kantoran</b> sudah tertanam di Excel. Pindah = membayar ulang biaya belajar seluruh perusahaan.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:6px solid #b91c1c;">
+          <h3>❌ Kodak: parit yang mengering</h3>
+          <p style="font-size:15px;">Moat Kodak (film, kimia foto, distribusi) adalah benteng terkuat di eranya — sampai fotografi digital membuat <b>seluruh paritnya tidak relevan</b>. Pelajaran: moat melindungi dari pesaing, bukan dari perubahan zaman.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:6px solid #b91c1c;">
+          <h3>❌ Nokia &amp; BlackBerry: switching cost yang lenyap</h3>
+          <p style="font-size:15px;">Keduanya punya jutaan pengguna "terkunci". Lalu iPhone membuat pindah terasa <b>sepadan</b> — dan switching cost yang dibanggakan lenyap dalam 3-4 tahun. Parit harus terus digali, bukan cuma dinikmati.</p>
+        </div>
+      </div>
+      <p style="font-size:15px;">Pola bacanya: moat sejati membuat pesaing <b>tidak mau mencoba</b>; moat palsu membuatmu lengah sampai penyerang datang dari arah yang tak kamu sangka.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Moat Adalah Puncak dari Edisi-Edisi Sebelumnya</h2>
+    <div class="sub">Hampir semua konsep bisnis yang sudah kamu pelajari bermuara ke sini.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #4f46e5;">
+          <h3>🔗 #029 Scale &amp; Network Effect</h3>
+          <p style="font-size:15px;">Cost advantage dan network effect adalah <b>dua dari lima moat</b>. Edisi kemarin mesinnya, edisi ini benteng lengkapnya.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #16a34a;">
+          <h3>🔗 #028 Vertical Integration</h3>
+          <p style="font-size:15px;">Integrasi vertikal (Zara) adalah <b>cara menggali</b> moat keunggulan proses: rantai yang dikuasai penuh sulit ditiru pesaing.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-top:5px solid #d97706;">
+          <h3>🔗 #027 Konglomerasi</h3>
+          <p style="font-size:15px;">Berkshire adalah "kolektor moat": Buffett tidak membangun parit sendiri — dia <b>membeli kastil-kastil yang paritnya sudah lebar</b> dan membiarkannya bekerja.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #db2777;">
+          <h3>🔗 #020 Compound Interest</h3>
+          <p style="font-size:15px;">Moat adalah syarat compounding korporat: tanpa parit, laba tergerus pesaing sebelum sempat membesar. Parit yang lebar = mesin bola salju yang tidak diganggu.</p>
+        </div>
+      </div>
+      <div class="quote">Satu kalimat merangkum semuanya: <b>hasil jangka panjang bukan ditentukan seberapa keras kamu bekerja — tapi seberapa lebar parit yang melindungi kerja kerasmu.</b></div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Parit Juga Bisa Menjadi Penjara</h2>
+    <div class="sub">Tiga jebakan bagi pemilik moat — dan bagi penilai moat.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>😴 Moat = zona nyaman</h3>
+        <p style="font-size:15px;">Parit yang lebar membuat manajemen berhenti berinovasi — toh pelanggan tidak kabur. Perlahan produk membusuk, dan saat zaman berubah (Kodak, Nokia), kastil megah itu berdiri di atas <b>parit yang sudah kering</b>.</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>🤥 Moat palsu yang terlihat nyata</h3>
+        <p style="font-size:15px;">Banyak yang mengira punya moat padahal cuma <b>keunggulan sesaat</b>: viral sesaat, lokasi strategis, teknologi terbaru. Ujiannya selalu sama — kalau disalin pesaing besok, apakah kamu masih berdiri?</p>
+      </div>
+      <div class="card" style="border-left:5px solid #b91c1c;">
+        <h3>💸 Investor salah bayar</h3>
+        <p style="font-size:15px;">Moat terbaik pun tidak berguna kalau kamu membeli sahamnya <b>kemahalan</b>. Parit menentukan <i>kualitas</i> bisnis; harga menentukan <i>hasil</i> investasimu. Keduanya pertanyaan yang berbeda.</p>
+      </div>
+      <p style="font-size:15px;">Aturan waspadanya: moat harus <b>digali setiap tahun</b>. Parit yang dibiarkan bukan perlindungan — melainkan bukti bahwa kamu berhenti berkembang.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Siklus Menggali Career Moat-mu</h2>
+    <div class="sub">Empat jenis parit pribadi — digali sedikit demi sedikit, dijaga seumur karier.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1; align-items:center;">
+      <svg width="620" height="380" viewBox="0 0 620 380">
+        <defs><marker id="arr30" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker></defs>
+        <path d="M 300 90 Q 430 90 445 130" stroke="#b91c1c" stroke-width="3.5" fill="none" marker-end="url(#arr30)"/>
+        <path d="M 505 250 Q 470 320 340 322" stroke="#b91c1c" stroke-width="3.5" fill="none" marker-end="url(#arr30)"/>
+        <path d="M 280 322 Q 150 320 118 250" stroke="#b91c1c" stroke-width="3.5" fill="none" marker-end="url(#arr30)"/>
+        <path d="M 100 130 Q 118 62 240 88" stroke="#b91c1c" stroke-width="3.5" fill="none" marker-end="url(#arr30)"/>
+        <rect x="55" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="75" y="64" font-size="14.5" fill="#b91c1c" font-weight="800">1 · SPESIALISASI LANGKA</text>
+        <text x="75" y="92" font-size="13.5" fill="#334155">Jadi sangat bagus di irisan</text>
+        <text x="75" y="112" font-size="13.5" fill="#334155">2-3 skill yang jarang dimiliki</text>
+        <text x="75" y="132" font-size="13.5" fill="#334155">satu orang (talent stack).</text>
+        <rect x="365" y="30" width="255" height="120" rx="14" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="385" y="64" font-size="14.5" fill="#b91c1c" font-weight="800">2 · REPUTASI = MEREK</text>
+        <text x="385" y="92" font-size="13.5" fill="#334155">Namamu adalah intangible</text>
+        <text x="385" y="112" font-size="13.5" fill="#334155">asset: konsisten, tepat janji,</text>
+        <text x="385" y="132" font-size="13.5" fill="#334155">mudah diajak kerja sama.</text>
+        <rect x="365" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="385" y="264" font-size="14.5" fill="#b91c1c" font-weight="800">3 · RELASI SULIT PINDAH</text>
+        <text x="385" y="292" font-size="13.5" fill="#334155">Kepercayaan mendalam =</text>
+        <text x="385" y="312" font-size="13.5" fill="#334155">switching cost manusiawi:</text>
+        <text x="385" y="332" font-size="13.5" fill="#334155">orang "terkunci" padamu.</text>
+        <rect x="55" y="230" width="255" height="120" rx="14" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="75" y="264" font-size="14.5" fill="#b91c1c" font-weight="800">4 · KARYA YANG MENUMPUK</text>
+        <text x="75" y="292" font-size="13.5" fill="#334155">Portofolio, konten, sistem —</text>
+        <text x="75" y="312" font-size="13.5" fill="#334155">aset yang makin tebal tiap</text>
+        <text x="75" y="332" font-size="13.5" fill="#334155">tahun &amp; tak bisa disalin instan.</text>
+        <circle cx="337" cy="190" r="50" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+        <text x="337" y="185" font-size="13.5" fill="#7f1d1d" text-anchor="middle" font-weight="800">parit</text>
+        <text x="337" y="203" font-size="13.5" fill="#7f1d1d" text-anchor="middle" font-weight="800">pribadi</text>
+      </svg>
+      <p style="text-align:center; font-size:16px; color:#475569;">Gaji menentukan hargamu <b>tahun ini</b>; parit menentukan hargamu <b>10 tahun lagi</b>.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK HARI INI ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latihan 5 Menit: Tes Pricing Power-mu</h2>
+    <div class="sub">Versi pribadi dari pertanyaan $10 miliar ala Buffett.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:flex; gap:16px;">
+        <div class="card" style="flex:1; border-left:5px solid #b91c1c;">
+          <h3>🚩 Detektor moat palsu</h3>
+          <p style="font-size:15px;">Keunggulanmu hari ini bisa disalin orang lain dalam sebulan? (template, tools, trik) Maka itu bukan parit — itu <b>keunggulan sesaat</b>. Jangan berhenti menggali di situ.</p>
+        </div>
+        <div class="card" style="flex:1; border-left:5px solid #10b981;">
+          <h3>✅ Refleks "uji kenaikan harga"</h3>
+          <p style="font-size:15px;">Bayangkan tarif/hargamu naik 20% besok. Siapa yang tetap bertahan? Merekalah bukti paritmu. Kalau semua kabur — kamu tahu pekerjaan rumahnya di mana.</p>
+        </div>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🏰 Latihan utama (5 menit)</h3>
+        <p style="font-size:15.5px; line-height:1.6;">1️⃣ Tulis: "Kalau ada orang dengan waktu &amp; uang tak terbatas meniruku, bagian mana yang <b>tidak bisa</b> dia tiru?"<br>2️⃣ Dari jawaban itu, labeli jenisnya: merek/reputasi 🎭 · switching cost 🔒 · jaringan 🕸️ · biaya lebih murah 🏭.<br>3️⃣ Nilai kedalaman tiap paritmu: dangkal / sedang / dalam.<br>4️⃣ Pilih SATU parit untuk diperdalam bulan ini — dan tulis langkah pertamanya.</p>
+      </div>
+      <div class="quote" style="font-size:16.5px;">"Dalam bisnis, aku mencari kastil-kastil kokoh yang dikelilingi parit lebar — lalu kubiarkan waktu bekerja."<span class="who">— Warren Buffett (diparafrasekan)</span></div>
+      <div class="callout" style="font-size:15.5px;">🎯 <b>Tantangan minggu ini:</b> buat satu "aset yang mengakumulasi" — dokumentasi karya, case study, atau konten — yang membuat paritmu terlihat dari luar. Parit yang tak terlihat tidak dibayar pasar.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>6 Hal untuk Diingat</h2>
+    <div class="sub">Kastil memenangkan pertempuran; parit membuat pertempuran tidak perlu terjadi.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card" style="border-top:5px solid #b91c1c;">
+          <h3>① Moat = keunggulan struktural</h3>
+          <p style="font-size:15px;">Bukan yang paling baru atau paling ramai — tapi yang <b>tak bisa disalin</b> dan menguat seiring waktu.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #b91c1c;">
+          <h3>② Lima jenis parit</h3>
+          <p style="font-size:15px;">Merek/paten 🎭 · switching cost 🔒 · network effect 🕸️ · cost advantage 🏭 · efficient scale 🗜️.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #b91c1c;">
+          <h3>③ Pricing power = bukti</h3>
+          <p style="font-size:15px;">Moat diuji satu cara: bisa naikkan harga tanpa kehilangan pelanggan? Itu parit yang sudah jadi angka.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #b91c1c;">
+          <h3>④ Parit bisa mengering</h3>
+          <p style="font-size:15px;">Kodak &amp; Nokia: moat melindungi dari pesaing, bukan dari perubahan zaman. Gali terus tiap tahun.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #b91c1c;">
+          <h3>⑤ Moat ≠ harga bagus</h3>
+          <p style="font-size:15px;">Parit menentukan kualitas bisnis; harga menentukan hasil investasi. Dua pertanyaan yang berbeda.</p>
+        </div>
+        <div class="card" style="border-top:5px solid #7f1d1d; background:#fef2f2;">
+          <h3>⑥ Besok: #031 M&amp;A</h3>
+          <p style="font-size:15px;">Kalau membangun moat itu lama, kenapa tidak <b>membeli</b> kastil orang? Kenapa mayoritas merger justru gagal — besok.</p>
+        </div>
+      </div>
+      <div class="quote" style="font-size:17px;">Sampai besok — gali paritmu sedikit demi sedikit; parit sempit mengundang perang, parit lebar mengundang damai. 🏰</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #030 · Moat</span><span class="pageno">10 / 10</span></footer>
+</section>
+</body>
+</html>
