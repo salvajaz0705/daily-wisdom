@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #031 — M&A: Kenapa Merger Sering Gagal</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #0f172a 0%, #334155 55%, #64748b 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="420" height="300" viewBox="0 0 420 300" fill="none">
+      <defs><marker id="arr31c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#cbd5e1"/></marker></defs>
+      <!-- dua gedung -->
+      <rect x="40" y="90" width="110" height="130" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="58" y="110" width="18" height="16" fill="#cbd5e1"/><rect x="88" y="110" width="18" height="16" fill="#cbd5e1"/><rect x="118" y="110" width="18" height="16" fill="#cbd5e1"/>
+      <rect x="58" y="140" width="18" height="16" fill="#94a3b8"/><rect x="88" y="140" width="18" height="16" fill="#94a3b8"/><rect x="118" y="140" width="18" height="16" fill="#94a3b8"/>
+      <text x="95" y="245" text-anchor="middle" font-size="13" font-weight="800" fill="#cbd5e1">PERUSAHAAN A</text>
+      <rect x="270" y="120" width="90" height="100" rx="8" fill="#1e293b" stroke="#cbd5e1" stroke-width="3"/>
+      <rect x="286" y="138" width="16" height="14" fill="#cbd5e1"/><rect x="312" y="138" width="16" height="14" fill="#cbd5e1"/>
+      <rect x="286" y="164" width="16" height="14" fill="#94a3b8"/><rect x="312" y="164" width="16" height="14" fill="#94a3b8"/>
+      <text x="315" y="245" text-anchor="middle" font-size="13" font-weight="800" fill="#cbd5e1">PERUSAHAAN B</text>
+      <!-- panah merger -->
+      <path d="M 150 155 Q 205 155 210 120" stroke="#cbd5e1" stroke-width="4" fill="none" marker-end="url(#arr31c)"/>
+      <path d="M 270 165 Q 215 165 210 130" stroke="#cbd5e1" stroke-width="4" fill="none" marker-end="url(#arr31c)"/>
+      <circle cx="210" cy="115" r="34" fill="#475569" stroke="#e2e8f0" stroke-width="3"/>
+      <text x="210" y="121" text-anchor="middle" font-size="13.5" font-weight="800" fill="#fff">M&amp;A</text>
+      <text x="210" y="285" text-anchor="middle" font-size="13" font-weight="700" fill="#94a3b8">menjanjikan 1 + 1 = 3 … seringnya jadi 1,4</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#cbd5e1; font-weight:700;">DAILY WISDOM · EDISI #031 · BISNIS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:680px;">
+      M&amp;A: Kenapa Merger Sering Gagal
+    </h1>
+    <p style="font-size:23px; color:#cbd5e1; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Di atas kertas semua merger itu "sinergis". Di dunia nyata,
+      mayoritas justru menghancurkan nilai. Kenapa?
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(203,213,225,.14); border:1px solid #cbd5e1; color:#e2e8f0; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(253,224,71,.14); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+      <span style="background:rgba(252,165,165,.14); border:1px solid #fca5a5; color:#fecaca; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Investasi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(203,213,225,.25); color:#94a3b8;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#cbd5e1; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Menikah demi Pertumbuhan</h2>
+    <div class="sub">M&amp;A = merger (bergabung) &amp; akuisisi (membeli) — jalan pintas membeli masa depan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p>Membangun bisnis baru dari nol itu lambat dan berisiko. Maka perusahaan memilih <b>jalan pintas</b>: beli saja yang sudah jadi — pasarnya, teknologinya, timnya, atau paritnya (#030). Itulah esensi M&amp;A.</p>
+      <div style="display:flex; gap:18px;">
+        <div class="card" style="flex:1; border-top:5px solid #475569;">
+          <h3>🤝 Merger</h3>
+          <p style="font-size:15.5px;">Dua perusahaan "setara" melebur jadi satu entitas baru. Di atas kertas perkawinan sejajar; di praktiknya hampir selalu ada yang lebih dominan.</p>
+        </div>
+        <div class="card" style="flex:1; border-top:5px solid #334155;">
+          <h3>🎯 Akuisisi</h3>
+          <p style="font-size:15.5px;">Satu pihak <b>membeli</b> pihak lain — ramah (disepakati) atau bermusuhan (hostile takeover). Google membeli YouTube, Grab "membeli" Uber SEA (#028).</p>
+        </div>
+      </div>
+      <p>Motifnya biasanya satu dari tiga ini: <b>beli pertumbuhan</b> (bisnisku mentok), <b>beli kemampuan</b> (teknologi/bakat yang tak bisa kubangun), atau <b>beli parit</b> (moat yang terlalu lama digali sendiri).</p>
+      <p style="font-size:15.5px; color:#64748b;">Yang jarang diakui di depan umum: motif keempat — <b>ego &amp; empire building</b>. CEO dibayar lebih besar kalau kerajaannya lebih besar.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Anatomi Sebuah Deal</h2>
+    <div class="sub">Tiga angka yang menentukan nasib setiap merger.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>1️⃣ Harga pasar + premium</h3>
+        <p style="font-size:15.5px;">Pemilik lama tidak akan menjual tanpa imbalan. Maka pembeli membayar <b>premium</b> — rata-rata 20-40% <b>di atas</b> harga pasar. Sejak detik pertama, pembeli sudah "rugi" sejumlah premium itu.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>2️⃣ Sinergi yang dijanjikan</h3>
+        <p style="font-size:15.5px;">Untuk menutup premium, pembeli menjanjikan <b>sinergi</b>: biaya yang bisa dipangkas, pendapatan silang, efisiensi. Inilah angka paling optimis sedunia — dihitung oleh orang yang paling berkepentingan agar deal-nya jadi.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>3️⃣ Kenyataan pasca-merger</h3>
+        <p style="font-size:15.5px;">Studi berulang (KPMG, McKinsey, Harvard) konsisten menemukan <b>±60-70% M&amp;A gagal menciptakan nilai</b> bagi pemegang saham pembeli. Sinergi meleset, budaya bertabrakan, orang kunci kabur — premium sudah kadung dibayar.</p>
+      </div>
+      <p style="font-size:15.5px;">Rumus mentalnya: <b>nilai tercipta hanya jika sinergi NYATA &gt; premium yang dibayar.</b> Dan karena semua pihak bersemangat di hari pernikahan, kedua angka itu hampir selalu salah di arah yang sama.</p>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Winner's Curse: yang menang lelang justru yang kalah</h2>
+    <div class="sub">Dalam persaingan membeli, pemenang adalah yang paling optimis — dan optimisme itu hampir pasti salah.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Bayangkan lelang toples berisi uang receh yang isinya tidak boleh dihitung. Rata-rata tebakan biasanya masuk akal — tapi yang MENANG selalu tebakan paling tinggi. Itulah <b>winner's curse</b>: menang lelang adalah bukti statistik bahwa kamu kemungkinan besar membayar terlalu mahal.</p>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>🔍 Asimetri informasi (lihat #017)</h3>
+        <p style="font-size:15.5px;">Penjual tahu persis kondisi perusahaannya — utang tersembunyi, karyawan kunci yang mau resign, klien besar yang mau pindah. Pembeli hanya melihat laporan yang sudah "dibedak". Seperti pasar mobil bekas: barang bagus jarang dijual; yang banyak dijual justru yang bermasalah (<b>lemon</b>).</p>
+      </div>
+      <p style="font-size:15.5px;">Semakin banyak penawar, semakin panas suasana, semakin besar premium. Ego ikut bermain: kalah dari rival terasa lebih menyakitkan daripada membayar mahal.</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Optimisme vs Harga yang Dibayar</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="60" y1="330" x2="590" y2="330" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="60" y1="330" x2="60" y2="30" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M 90 300 Q 330 250 560 60" fill="none" stroke="#475569" stroke-width="5"/>
+        <line x1="60" y1="255" x2="590" y2="255" stroke="#16a34a" stroke-width="3" stroke-dasharray="10 8"/>
+        <text x="580" y="246" text-anchor="end" font-size="15" font-weight="700" fill="#16a34a">Nilai wajar sebenarnya</text>
+        <circle cx="500" cy="95" r="12" fill="#b91c1c"/>
+        <text x="500" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Pemenang lelang</text>
+        <text x="320" y="362" text-anchor="middle" font-size="14" fill="#64748b">Tingkat optimisme penawar →</text>
+        <text x="45" y="330" text-anchor="end" font-size="13" fill="#64748b" transform="rotate(-90 25 190)">Harga</text>
+      </svg>
+      <div class="chart-note">Semakin optimis penawar, semakin jauh tawarannya dari nilai wajar. Yang "menang" adalah yang paling jauh melenceng.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Kuburan merger raksasa — dan yang berhasil lolos</h2>
+    <div class="sub">Pola pembedanya hampir selalu sama: seberapa keras pembeli "meremas" perusahaan yang dibeli.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="chart-title">❌ Yang Gagal</div>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>AOL × Time Warner (2000)</h3>
+        <p style="font-size:15px;">Merger $165 miliar — terbesar dalam sejarah saat itu. Dua budaya (media tua vs internet muda) saling membenci, sinergi "konten × distribusi" tak pernah terjadi. Dua tahun kemudian: rugi $99 miliar, kerugian tahunan terbesar dalam sejarah korporasi.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>Daimler × Chrysler (1998)</h3>
+        <p style="font-size:15px;">"Merger of equals" senilai $36 miliar. Kenyataannya: budaya Jerman yang kaku bertemu budaya Amerika yang longgar. Sembilan tahun kemudian Chrysler dijual hanya $7,4 miliar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>Microsoft × Nokia (2014)</h3>
+        <p style="font-size:15px;">$7,2 miliar untuk mengejar iPhone &amp; Android. Setahun kemudian hampir seluruhnya dihapusbukukan (<b>write-off</b>) dan 25.000 karyawan dirumahkan.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">✅ Yang Berhasil</div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>Disney × Pixar (2006)</h3>
+        <p style="font-size:15px;">Disney justru membiarkan budaya Pixar tetap utuh, bahkan mengadopsi cara kerjanya. Hasilnya era keemasan animasi Disney kedua.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>Google × YouTube (2006)</h3>
+        <p style="font-size:15px;">"Beli, lalu jangan dirusak." YouTube dibiarkan independen, Google hanya menyuntik infrastruktur &amp; mesin iklan. Kini jadi salah satu akuisisi tersukses sepanjang masa.</p>
+      </div>
+      <div class="callout">💡 Polanya: akuisisi berhasil ketika pembeli membeli <b>mesin yang sudah berputar</b> dan cukup bijak untuk tidak membongkar mesinnya. Yang gagal adalah yang membeli lalu ingin "memperbaiki" sesuai bayangannya sendiri.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>M&amp;A tidak berdiri sendiri</h2>
+    <div class="sub">Empat konsep yang sudah kamu pelajari bertemu di setiap meja negosiasi merger.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>🏰 #030 Moat: beli vs bangun</h3>
+        <p style="font-size:15px;">Akuisisi adalah jalan pintas membeli parit orang lain. Tapi parit yang dibeli tidak otomatis jadi milikmu — ia menempel pada orang, budaya, dan reputasi yang bisa pergi kapan saja.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>🏢 #027 Konglomerasi</h3>
+        <p style="font-size:15px;">Konglomerasi terbesar dunia dibangun lewat rangkaian akuisisi. Yang bertahan (Berkshire) membeli lalu membiarkan; yang runtuh membeli lalu mencengkeram.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>🕳️ #003 Sunk Cost</h3>
+        <p style="font-size:15px;">Premium sudah terbayar → CEO enggan mengakui kesalahan → merger gagal dipertahankan bertahun-tahun, membuang miliaran lagi. Mengakui deal buruk lebih mahal secara ego daripada secara uang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>🍋 #017 Lemon Market</h3>
+        <p style="font-size:15px;">Perusahaan terbaik jarang dijual. Yang aktif "dijajakan" ke calon pembeli sering punya alasan tersembunyi — persis mobil bekas yang terlalu rajin ditawarkan.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Benang merahnya: di setiap deal besar, pihak yang paling bersemangat menutup transaksi biasanya adalah pihak yang paling sedikit menanggung akibatnya."<span class="who">— pola yang berulang dari AOL sampai Nokia</span></div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Anatomi kegagalan: empat pembunuh nilai</h2>
+    <div class="sub">Merger tidak gagal di hari penandatanganan — ia gagal perlahan di bulan-bulan setelahnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💥 Culture clash</h3>
+        <p style="font-size:15.5px;">Dua perusahaan = dua cara hidup. Yang satu rapat formal berjenjang, yang satu hoodie &amp; improvisasi. Integrasi paksa membuat kedua kubu sibuk membela identitas, bukan bekerja. Budaya tidak terlihat di spreadsheet — makanya selalu diremehkan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🚪 Orang kunci kabur</h3>
+        <p style="font-size:15.5px;">Nilai perusahaan jasa &amp; teknologi ada di kepala manusianya. Begitu akuisisi diumumkan, headhunter langsung menelepon talenta terbaik. Kamu membeli pabrik — tapi para insinyurnya pulang dan tak kembali.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>👑 Hubris CEO</h3>
+        <p style="font-size:15.5px;">Empire building: perusahaan lebih besar = gaji lebih besar, panggung lebih besar, warisan lebih megah. Deal dilakukan untuk ego pemimpin, bukan nilai pemegang saham. Dan karena keputusan diambil di puncak kepercayaan diri, tidak ada yang berani mengecek angkanya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>⛓️ Utang akuisisi</h3>
+        <p style="font-size:15.5px;">Deal besar sering dibiayai utang. Ketika sinergi meleset, cicilan tetap jalan. Perusahaan gabungan malah lebih rapuh dari sebelumnya — satu guncangan ekonomi bisa meruntuhkan keduanya sekaligus.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Empat hal ini saling menguatkan: hubris membayar premium, premium ditutup utang, utang memaksa "efisiensi" yang merusak budaya, budaya rusak membuat orang kunci pergi — dan sinergi pun tidak pernah datang.</p>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Siklus akuisisi yang waras</h2>
+    <div class="sub">Cara pembeli terbaik dunia (Berkshire, Danaher) mendekati deal — berlaku juga untuk komitmen besar dalam hidupmu.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr31" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#475569"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">1 · DUE DILIGENCE JUJUR</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#475569">Cari alasan GAGAL,</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#475569">bukan alasan jadi</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">2 · HARGA DISIPLIN</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#475569">Punya walk-away price,</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#475569">lewat = mundur</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">3 · INTEGRASI DULUAN</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#475569">Rencana pasca-deal ditulis</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#475569">SEBELUM tanda tangan</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">4 · UKUR &amp; BERANI EXIT</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#475569">Sinergi nyata diukur,</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#475569">gagal = akui &amp; lepas</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#475569" stroke-width="3" marker-end="url(#arr31)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#475569" stroke-width="3" marker-end="url(#arr31)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#475569" stroke-width="3" marker-end="url(#arr31)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#475569" stroke-width="3" marker-end="url(#arr31)"/>
+      <circle cx="337" cy="190" r="50" fill="#0f172a"/>
+      <text x="337" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">NILAI</text>
+      <text x="337" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">NYATA</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Due diligence untuk hidupmu</h2>
+    <div class="sub">Kamu mungkin tidak membeli perusahaan — tapi kamu terus "merger" dengan hal-hal besar: pekerjaan, partner bisnis, kursus mahal, pindah kota.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: "sinergi di presentasi"</h3>
+        <p style="font-size:15px;">Waspadai janji yang hanya indah di slide: "nanti tinggal gabungkan", "otomatis jalan", "potensinya besar sekali". Jika manfaatnya butuh imajinasi untuk terlihat, ia mungkin memang tidak ada.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Sebelum komitmen besar apa pun, habiskan 30 menit mencari <b>alasan untuk TIDAK jadi</b>. Tanya orang yang pernah gagal di sana. Bila setelah itu kamu masih yakin — barulah lanjut.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>🧪 Latihan 5 menit: due-diligence mini</h3>
+        <p style="font-size:15px;">Ambil satu komitmen besar yang sedang kamu pertimbangkan. Tulis: (1) apa "premium" yang kamu bayar — uang, waktu, reputasi; (2) "sinergi" yang kamu janjikan ke diri sendiri; (3) tiga skenario gagal paling mungkin; (4) berapa walk-away price-mu — di titik mana kamu mundur tanpa ragu.</p>
+      </div>
+      <div class="quote">"Harga yang kamu bayar menentukan hasil lebih banyak daripada apa yang kamu beli."<span class="who">— parafrase prinsip value investing</span></div>
+      <div class="callout">🎯 Tantangan: pada komitmen besar berikutnya, tulis dulu tiga skenario gagalnya SEBELUM memutuskan. Kalau tiga-tiganya bisa kamu terima, deal itu layak dijalani.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- SLIDE 10 -->
+<section class="slide" style="--accent:#475569">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">M&amp;A · Daily Wisdom #031</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>① Premium dimakan duluan</h3>
+        <p style="font-size:15px;">Membeli berarti membayar 20-40% di atas harga pasar. Nilai baru tercipta kalau sinergi nyata melebihi premium itu.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>② Winner's curse itu nyata</h3>
+        <p style="font-size:15px;">Pemenang lelang adalah penawar paling optimis — dan paling mungkin membayar terlalu mahal.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>③ 60-70% merger gagal</h3>
+        <p style="font-size:15px;">Bukan karena salah hitung, tapi karena budaya, manusia, dan ego tidak masuk spreadsheet.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>④ Integrasi menentukan segalanya</h3>
+        <p style="font-size:15px;">Beli mesin yang sudah berputar, lalu jangan bongkar mesinnya. Disney×Pixar dan Google×YouTube menang karena menahan diri.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #475569;">
+        <h3>⑤ Waspadai hubris &amp; sunk cost</h3>
+        <p style="font-size:15px;">Deal untuk ego CEO dibayar pemegang saham; deal gagal dipertahankan karena malu mengakui.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ca8a04; background:#fefce8;">
+        <h3>⑥ Berikutnya: #032 Flywheel Effect</h3>
+        <p style="font-size:15px;">Kalau merger adalah jalan pintas, flywheel adalah jalan panjang yang justru paling cepat — rahasia Amazon tumbuh tanpa henti.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #031 · M&amp;A</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>

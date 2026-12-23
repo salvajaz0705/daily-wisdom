@@ -39,8 +39,8 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 028 — Vertical vs Horizontal Integration *(done)*
 - [x] 029 — Economies of Scale & Network Effect *(done)*
 - [x] 030 — Moat (parit pertahanan) ala Warren Buffett *(done)*
-- [ ] 031 — M&A: kenapa merger sering gagal
-- [ ] 032 — Flywheel Effect ala Amazon
+- [x] 031 — M&A: kenapa merger sering gagal *(done)*
+- [x] 032 — Flywheel Effect ala Amazon *(done)*
 - [ ] 033 — Platform Business Model: Gojek, Tokopedia, dkk
 
 ## Mental Models & Berpikir
