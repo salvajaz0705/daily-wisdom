@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #037 — Pareto Principle (80/20)</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="400" height="300" viewBox="0 0 400 300" fill="none">
+      <line x1="30" y1="240" x2="370" y2="240" stroke="#dbeafe" stroke-width="2"/>
+      <!-- bar pareto menurun -->
+      <rect x="45" y="40" width="32" height="200" fill="#fbbf24"/>
+      <rect x="85" y="80" width="32" height="160" fill="#fbbf24"/>
+      <rect x="125" y="115" width="32" height="125" fill="#fbbf24"/>
+      <rect x="165" y="150" width="32" height="90" fill="#93c5fd"/>
+      <rect x="205" y="175" width="32" height="65" fill="#93c5fd"/>
+      <rect x="245" y="195" width="32" height="45" fill="#93c5fd"/>
+      <rect x="285" y="208" width="32" height="32" fill="#93c5fd"/>
+      <rect x="325" y="218" width="32" height="22" fill="#93c5fd"/>
+      <line x1="40" y1="30" x2="172" y2="30" stroke="#fde047" stroke-width="3"/>
+      <text x="106" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#fde047">20% PENYEBAB</text>
+      <path d="M 115 75 L 330 225" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/>
+      <text x="285" y="85" font-size="13" font-weight="800" fill="#fff">~80% HASIL</text>
+      <text x="200" y="275" text-anchor="middle" font-size="12.5" font-weight="700" fill="#bfdbfe">tidak semua input diciptakan sama</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#dbeafe; font-weight:700;">DAILY WISDOM · EDISI #037 · MENTAL MODELS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:680px;">
+      Pareto Principle (80/20)
+    </h1>
+    <p style="font-size:23px; color:#dbeafe; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Sebagian kecil hal yang kamu lakukan menentukan sebagian besar hasil yang kamu dapat.
+      Masalahnya: kamu sering salah menebak yang mana 20%-nya.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(219,234,254,.14); border:1px solid #93c5fd; color:#eff6ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Mental Model</span>
+      <span style="background:rgba(219,234,254,.14); border:1px solid #93c5fd; color:#eff6ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Produktivitas</span>
+      <span style="background:rgba(251,191,36,.16); border:1px solid #fcd34d; color:#fef3c7; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Prioritas</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(219,234,254,.3); color:#bfdbfe;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#dbeafe; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Distribusi dunia yang tidak adil secara alami</h2>
+    <div class="sub">Pengamatan ekonom Italia Vilfredo Pareto tahun 1896 — lalu jadi senjata utama produktivitas modern.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Pareto memperhatikan sesuatu yang aneh: sekitar <b>20% penduduk Italia memiliki ±80% tanah</b>. Ia lalu menemukan pola yang mirip di negara-negara lain dan periode waktu yang berbeda. Richard Koch kemudian mempopulerkannya sebagai konsep manajemen modern.</p>
+      <div class="card" style="border-left:6px solid #2563eb; background:#eff6ff;">
+        <h3>📊 Inti Hukum Pareto</h3>
+        <p style="font-size:15.5px;">Pada banyak sistem kompleks, <b>input dan output tidak berbanding lurus</b> — sejumlah kecil penyebab menyumbang porsi besar dari akibat. Hubungannya asimetris: 20% penyebab ↔ 80% akibat (atau 30/70, 10/90, 5/95).</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #64748b;">
+        <h3>⚖️ Bukan hukum fisika 80 = 20</h3>
+        <p style="font-size:15.5px;">Angka 80 dan 20 <b>tidak harus berjumlah 100</b> — contohnya 90/10, 70/30, atau 95/5 (10% orang menyumbang 90% hasil). Yang penting adalah pola <b>ketimpangan kontribusi</b> — bahwa sebagian kecil elemen bekerja jauh lebih keras daripada rata-ratanya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🧠 Lawan dari berpikir rata-rata</h3>
+        <p style="font-size:15.5px;">Otak kita secara alami berpikir linear: "kalau 10 jam kerja menghasilkan X, maka 20 jam harus menghasilkan 2X". Realitas sering berkata lain: 4 jam terbaikmu mungkin menghasilkan lebih banyak nilai daripada 16 jam lainnya digabungkan.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Mengapa distribusinya miring terus</h2>
+    <div class="sub">Dua mesin yang terus-menerus membuat sedikit pemain menang jauh lebih banyak.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🧲 Keunggulan kumulatif (efek Mathew)</h3>
+        <p style="font-size:15.5px;">Siapa yang sedikit unggul di awal mendapat peluang dan perhatian yang lebih besar → sehingga makin unggul → sehingga makin menarik sumber daya. Dalam sistem sosial, ekonomi, dan biologi, sedikit keunggulan awal sering membesar menjadi jarak yang sangat jauh.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🔗 Saling terhubung (keterkaitan)</h3>
+        <p style="font-size:15.5px;">Penyebab tidak berdiri sendiri — kebiasaan tidur yang baik memperbaiki fokus, fokus memperbaiki kualitas keputusan, keputusan bagus membuka peluang penghasilan. Beberapa variabel <b>mengalikan</b> variabel lain — maka satu tuas yang tepat mengangkat seluruh rantai.</p>
+      </div>
+      <p style="font-size:15.5px;">Di dunia <b>fat-tailed</b> (berbuntut tebal), kejadian besar atau langka tidak hilang dalam rata-rata — justru <b>mendominasi total keseluruhan</b>.</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Kurva Distribusi: Rata vs Pareto</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="60" y1="310" x2="580" y2="310" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="60" y1="310" x2="60" y2="30" stroke="#94a3b8" stroke-width="2"/>
+        <!-- kurva normal simetris -->
+        <path d="M 70 305 Q 185 305 230 90 Q 275 305 390 305" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+        <text x="230" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Sistem merata (normal)</text>
+        <text x="230" y="335" text-anchor="middle" font-size="11.5" fill="#475569">mayoritas di tengah</text>
+        <!-- kurva pareto miring kanan -->
+        <path d="M 355 305 C 380 60, 405 30, 430 110 S 520 290, 575 306" fill="#bfdbfe" stroke="#2563eb" stroke-width="4"/>
+        <text x="515" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Pareto: sedikit</text>
+        <text x="515" y="69" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">pemuncak raksasa</text>
+        <text x="490" y="355" text-anchor="end" font-size="11.5" font-weight="700" fill="#2563eb">ekor panjang kecil-kecil</text>
+      </svg>
+      <div class="chart-note">Kalau hidupmu berjalan di kurva kanan (seperti pasar saham &amp; karya kreatif), berhitung dengan "rata-rata" akan menyesatkanmu.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Temukan 20% yang melipatgandakan</h2>
+    <div class="sub">Pareto bukan sekadar alat mengeluh ("eh ternyata kerjaanku banyak yang sia-sia") — ia adalah alat desain ulang.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Kebanyakan orang sibuk memperbaiki 80% kegiatan yang hasilnya kecil. Padahal tuas terbesar adalah <b>memperbesar jatah waktu dan energi pada 20% kegiatan yang hasilnya raksasa</b> — lalu menyingkirkan, mendelegasikan, atau mengotomasi sisanya.</p>
+      <div class="card" style="border-left:6px solid #2563eb; background:#eff6ff;">
+        <h3>✂️ Dua sisi koin: bina yang sedikit, buang yang ramai</h3>
+        <p style="font-size:15.5px;">Menambah efisiensi 5% pada aktivitas 20% yang tepat sering kali jauh lebih menguntungkan daripada menghemat 50% waktu pada 80% aktivitas yang memang tidak menghasilkan nilai. Jangan mengoptimalkan hal yang seharusnya tidak kamu lakukan.</p>
+      </div>
+      <div class="callout">💡 Tanya dua kali: <i>"Apa 20% aktivitasku yang menghasilkan 80% nilai?"</i> — lalu <i>"Apa 20% aktivitasku yang menyebabkan 80% stres dan kerugian?"</i></div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Kontribusi Kumulatif (kurva Lorenz sederhana)</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="80" y1="310" x2="570" y2="310" stroke="#64748b" stroke-width="2"/>
+        <line x1="80" y1="310" x2="80" y2="40" stroke="#64748b" stroke-width="2"/>
+        <!-- garis merata -->
+        <line x1="80" y1="310" x2="570" y2="40" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="490" y="105" font-size="12" fill="#64748b">Jika merata</text>
+        <!-- kurva pareto -->
+        <path d="M 80 310 C 95 180, 155 65, 570 40" fill="none" stroke="#2563eb" stroke-width="5"/>
+        <!-- garis 20% -->
+        <line x1="178" y1="310" x2="178" y2="115" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="80" y1="115" x2="178" y2="115" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="5 4"/>
+        <circle cx="178" cy="115" r="7" fill="#2563eb"/>
+        <text x="192" y="150" font-size="13.5" font-weight="800" fill="#1e3a8a">±80% output</text>
+        <text x="178" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">20%</text>
+        <text x="325" y="348" text-anchor="middle" font-size="12.5" fill="#64748b">Persentase input / aktivitas →</text>
+        <text x="50" y="190" font-size="12.5" fill="#64748b" transform="rotate(-90 50 190)" text-anchor="middle">Output terkumpul</text>
+      </svg>
+      <div class="chart-note">Semakin melengkung ke pojok kanan bawah kurva itu, semakin besar ketimpangan hasilnya.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Pareto di trading, bisnis, dan waktumu</h2>
+    <div class="sub">Contoh-contoh ini paling mudah diverifikasi langsung dengan datamu sendiri.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb; background:#eff6ff;">
+        <h3>📈 Trading: 20% posisi = 80% PnL</h3>
+        <p style="font-size:15px;">Ini bisa langsung kamu uji di jurnal dan PnL mingguanmu! Banyak trader mengira "win rate tinggi" = strategi terbaik. Padahal dalam distribusi fat-tail, segelintir posisi besar yang ditahan sesuai tren menyumbang <b>mayoritas keuntungan kotor</b> — sedangkan puluhan trade kecil lain hanya menghasilkan noise, fee, dan stres. Bahkan beberapa hari terbaik di pasar saham menentukan hasil 10 tahun jika kamu melewatkannya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🏪 Bisnis: segelintir pelanggan &amp; produk</h3>
+        <p style="font-size:15px;">Di retail atau bisnis jasa, 20% pelanggan top sering menyumbang 80% omzet; 20% SKU (varian produk) sering menghasilkan 80% laba kotor. Sebaliknya, 20% klien "sulit" bisa menyedot 80% energi tim — dan justru klien-klien itulah yang harus dihentikan kontraknya.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>💻 Software: sedikit bug fatal</h3>
+        <p style="font-size:15px;">Studi rekayasa perangkat lunak (Microsoft) menunjukkan mayoritas gangguan sistem berasal dari sebagian kecil modul atau bug tertentu. Memperbaiki 20% akar masalah yang tepat menghilangkan 80% komplain pengguna.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb; background:#eff6ff;">
+        <h3>🌱 Kesehatan &amp; belajar</h3>
+        <p style="font-size:15px;">Kualitas tidur malam, pola makan utama, dan gerak dasar memberi 80% manfaat kesehatan — suplemen canggih hanyalah 20% pelengkapnya. Dalam belajar konsep baru, memahami 4-5 ide fondasi membuat 80% materi lanjutan terasa masuk akal.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Pareto bekerja sama dengan mental model lain</h2>
+    <div class="sub">Satu-satunya pertanyaan penting setelah melihat ketimpangan: apa yang kamu lakukan terhadapnya?</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>↩️ #035 Inversion</h3>
+        <p style="font-size:15px;">Pareto versi negatif: cari <b>20% kesalahan yang menyebabkan 80% kerugianmu</b>. Dalam trading, sering kali hanya 2 kebiasaan (misalnya tidak memakai stop loss dan overtrading) yang menelan 80% profit bersihmu.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🎡 #032 Flywheel Effect</h3>
+        <p style="font-size:15px;">Roda gila punya mata rantai dengan pengaruh berbeda-beda. Pareto membantumu memilih <b>mata rantai dengan leverage terbesar</b> untuk diberi energi — bukan mendorong semua titik dengan tenaga rata-rata.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🕳️ #003 Sunk Cost</h3>
+        <p style="font-size:15px;">Alasan utama orang gagal menerapkan Pareto: mereka tahu 80% proyek atau aktivitas itu tidak menghasilkan banyak nilai, tapi malu menghentikannya karena "sudah terlanjur lama dikerjakan". Memotong itu adalah keberanian rasional.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🌊 #036 Second-Order</h3>
+        <p style="font-size:15px;">Mengurangi 80% aktivitas yang padat kerja sedikit hasil bukan sekadar menghemat waktu — dampak keduanya adalah <b>energi mental dan fokus terbaikmu terbebas</b> untuk mengerjakan 20% yang benar-benar penting.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Benang merahnya: sumber daya paling langka dalam hidupmu bukan uang — melainkan unit-unit jam terbaikmu. Pareto adalah cara menjaganya agar tidak tercerai-berai."<span class="who">— prinsip fokus</span></div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Bahaya membaca 80/20 setengah hati</h2>
+    <div class="sub">Pareto bisa membuatmu jauh lebih fokus — atau memberi lisensi sok pintar untuk mengabaikan hal krusial.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🧨 20% yang mengandung bom waktu</h3>
+        <p style="font-size:15.5px;">Dalam risiko, distribusi juga miring — tapi miring ke arah bencana. Sebagian kecil posisi atau keputusanmu bisa menyumbang <b>80% risiko kebangkrutan</b>. Kamu mungkin sudah menghitung 80% keuntungan dari 20% trade terbaik, tapi lupa bahwa satu posisi yang 5x lipat lotnya adalah "20% penyebab" yang bisa membunuh seluruh portofolio.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🧹 "Yang 80% nanti saja"</h3>
+        <p style="font-size:15.5px;">Pajak, pembukuan, keamanan sistem, atau keluhan pelanggan mungkin bukan penghasil omzet tertinggi — tapi mengabaikannya bisa menghancurkan bisnismu. Pareto adalah alat <b>pengalokasian fokus</b>, bukan alasan mengabaikan fondasi yang wajib berfungsi.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🔮 Angka palsu dari data tipis</h3>
+        <p style="font-size:15.5px;">Kalau kamu baru melakukan 5 trade dan 1 trade untung besar, kamu tidak bisa menyimpulkan "sistem Pareto saya 80/20". Sampel terlalu kecil sering kali cuma menampilkan <b>keberuntungan sesaat</b>, bukan struktur distribusi jangka panjang. Ukurlah dalam puluhan atau ratusan kejadian.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💔 Hubungan bukan tabel laba</h3>
+        <p style="font-size:15.5px;">Menerapkan 80/20 secara dingin ke teman, keluarga, atau pasangan ("orang ini hanya menyumbang 3% kebahagiaanku") merusak fondasi kepercayaan. Orang bukan mesin produksi — kehadiran kecil di momen berat justru bisa bernilai tak terukur.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Gunakan Pareto untuk mengatur prioritas tenaga, bukan untuk membenarkan ketidakpedulian pada hal-hal kecil yang menjaga sistemmu tetap aman.</p>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Siklus audit 80/20 berbasis data</h2>
+    <div class="sub">Jangan menebak-nebak mana 20% terbaikmu — biarkan data jurnal dan catatanmu bicara.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr37s" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#2563eb"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">1 · UKUR DENGAN DATA</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#2563eb">Catat jam, energi, dan</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#2563eb">hasil nyata — bukan kesan</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">2 · RANKING KONTRIBUSI</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#2563eb">Urutkan aktivitas dari</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#2563eb">hasil tertinggi ke terendah</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">3 · GESER SUMBER DAYA</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#2563eb">Tambah porsi 20% terbaik,</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#2563eb">otomasi / kurangi sisanya</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1e3a8a">4 · ULANGI BERKALA</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#2563eb">20% bulan ini bisa berubah</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#2563eb">tahun depan — selalu cek</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#2563eb" stroke-width="3" marker-end="url(#arr37s)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#2563eb" stroke-width="3" marker-end="url(#arr37s)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#2563eb" stroke-width="3" marker-end="url(#arr37s)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#2563eb" stroke-width="3" marker-end="url(#arr37s)"/>
+      <circle cx="337" cy="190" r="50" fill="#2563eb"/>
+      <text x="337" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">FOKUS</text>
+      <text x="337" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">80/20</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Temukan 2 jam emas harianmu</h2>
+    <div class="sub">Pareto paling ampuh bekerja bukan saat menambah jam, melainkan saat memindahkan jam terbaik.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: keramaian tanpa output</h3>
+        <p style="font-size:15px;">Hari yang diisi puluhan email terbalas, grup chat aktif, meeting rapat, dan spreadsheet dirapikan — tapi saat malam ditanya "apa output bernilai besar yang hari ini maju?", jawabannya kosong. Itu tanda 80% aktivitasmu menguasai panggung.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Blok waktu <b>jam-jam paling segar otakmu</b> khusus untuk satu tugas 20% berdampak tinggi — sebelum membuka chat, email, atau chart non-esensial. Jangan pernah memberikan jam terbaikmu untuk urusan sepele.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>🧪 Latihan 5 menit: cek jurnal trading / pekerjaan</h3>
+        <p style="font-size:15px;">Lihat data bulan terakhir (di file PnL mingguanmu atau catatan pekerjaan). Hitung: posisi mana atau proyek mana yang menyumbang total hasil terbesar? Berapa persentasenya dari jumlah seluruh transaksi/proyek? Sekarang tanyakan: apa yang bisa kamu hentikan supaya porsi tugas seperti itu makin dominan?</p>
+      </div>
+      <div class="quote">"Being busy is a form of laziness — lazy thinking and indiscriminate action."<span class="who">— Tim Ferriss</span></div>
+      <div class="callout">🎯 Tantangan: tiap sore minggu ini, tulis SATU tugas terpenting untuk besok. Kerjakan tugas itu 25 menit pertama sebelum menyentuh hal lain — rasakan selisihnya dalam satu minggu.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#2563eb">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">Pareto Principle · Daily Wisdom #037</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>① Input tidak linear dengan hasil</h3>
+        <p style="font-size:15px;">Sebagian kecil penyebab sering menghasilkan mayoritas akibat — di alam, pasar, bisnis, dan kebiasaan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>② Angkanya bisa 90/10 atau 70/30</h3>
+        <p style="font-size:15px;">80/20 bukan hukum pasti — ia penanda ketimpangan kontribusi, bukan persamaan matematika kaku.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>③ Perbesar 20% terbaik</h3>
+        <p style="font-size:15px;">Lebih ampuh menambah porsi aktivitas berdampak tinggi daripada mempercepat aktivitas yang tidak penting.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>④ Balik sisi negatifnya</h3>
+        <p style="font-size:15px;">Cari juga 20% kebiasaan yang menyebabkan 80% rugi atau stres — lalu pangkas di sumbernya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #2563eb;">
+        <h3>⑤ Jangan buang fondasi wajib</h3>
+        <p style="font-size:15px;">Pajak, risiko, dan keamanan mungkin tidak menghasilkan omzet — tapi menjaga mereka tetap non-negosiasi.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed; background:#f5f3ff;">
+        <h3>⑥ Berikutnya: #038 Occam's Razor</h3>
+        <p style="font-size:15px;">Sedang menghadapi masalah rumit dengan seribu teori? Pisau cukur Occam membantumu memotong asumsi berlebih.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #037 · Pareto 80/20</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>

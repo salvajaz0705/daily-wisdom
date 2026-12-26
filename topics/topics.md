@@ -11,7 +11,7 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 006 — Loss Aversion: kenapa rugi terasa 2x lebih sakit *(done)*
 - [x] 007 — Halo Effect & first impression *(done)*
 - [x] 008 — Impostor Syndrome *(done)*
-- [ ] 009 — FOMO dan psikologi kelangkaan (scarcity)
+- [x] 009 — FOMO dan psikologi kelangkaan (scarcity) *(done)*
 - [x] 010 — Paradox of Choice: kenapa pilihan banyak bikin lumpuh *(done)*
 
 ## Game Theory
@@ -46,8 +46,8 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 ## Mental Models & Berpikir
 - [x] 034 — First Principles Thinking ala Elon Musk *(done)*
 - [x] 035 — Inversion: berpikir terbalik ala Charlie Munger *(done)*
-- [ ] 036 — Second-Order Thinking: dampak dari dampak
-- [ ] 037 — Pareto Principle (80/20)
-- [ ] 038 — Occam's Razor
-- [ ] 039 — Hanlon's Razor
-- [ ] 040 — Opportunity Cost: harga tersembunyi setiap pilihan
+- [x] 036 — Second-Order Thinking: dampak dari dampak *(done)*
+- [x] 037 — Pareto Principle (80/20) *(done)*
+- [x] 038 — Occam's Razor *(done)*
+- [x] 039 — Hanlon's Razor *(done)*
+- [x] 040 — Opportunity Cost: harga tersembunyi setiap pilihan *(done)*

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #009 — FOMO &amp; Scarcity</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #f97316 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:85px; opacity:.95" width="400" height="310" viewBox="0 0 400 310" fill="none">
+      <!-- grafik harga naik curam -->
+      <line x1="30" y1="250" x2="370" y2="250" stroke="#ffedd5" stroke-width="2"/>
+      <polyline points="40,240 90,232 140,226 190,205 240,165 290,115 350,50" fill="none" stroke="#ffedd5" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="350" cy="50" r="10" fill="#7c2d12" stroke="#fff" stroke-width="4"/>
+      <text x="345" y="38" text-anchor="end" font-size="13" font-weight="800" fill="#fff">HARGA MELEDAK!</text>
+      <!-- gelembung ikut beli -->
+      <circle cx="295" cy="120" r="34" fill="#ea580c" stroke="#fff" stroke-width="3"/>
+      <text x="295" y="124" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">"SERBU!"</text>
+      <!-- label di dasar -->
+      <text x="95" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#ffedd5">masih tenang</text>
+      <text x="270" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">ramai &amp; panik</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#ffedd5; font-weight:700;">DAILY WISDOM · EDISI #009 · PSIKOLOGI</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:660px;">
+      FOMO &amp; Psikologi Kelangkaan
+    </h1>
+    <p style="font-size:23px; color:#ffedd5; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Takut ketinggalan adalah salah satu tombol terkuat di otak manusia —
+      dan hampir setiap penjual, platform, dan manipulator tahu cara menekannya.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(255,237,213,.14); border:1px solid #fdba74; color:#fff7ed; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Psikologi</span>
+      <span style="background:rgba(255,237,213,.14); border:1px solid #fdba74; color:#fff7ed; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Cognitive Bias</span>
+      <span style="background:rgba(254,240,138,.16); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Investasi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(255,237,213,.3); color:#fed7aa;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#ffedd5; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Dua tombol yang sering ditekan bersamaan</h2>
+    <div class="sub">FOMO menggerakkanmu dari dalam; kelangkaan menekanmu dari luar.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c; background:#fff7ed;">
+        <h3>😰 FOMO (Fear of Missing Out)</h3>
+        <p style="font-size:15.5px;">Kecemasan bahwa orang lain sedang mendapatkan sesuatu yang berharga — untung besar, keseruan, status — sementara kamu tertinggal. Istilah ini dipopulerkan Patrick McGinnis (2004) dan semakin kuat di era media sosial karena kita menonton "hasil akhir" orang lain setiap hari.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c; background:#fff7ed;">
+        <h3>⏳ Kelangkaan (Scarcity Principle)</h3>
+        <p style="font-size:15.5px;">Temuan Robert Cialdini: kita otomatis menilai sesuatu lebih berharga ketika <b>jumlahnya sedikit</b> atau <b>waktunya sebentar lagi habis</b>. Kehilangan akses terasa jauh lebih menyakitkan daripada kenikmatan memilikinya.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <p style="font-size:15.5px;">Kombinasi keduanya adalah racun yang sangat efektif: <i>"barangnya cuma tinggal 2"</i> (scarcity) + <i>"semua orang sudah beli dan harganya naik 3x"</i> (FOMO). Sistem berpikir cepatmu langsung menyala, sementara bagian otak yang menghitung rasio untung-rugi dikesampingkan.</p>
+      <div class="quote">"Peluang yang hilang selalu tampak lebih besar daripada peluang yang ada di depan mata."<span class="who">— pola umum keputusan impulsif</span></div>
+      <div class="callout">💡 Ingat: kelangkaan meningkatkan <b>keinginan</b> terhadap suatu barang — tapi kelangkaan tidak menambah <b>nilai intrinsik</b> barang itu.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Mengapa otak kita gampang dibajak</h2>
+    <div class="sub">Tiga bias lama bekerja serentak saat kamu merasa "harus ambil sekarang atau selamanya menyesal".</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>1️⃣ Loss aversion (#006)</h3>
+        <p style="font-size:15.5px;">Rasa sakit kehilangan untung (atau kehilangan kesempatan) dirasakan jauh lebih kuat daripada rasa senang mendapat untung sebesar yang sama. Kita membeli bukan karena ingin untung — tapi untuk <b>menghilangkan rasa tidak nyaman karena takut tertinggal</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>2️⃣ Social proof (bukti sosial)</h3>
+        <p style="font-size:15.5px;">Ketika ragu, otak memakai jalan pintas evolusioner: "kalau banyak orang lari ke arah itu, mungkin memang ada makanan (atau bahaya)". Antrean panjang, trending di X/Twitter, dan grup Telegram yang ramai adalah bensin buat FOMO.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>3️⃣ Batas waktu menutup analisis</h3>
+        <p style="font-size:15.5px;">Keputusan berkualitas butuh waktu. Timer mundur, flash sale 5 menit, atau kalimat "besok harga naik" dirancang khusus untuk <b>melumpuhkan analisis biaya-manfaat</b> sebelum sempat berjalan.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Dari Pemicu ke Penyesalan</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <defs><marker id="arr09" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#ea580c"/></marker></defs>
+        <rect x="170" y="20" width="280" height="56" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+        <text x="310" y="45" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">Pemicu: harga naik / stok terbatas</text>
+        <text x="310" y="65" text-anchor="middle" font-size="12" fill="#c2410c">"Orang lain sudah untung!"</text>
+        <rect x="170" y="108" width="280" height="56" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+        <text x="310" y="133" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">Emosi: cemas, FOMO, panik</text>
+        <text x="310" y="153" text-anchor="middle" font-size="12" fill="#c2410c">Berpikir dengan emosi, bukan angka</text>
+        <rect x="170" y="196" width="280" height="56" rx="10" fill="#fdba74" stroke="#c2410c" stroke-width="2"/>
+        <text x="310" y="221" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7c2d12">Aksi impulsif: beli di pucuk</text>
+        <text x="310" y="241" text-anchor="middle" font-size="12" fill="#7c2d12">Mengejar harga tanpa rencana</text>
+        <rect x="170" y="284" width="280" height="56" rx="10" fill="#ea580c"/>
+        <text x="310" y="309" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Penyesalan &amp; cut loss panik</text>
+        <text x="310" y="329" text-anchor="middle" font-size="12" fill="#ffedd5">Menjual ke orang yang tenang</text>
+        <line x1="310" y1="76" x2="310" y2="108" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09)"/>
+        <line x1="310" y1="164" x2="310" y2="196" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09)"/>
+        <line x1="310" y1="252" x2="310" y2="284" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09)"/>
+      </svg>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Kelangkaan asli vs kelangkaan buatan</h2>
+    <div class="sub">Tidak semua "sedikit lagi" itu palsu — seni membedakannya adalah keterampilan finansial seumur hidup.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>🌿 Kelangkaan asli (genuine)</h3>
+        <p style="font-size:15.5px;">Berasal dari batas nyata yang tidak bisa dimanipulasi penjual demi mendorong penjualan: tanah di lokasi terbatas, kapasitas kursi pesawat pada penerbangan tertentu, jam kerja ahli bedah terbaik, atau masa panen buah musiman.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🎭 Kelangkaan buatan (manufactured)</h3>
+        <p style="font-size:15.5px;">Dibuat sengaja oleh pemasaran agar barang terasa lebih berharga: <i>"edisi terbatas"</i> yang diproduksi ulang tiap tahun, <i>"promo berakhir malam ini"</i> yang ternyata besok masih ada, atau timer diskon di website yang me-reset setiap kamu muat ulang halaman.</p>
+      </div>
+      <p style="font-size:15.5px;">Uji sederhananya: <b>datang lagi besok — apakah "promo terakhir" itu masih ada?</b> Mayoritas penjualan retail menjawab "ya, masih ada".</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Siklus Harga karena FOMO</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="60" y1="310" x2="580" y2="310" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="60" y1="310" x2="60" y2="30" stroke="#94a3b8" stroke-width="2"/>
+        <path d="M 70 280 C 200 275, 280 250, 340 190 S 420 45, 455 60 S 510 250, 565 275" fill="none" stroke="#ea580c" stroke-width="5"/>
+        <line x1="60" y1="276" x2="580" y2="276" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <text x="570" y="266" text-anchor="end" font-size="12.5" font-weight="700" fill="#16a34a">Nilai fundamental</text>
+        <circle cx="445" cy="63" r="8" fill="#b91c1c"/>
+        <text x="445" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#b91c1c">Puncak FOMO</text>
+        <text x="445" y="102" text-anchor="middle" font-size="11.5" fill="#b91c1c">(banyak orang baru masuk)</text>
+        <circle cx="225" cy="264" r="7" fill="#16a34a"/>
+        <text x="205" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">Pembeli awal</text>
+        <text x="320" y="342" text-anchor="middle" font-size="13" fill="#64748b">Waktu →</text>
+      </svg>
+      <div class="chart-note">Orang yang kena FOMO sering membeli persis di area di mana orang yang lebih tenang menjual.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Di mana FOMO bekerja paling keras</h2>
+    <div class="sub">Empat arena favorit pemain profesional yang menjual rasa takut ketinggalan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>👟 Sneakers, jam tangan &amp; barang drop</h3>
+        <p style="font-size:15px;">Brand streetwear dan jam mewah sengaja membatasi kuantitas produksi — lalu mengandalkan antrean dan foto orang mengenakannya di media sosial. Harga jual di pasar sekunder melonjak beberapa kali lipat hanya karena <b>orang takut tidak kebagian</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>🎤 Tiket konser &amp; "ticket war"</h3>
+        <p style="font-size:15px;">Puluhan ribu orang serentak menekan tombol bayar karena takut kehabisan kursi — yang sering mendorong orang membeli kategori termahal yang sebenarnya tidak mereka rencanakan, hanya karena "yang lain sudah habis".</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c; background:#fff7ed;">
+        <h3>📈 Saham gorengan, crypto &amp; koin meme</h3>
+        <p style="font-size:15px;">Medan utama FOMO keuangan. Postingan "cuan 500% dalam seminggu" menyebar ke grup chat — yang tidak pernah kamu lihat adalah ribuan posisi lain yang senyap merugi. Ketika cerita itu sampai ke telingamu, pembeli awal biasanya sedang mencari orang terakhir untuk membeli dari mereka.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c; background:#fff7ed;">
+        <h3>🎓 Kursus &amp; "takut ketinggalan AI"</h3>
+        <p style="font-size:15px;">Penawaran seperti "momentum AI ini cuma sekali seumur hidup, daftar hari ini atau tertinggal 10 tahun" menjual ketakutan, bukan kurikulum. Kualitas materi seharusnya tetap menarik dibeli tanpa kalimat ketakutan di ujungnya.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>FOMO memang "sekolah lama" dari bias lain</h2>
+    <div class="sub">Setelah kamu membongkar bagian-bagiannya, FOMO tidak lagi tampak misterius.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>💔 #006 Loss Aversion</h3>
+        <p style="font-size:15px;">FOMO pada dasarnya adalah loss aversion yang dibalut cerita: kamu belum memiliki asetnya, tapi otak sudah menganggap <b>"keuntungan yang seharusnya jadi milikku"</b> sudah hilang — dan berusaha keras mendapatkannya kembali.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>⚓ #004 Anchoring Effect</h3>
+        <p style="font-size:15px;">Harga yang sudah naik 300% menjadi "angker" di kepalamu: "dulu kan cuma Rp100, sekarang Rp400 — masih bisa ke Rp1.000!". Kamu menaksir masa depan dengan terpaku pada titik harga yang sebenarnya tidak punya arti fundamental.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>🏆 #005 Survivorship Bias</h3>
+        <p style="font-size:15px;">Yang viral di timeline hanyalah cerita orang yang untung. Ribuan orang yang masuk barengan tapi bangkrut atau diam-diam rugi <b>tidak membuat thread Instagram</b>. FOMO dibangun di atas ketersediaan cerita menang saja.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>🎲 #010 Paradox of Choice</h3>
+        <p style="font-size:15px;">Media sosial memperlihatkan ribuan "peluang" yang tidak kamu ambil setiap hari. Semakin banyak alternatif yang terlihat menarik, semakin besar <b>rasa menyesal</b> atas pilihan apa pun — dan FOMO adalah penyesalan sebelum terjadi.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Benang merahnya: FOMO selalu berpura-pura sedang mengejar untung, padahal sebenarnya sedang melarikan diri dari rasa tidak nyaman."<span class="who">— benang merah #004 · #005 · #006 · #010</span></div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Harga yang dibayar karena tidak bisa diam</h2>
+    <div class="sub">FOMO bukan cuma soal kehilangan uang — ia merusak disiplin jangka panjangmu.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🫧 Membeli puncak, menjual dasar</h3>
+        <p style="font-size:15.5px;">FOMO menarik orang baru masuk tepat ketika harga sudah paling mahal karena euforia. Lalu ketika harga berbalik turun, mereka yang masuk karena emosi juga paling cepat panik menjual di harga bawah. Siklus inilah yang mengubah "aset bagus" menjadi mesin kerugian bagi pembelinya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🎪 Panggung penipuan berkedok kelangkaan</h3>
+        <p style="font-size:15.5px;">Skema piramida, Ponzi, dan investasi bodong <b>sangat mengandalkan FOMO dan scarcity palsu</b>: "kuota investor awal cuma untuk 50 orang terpilih", "besok tidak buka lagi untuk umum". Orang yang merasa eksklusif dan terburu-buru justru menurunkan kewaspadaannya pada hal terpenting: <b>darimana keuntungan ini sebenarnya berasal?</b></p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🔄 Strategi yang dibanting tiap minggu</h3>
+        <p style="font-size:15.5px;">Dampak tersembunyi pada investor &amp; trader: kamu punya rencana bagus, tapi setiap melihat sektor lain naik (AI saham, emas, crypto, saham gorengan), kamu menjual posisimu yang sedang diam lalu mengejar yang sedang naik. Hasilnya: selalu membeli setelah naik dan menjual setelah diam.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💸 Gaya hidup yang dikejar terus</h3>
+        <p style="font-size:15.5px;">FOMO tidak berhenti di barang — ia menyebar ke liburan, gadget, sekolah anak, bahkan jalan hidup orang lain. Karena standar "cukup" selalu digeser oleh pencapaian orang lain, kamu tidak pernah merasa cukup menikmati apa yang sudah kamu punya.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Fakta yang menenangkan: <b>selalu ada peluang lain besok.</b> Pasar buka setiap hari, toko buka setiap minggu. Yang benar-benar terbatas adalah modal dan ketenanganmu — jangan korbankan keduanya untuk satu momen euforia.</p>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Rem darurat untuk otak FOMO</h2>
+    <div class="sub">Sistem sederhana 4 langkah agar keputusanmu dibuat oleh akal yang tenang, bukan oleh timeline yang panas.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr09s" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c2d12">1 · ATURAN 24 JAM</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#c2410c">Tunda semua pembelian emosional</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#c2410c">minimal satu malam tidur</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c2d12">2 · CEK FAKTA &amp; SUMBER</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#c2410c">Siapa yang beruntung kalau</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#c2410c">kamu buru-buru beli?</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c2d12">3 · BATASI ALOKASI</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#c2410c">Pisahkan "dana main" kecil,</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#c2410c">jangan sentuh modal inti</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#7c2d12">4 · REKAM &amp; EVALUASI</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#c2410c">Catat alasan beli saat emosi,</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#c2410c">cocokkan 1 bulan kemudian</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09s)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09s)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09s)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#ea580c" stroke-width="3" marker-end="url(#arr09s)"/>
+      <circle cx="337" cy="190" r="50" fill="#ea580c"/>
+      <text x="337" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">TENANG</text>
+      <text x="337" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">DULU</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latih jarak antara melihat dan membeli</h2>
+    <div class="sub">Kesadaran 5 detik sudah cukup untuk mematikan setengah dari siklus impulsif.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: tiga frasa pemicu panik</h3>
+        <p style="font-size:15px;">Waspadai dirimu saat berkata: "pokoknya harus ikut", "rugi kalau nggak masuk sekarang", atau "takut nyesel seumur hidup". Bahasa itu menandakan kamu sedang berada di sistem emosional — <b>bukan</b> di meja analisis.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Uji satu pertanyaan ajaib: <b>"kalau harga barang/aset ini turun 20% besok pagi, apakah saya justru makin senang memilikinya?"</b> Kalau jawabannya "enggak, nanti panik jual" — berarti kamu tidak membeli nilainya, kamu membeli momentumnya.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>🧪 Latihan 5 menit: audit keinginan</h3>
+        <p style="font-size:15px;">Sebutkan satu barang atau saham yang paling ingin kamu beli minggu ini. Tulis tiga alasan: (1) apa fungsi dasarnya untukku? (2) apakah ada versi lain yang 80% sama fungsinya tapi lebih murah? (3) kalau teman saya menawari barang yang persis sama tanpa cerita "edisi terbatasnya", apakah saya mau membelinya dengan harga segini?</p>
+      </div>
+      <div class="quote">"Bull markets make people feel smart; FOMO makes them feel broke — even when they're not."<span class="who">— parafrase pasar</span></div>
+      <div class="callout">🎯 Tantangan: pasang aturan "daftar tunggu 48 jam" di notes HP-mu. Setiap ada barang atau investasi impulsif yang menggoda minggu ini, tulis di situ — bukan di keranjang belanja.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#ea580c">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">FOMO &amp; Kelangkaan · Daily Wisdom #009</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>① Kelangkaan ≠ nilai</h3>
+        <p style="font-size:15px;">Barang yang sedikit atau waktu promo yang pendek meningkatkan keinginan — bukan otomatis meningkatkan nilai sebenarnya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>② FOMO adalah loss aversion + keramaian</h3>
+        <p style="font-size:15px;">Kita bergerak bukan untuk meraih untung rasional, tapi untuk menghilangkan cemas karena melihat orang lain untung.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>③ Batas waktu membunuh analisis</h3>
+        <p style="font-size:15px;">Timer dan kalimat "tinggal 2 lagi" memang dirancang agar kamu memutuskan sebelum berpikir jernih.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>④ Waspadai kelangkaan buatan</h3>
+        <p style="font-size:15px;">Promo yang "berakhir malam ini" sering muncul lagi besok — uji dengan menunggu dan melihat.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #ea580c;">
+        <h3>⑤ Pembeli FOMO sering keluar di puncak</h3>
+        <p style="font-size:15px;">Masuk karena euforia dan keluar karena panik adalah pola klasik yang membuat aset bagus tetap merugikan orangnya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #047857; background:#ecfdf5;">
+        <h3>⑥ Berikutnya: #036 Second-Order Thinking</h3>
+        <p style="font-size:15px;">Setelah bisa meredam impuls detik ini, naik satu tingkat: memikirkan dampak dari keputusanmu enam bulan lagi.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #009 · FOMO &amp; Scarcity</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>

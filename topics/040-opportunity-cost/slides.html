@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #040 — Opportunity Cost</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0ea5e9 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:85px; opacity:.95" width="400" height="310" viewBox="0 0 400 310" fill="none">
+      <!-- dua jalan bercabang -->
+      <path d="M 60 245 L 170 150 L 320 50" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 170 150 L 330 235" fill="none" stroke="#fde68a" stroke-width="6" stroke-dasharray="9 7" stroke-linecap="round"/>
+      <circle cx="170" cy="150" r="14" fill="#0c4a6e" stroke="#fff" stroke-width="3"/>
+      <circle cx="325" cy="48" r="22" fill="#0284c7" stroke="#fff" stroke-width="3"/>
+      <text x="325" y="53" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A</text>
+      <circle cx="335" cy="240" r="26" fill="#ca8a04" stroke="#fff" stroke-width="3"/>
+      <text x="335" y="245" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">B</text>
+      <text x="322" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="#e0f2fe">Pilihan A (diambil)</text>
+      <text x="262" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#fde68a">Biaya bayangan: hilangnya B</text>
+      <text x="90" y="275" font-size="12" fill="#bae6fd">Kamu cuma bisa ambil satu</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#e0f2fe; font-weight:700;">DAILY WISDOM · EDISI #040 · MENTAL MODELS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:660px;">
+      Opportunity Cost: Harga Tersembunyi
+    </h1>
+    <p style="font-size:23px; color:#e0f2fe; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Setiap kali kamu memilih satu hal, kamu diam-diam membayar dengan
+      hal lain yang tidak bisa kamu ambil bersamaannya.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(224,242,254,.14); border:1px solid #7dd3fc; color:#f0f9ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Mental Model</span>
+      <span style="background:rgba(224,242,254,.14); border:1px solid #7dd3fc; color:#f0f9ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Ekonomi</span>
+      <span style="background:rgba(254,243,199,.15); border:1px solid #fcd34d; color:#fef3c7; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Keputusan</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(224,242,254,.3); color:#bae6fd;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#e0f2fe; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Harga sebenarnya bukan angka di struk</h2>
+    <div class="sub">Salah satu konsep fondasi ekonomi modern — dan kunci melihat keputusan dengan mata yang jernih.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead"><b>Opportunity cost (biaya peluang)</b> adalah <b>nilai dari alternatif terbaik berikutnya yang harus kamu korbankan</b> ketika memilih salah satu opsi. Harganya bukan apa yang kamu keluarkan, melainkan apa yang tidak jadi kamu dapatkan.</p>
+      <div class="card" style="border-left:6px solid #0284c7; background:#f0f9ff;">
+        <h3>🍎 Contoh paling jernih</h3>
+        <p style="font-size:15.5px;">Kamu punya Rp200.000 dan hanya bisa dipakai untuk satu hal: beli buku strategi bisnis <i>atau</i> beli baju baru. Kalau kamu pilih buku, opportunity cost-nya <b>bukan Rp200.000</b> — melainkan <b>kepuasan &amp; manfaat baju baru</b> yang tidak jadi kamu miliki.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>⚠️ Bukan rata-rata semua pilihan lain</h3>
+        <p style="font-size:15.5px;">Ini detail penting yang sering keliru. Jika kamu punya 5 pilihan karier, biaya peluang dari pilihan pertama adalah <b>nilai pilihan TERBAIK kedua</b> yang kamu tolak — bukan rata-rata kelima pilihan, dan tentunya bukan <b>jumlah seluruhnya</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7; background:#f0f9ff;">
+        <h3>🏝️ Berakar pada kelangkaan</h3>
+        <p style="font-size:15.5px;">Biaya peluang muncul karena sumber daya kita selalu terbatas: 24 jam sehari, energi terbatas, uang tidak tak terhingga. Karena kamu tidak bisa membeli semua barang dan melakukan semua aktivitas, setiap "YA" terhadap satu hal otomatis adalah "TIDAK" untuk hal lain.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Tiga mata uang yang selalu terkuras</h2>
+    <div class="sub">Kita hanya ingat satu mata uang (uang tunai), padahal dua lainnya sering jauh lebih berharga.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>💵 1 · Uang (kapital)</h3>
+        <p style="font-size:15.5px;">Uang yang dipakai membeli A tidak bisa dipakai membeli B atau diinvestasikan. Contoh: Rp50 juta yang menganggur di tabungan berbunga 2% punya opportunity cost berupa imbal hasil yang bisa didapat dari instrumen lain (dengan profil risiko berbeda).</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>⏰ 2 · Waktu (tak bisa diisi ulang)</h3>
+        <p style="font-size:15.5px;">Tiga jam yang dihabiskan di acara yang tidak penting tidak bisa diuangkan kembali dengan harga berapa pun. Berbeda dengan uang — yang bisa hilang lalu dicari lagi — waktu berjalan satu arah tanpa pengembalian.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>🧠 3 · Perhatian &amp; energi mental</h3>
+        <p style="font-size:15.5px;">Mata uang paling sering dicuri secara gratis. Ketika perhatianmu terkuras mengikuti drama di grup chat atau mengurusi 10 proyek kecil sekaligus, biaya peluangnya adalah <b>kualitas kerja dalam yang bisa kamu hasilkan</b> jika pikiranmu utuh dan fokus.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Tabung Sumber Daya Harianmu</div>
+      <svg viewBox="0 0 620 390" style="width:100%;">
+        <!-- bar uang -->
+        <rect x="40" y="40" width="540" height="70" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+        <rect x="40" y="40" width="340" height="70" rx="12" fill="#7dd3fc"/>
+        <text x="60" y="82" font-size="14" font-weight="800" fill="#0c4a6e">UANG</text>
+        <text x="398" y="82" font-size="12.5" font-weight="700" fill="#0369a1">bisa dicari lagi, bisa diputar</text>
+        <!-- bar waktu -->
+        <rect x="40" y="135" width="540" height="70" rx="12" fill="#fef3c7" stroke="#ca8a04" stroke-width="2"/>
+        <rect x="40" y="135" width="170" height="70" rx="12" fill="#fcd34d"/>
+        <text x="60" y="177" font-size="14" font-weight="800" fill="#78350f">WAKTU</text>
+        <text x="228" y="177" font-size="12.5" font-weight="700" fill="#92400e">terbatas &amp; berjalan satu arah</text>
+        <!-- bar fokus -->
+        <rect x="40" y="230" width="540" height="70" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+        <rect x="40" y="230" width="110" height="70" rx="12" fill="#38bdf8"/>
+        <text x="60" y="272" font-size="14" font-weight="800" fill="#fff">FOKUS</text>
+        <text x="168" y="272" font-size="12.5" font-weight="700" fill="#0369a1">paling cepat habis &amp; mudah dicuri</text>
+        <text x="310" y="345" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0c4a6e">Opportunity cost mengenakan pajak pada ketiganya sekaligus</text>
+        <text x="310" y="370" text-anchor="middle" font-size="12" fill="#64748b">Semakin langka mata uangnya, semakin mahal harga yang tidak terlihat</text>
+      </svg>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Biaya terlihat cuma ujung gunung es</h2>
+    <div class="sub">Keputusan terlihat murah (atau bahkan gratis) sering ternyata adalah keputusan termahal yang pernah kamu ambil.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7; background:#f0f9ff;">
+        <h3>🎓 Contoh kuliah 4 tahun (versi disederhanakan)</h3>
+        <p style="font-size:15px;">Biaya terlihat: uang kuliah + buku Rp100 juta. Biaya yang jarang dihitung orang: <b>pendapatan bersih 4 tahun</b> yang bisa kamu hasilkan jika bekerja penuh waktu selama periode itu (katakanlah Rp80 juta/tahun × 4 = Rp320 juta). Total biaya ekonomi kuliahmu bisa Rp420 juta — bukan Rp100 juta. Bukan berarti kuliahnya salah; justru supaya kamu sadar <b>berapa target nilai yang harus kamu dapat darinya</b> agar keputusan ini menguntungkan!</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🪝 Jangan tertukar dengan Sunk Cost (#003)</h3>
+        <p style="font-size:15.5px;">Sunk cost adalah biaya <b>masa lalu yang sudah tidak bisa dikembalikan</b> (seharusnya tidak ikut menentukan keputusan sekarang). Opportunity cost adalah nilai <b>alternatif masa depan</b> yang hilang (harus selalu diperhitungkan di setiap keputusan).</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Harga yang Terlihat vs Biaya Nyata</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="60" y1="310" x2="580" y2="310" stroke="#94a3b8" stroke-width="2"/>
+        <!-- bar kiri: apa yang terlihat -->
+        <rect x="120" y="210" width="120" height="100" rx="8" fill="#38bdf8"/>
+        <text x="180" y="195" text-anchor="middle" font-size="14" font-weight="700" fill="#0369a1">Rp100 jt</text>
+        <text x="180" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">Biaya terlihat</text>
+        <text x="180" y="355" text-anchor="middle" font-size="11.5" fill="#64748b">(SPP &amp; buku)</text>
+        <!-- bar kanan: total -->
+        <rect x="360" y="210" width="120" height="100" rx="8" fill="#38bdf8"/>
+        <rect x="360" y="70" width="120" height="140" rx="8" fill="#fde047"/>
+        <text x="420" y="56" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">Rp420 jt</text>
+        <text x="420" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">+ Rp320 jt</text>
+        <text x="420" y="150" text-anchor="middle" font-size="12" fill="#78350f">pendapatan</text>
+        <text x="420" y="168" text-anchor="middle" font-size="12" fill="#78350f">yang hilang</text>
+        <text x="420" y="336" text-anchor="middle" font-size="13" font-weight="700" fill="#0c4a6e">Biaya ekonomi nyata</text>
+        <text x="420" y="355" text-anchor="middle" font-size="11.5" fill="#64748b">(uang + opportunity cost)</text>
+      </svg>
+      <div class="chart-note">Saat seseorang bilang "kenapa nggak lanjut saja, udah gratis kok?", ingat: gratis uang tidak berarti gratis waktu.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Opportunity cost dalam hidupmu sehari-hari</h2>
+    <div class="sub">Empat tempat di mana biaya peluang diam-diam menggerus hasil jangka panjang.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7; background:#f0f9ff;">
+        <h3>📊 Modal terkunci di posisi yang "diam saja"</h3>
+        <p style="font-size:15px;">Dalam jurnal trading &amp; investasimu: mempertahankan saham atau aset yang stagnan setahun penuh terasa "tidak rugi" karena harganya tidak turun. Padahal opportunity cost-nya nyata — <b>modal yang sama bisa berputar di instrumen yang lebih produktif</b> atau setidaknya menghasilkan imbal hasil bebas risiko (obligasi deposito). Pertanyaannya: "kalau saya belum punya posisi ini, apakah saya akan membelinya hari ini dengan uang segar?"</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>🆓 Kursus "gratis" 60 jam</h3>
+        <p style="font-size:15px;">Kursus online gratis yang memakan 60 jam bisa jadi keputusan terburuk jika materinya dangkal — karena 60 jam itu adalah waktu yang bisa dipakai membangun proyek portofolio nyata, mencari klien, atau beristirahat berkualitas. Bayar Rp1 juta untuk kursus 5 jam yang padat bisa jauh lebih murah secara opportunity cost.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>🧱 "Aman" di tempat yang stagnan</h3>
+        <p style="font-size:15px;">Bertahan 5 tahun di pekerjaan yang nyaman, tidak ada tekanan, tapi juga tidak menambah keahlian bernilai pasar. Biaya bulanannya nol — biaya 5 tahunnya adalah <b>ketertinggalan keterampilan</b> dibanding teman-teman yang mengambil peran menantang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7; background:#f0f9ff;">
+        <h3>👨‍👩‍👧 Waktu yang hanya datang sekali</h3>
+        <p style="font-size:15px;">Opportunity cost bukan cuma soal mengejar uang: lembur tiap akhir pekan demi bonus kecil juga punya harga — jam makan malam bersama keluarga yang tidak bisa dibeli ulang di usia anak yang sama tahun depan. Keputusan bijak melihat kedua sisi neraca itu.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Empat konsep lama yang berputar di sekitar harga peluang</h2>
+    <div class="sub">Opportunity cost menjelaskan kenapa beberapa bias lama bisa menipumu dua kali lipat.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>🕳️ #003 Sunk Cost</h3>
+        <p style="font-size:15px;">Musuh bebuyutan opportunity cost. Orang bertahan pada saham, bisnis, atau hubungan yang tidak lagi memberi nilai karena <b>terpaku pada apa yang sudah dikeluarkan</b> — lalu melupakan bahwa setiap bulan mereka bertahan, ada harga peluang besar yang terus dibayar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>😵 #010 Paradox of Choice</h3>
+        <p style="font-size:15px;">Kenapa terlalu banyak pilihan membuat orang tidak bahagia? Karena semakin banyak alternatif yang kamu bayangkan, semakin kamu <b>terus memikirkan biaya peluang dari alternatif yang tidak kamu pilih</b> — dan menyesali hasil pilihanmu sendiri.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>📊 #037 Pareto (80/20)</h3>
+        <p style="font-size:15px;">Alasan fokus Pareto itu mahal secara opportunity cost: kalau kamu mengisi hari dengan 80% aktivitas rendah nilai, kamu bukan sekadar "agak tidak produktif" — kamu <b>membayar harga penuh dari jam-jam 20% berdampak besar yang tidak pernah sempat dikerjakan</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>😰 #009 FOMO &amp; Kelangkaan</h3>
+        <p style="font-size:15px;">FOMO adalah penderitaan mental yang lahir karena melihat opportunity cost orang lain (untung yang didapat orang lain) sementara melupakan opportunity cost dari mengejarnya secara sembrono (risiko modal dan ketenanganmu sendiri).</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Benang merahnya: keputusan hebat tidak dibuat dengan membandingkan opsi yang ada dengan masa lalu — tapi dengan membandingkannya secara jujur dengan alternatif masa depan yang benar-benar tersedia."<span class="who">— inti ekonomi keputusan</span></div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Kapan opportunity cost berubah jadi siksaan batin</h2>
+    <div class="sub">Alat ekonomi ini berguna untuk membuat keputusan — bukan untuk menyiksa diri setelah keputusan diambil.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🌈 Jebakan "Fantasi Gabungan"</h3>
+        <p style="font-size:15.5px;">Kesalahan paling umum: setelah memilih pekerjaan A, kamu membayangkan biaya peluangnya sebagai <b>kebebasan waktu dari B + gaji tinggi dari C + suasana santai dari D</b> — sebuah karier impian gabungan yang sebenarnya tidak pernah tersedia di mana pun di dunia ini. Kamu membandingkan realita nyata dengan fantasi yang mustahil, sehingga kamu selalu merasa rugi.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🎲 Menganggap alternatif pasti berhasil</h3>
+        <p style="font-size:15.5px;">Opportunity cost harus dihitung dari <b>nilai ekspektasi realistis</b> alternatif itu — bukan dari skenario terbaiknya (best-case scenario). "Kalau dulu aku beli Bitcoin semua, sudah untung 100x" mengabaikan fakta bahwa kamu tidak tahu itu akan naik pada waktu itu, dan bisa saja rugi.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>⏱️ Lumpuh karena tidak mau kehilangan apa pun</h3>
+        <p style="font-size:15.5px;">Orang yang selalu ingin mempertimbangkan terus semua alternatif agar tidak menyesal memiliki opportunity cost terbesar dari semuanya: <b>mereka menghabiskan bulan-bulan hidup mereka tanpa mengambil keputusan apa pun</b> — dan waktu yang hilang itu tidak kembali.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💞 Menghitung hubungan dengan rumus uang</h3>
+        <p style="font-size:15.5px;">Membantu sahabat yang sedang kesusahan, mengasuh orang tua, atau meluangkan waktu untuk pasangan tidak pernah bisa dinilai secara akurat oleh denominasi rupiah jam kerja. Nilai hubungan bekerja dalam dimensi lain — jangan hilangkan sisi manusiawi hanya karena kalkulator tidak membacanya.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Gunakan opportunity cost <b>sebelum memilih</b>. Setelah pilihan diambil dengan sadar, berhentilah menghitung opsi lain dan berikan seluruh energimu untuk membuat pilihanmu berhasil.</p>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Menimbang pilihan dengan jujur</h2>
+    <div class="sub">Empat langkah menghitung biaya peluang yang benar — tanpa dihantui penyesalan setelahnya.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr40s" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#0284c7"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c4a6e">1 · SEBUT SUMBER DAYA</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#0369a1">Berapa uang, jam, dan fokus</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#0369a1">yang benar-benar dihabiskan?</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c4a6e">2 · PILIH 1 ALTERNATIF</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#0369a1">Bukan 10 fantasi — sebut SATU</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#0369a1">opsi terbaik yang nyata tersedia</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c4a6e">3 · BANDINGKAN SETARA</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#0369a1">Bandingkan nilai, risiko &amp; waktu</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#0369a1">pada horizon yang sama</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0c4a6e">4 · KOMIT &amp; LUPAKAN</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#0369a1">Setelah dipilih, berhenti</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#0369a1">menghitung apa yang tidak diambil</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#0284c7" stroke-width="3" marker-end="url(#arr40s)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#0284c7" stroke-width="3" marker-end="url(#arr40s)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#0284c7" stroke-width="3" marker-end="url(#arr40s)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#0284c7" stroke-width="3" marker-end="url(#arr40s)"/>
+      <circle cx="337" cy="190" r="50" fill="#0284c7"/>
+      <text x="337" y="184" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">PILIH</text>
+      <text x="337" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">SADAR</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Perhatikan kata "gratis" dan "nggak ada ruginya"</h2>
+    <div class="sub">Dua frasa yang paling sering menyembunyikan biaya peluang raksasa di depan mata kita.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: "gratis kok, paling cuma waktu"</h3>
+        <p style="font-size:15px;">Pikiran "uang nggak keluar berarti gratis" adalah jebakan klasik. Setiap kali kamu mendengar dirimu berpikir begitu — atau seseorang menjanjikan kegiatan gratis tapi panjang waktunya — langsung pasang alarm bahwa kamu sedang menukar <b>mata uang waktu &amp; perhatian</b> yang jauh lebih sulit diulang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Sebelum mengatakan "iya" pada komitmen apa pun, jawab dalam hati satu kalimat ini: <b>"kalau uang dan jam ini tidak kuberikan ke sini, apa hal paling berharga lain yang bisa kubuat dengannya?"</b> Kalau jawabannya jauh lebih menarik, beranilah berkata tidak.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>🧪 Latihan 5 menit: hitung harga satu jam</h3>
+        <p style="font-size:15px;">Ambil satu kebiasaan konsumtif kecil yang kamu lakukan hampir tiap hari (misalnya scroll media sosial tanpa tujuan selama 60 menit). Kalikan: 1 jam × 365 hari = <b>365 jam per tahun</b>. Dibagi jam kerja penuh 40 jam per minggu, itu setara dengan <b>lebih dari 9 minggu kerja penuh</b>. Tanyakan jujur: apa skill, produk, atau badan yang bisa kamu bangun kalau sebagian waktu itu dipindah?</p>
+      </div>
+      <div class="quote">"The cost of a thing is the amount of what I will call life which is required to be exchanged for it, immediately or in the long run."<span class="who">— Henry David Thoreau, Walden</span></div>
+      <div class="callout">🎯 Tantangan: pada satu keputusan uang atau waktu minggu ini, sebelum memutuskan, tulis di notes HP-mu nama satu alternatif konkret yang kamu korbankan — lalu putuskan tanpa rasa bersalah.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#0284c7">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">Opportunity Cost · Daily Wisdom #040</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>① Biaya peluang = alternatif terbaik yang hilang</h3>
+        <p style="font-size:15px;">Yang kamu korbankan bukan rata-rata semua pilihan lain, melainkan nilai opsi terbaik kedua yang tidak jadi kamu ambil.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>② Ada tiga mata uang</h3>
+        <p style="font-size:15px;">Uang, waktu, dan fokus/energi mental sama-sama terkuras — dan dua yang terakhir tidak bisa dicetak ulang semudah uang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>③ "Gratis" jarang benar-benar gratis</h3>
+        <p style="font-size:15px;">Biaya ekonomi suatu pilihan = biaya uang yang terlihat + opportunity cost waktu dan pendapatan yang tidak didapat.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>④ Bedakan dengan sunk cost</h3>
+        <p style="font-size:15px;">Sunk cost adalah masa lalu yang harus dilupakan dalam hitungan; opportunity cost adalah masa depan yang wajib dihitung.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7;">
+        <h3>⑤ Hitung sebelum memilih, berhenti sesudahnya</h3>
+        <p style="font-size:15px;">Jangan membandingkan realitamu dengan fantasi gabungan yang mustahil — itu jalan pintas menuju penyesalan kronis.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed; background:#f5f3ff;">
+        <h3>⑥ Seri 40 topik utama tuntas! 🏁</h3>
+        <p style="font-size:15px;">Dari Dunning-Kruger sampai Opportunity Cost. Ketik "buat lagi" untuk batch mental model baru, atau minta topik bebas pilihanmu.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #040 · Opportunity Cost</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>

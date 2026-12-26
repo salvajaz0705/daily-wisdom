@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #038 — Occam's Razor</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 55%, #a855f7 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="400" height="300" viewBox="0 0 400 300" fill="none">
+      <circle cx="50" cy="150" r="22" fill="#4c1d95" stroke="#f3e8ff" stroke-width="3"/>
+      <text x="50" y="155" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">DATA</text>
+      <circle cx="345" cy="150" r="26" fill="#c084fc" stroke="#fff" stroke-width="3"/>
+      <text x="345" y="155" text-anchor="middle" font-size="11" font-weight="800" fill="#4c1d95">SOLUSI</text>
+      <!-- jalur rumit -->
+      <path d="M 72 138 C 120 48, 170 240, 210 112 S 288 82, 320 135" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-dasharray="7 6"/>
+      <text x="205" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e9d5ff">hipotesis berliku + 10 asumsi</text>
+      <!-- jalur lurus sederhana -->
+      <line x1="72" y1="155" x2="318" y2="155" stroke="#fde047" stroke-width="6"/>
+      <polygon points="318,155 305,149 305,161" fill="#fde047"/>
+      <text x="195" y="185" text-anchor="middle" font-size="13" font-weight="800" fill="#fde047">jalur paling langsung</text>
+      <text x="205" y="265" text-anchor="middle" font-size="12" fill="#e9d5ff">tidak perlu mekanisme tambahan tanpa alasan</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#f3e8ff; font-weight:700;">DAILY WISDOM · EDISI #038 · MENTAL MODELS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:660px;">
+      Occam's Razor
+    </h1>
+    <p style="font-size:23px; color:#f3e8ff; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Ketika dua penjelasan sama-sama cocok dengan fakta, pilihlah yang membutuhkan
+      paling sedikit lompatan imajinasi. Sederhana — tapi mudah disalahartikan.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(243,232,255,.14); border:1px solid #c4b5fd; color:#faf5ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Mental Model</span>
+      <span style="background:rgba(243,232,255,.14); border:1px solid #c4b5fd; color:#faf5ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Problem Solving</span>
+      <span style="background:rgba(254,240,138,.15); border:1px solid #fde047; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Logika</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(243,232,255,.3); color:#e9d5ff;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#f3e8ff; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Cukur habis asumsi yang tidak perlu</h2>
+    <div class="sub">Prinsip parsimoni dari William of Ockham (filosof abad ke-14) — tanpa "razor" yang benar-benar memotong orang.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Occam's razor menyatakan: <b>di antara beberapa penjelasan yang memiliki daya jelaskan sama terhadap fakta, pilih penjelasan dengan jumlah asumsi (atau entitas yang harus ada) paling sedikit.</b></p>
+      <div class="card" style="border-left:6px solid #7c3aed; background:#f5f3ff;">
+        <h3>✂️ Apa artinya "dicukur"?</h3>
+        <p style="font-size:15.5px;">Setiap detail ekstra dalam ceritamu ("mungkin dia marah karena itu, mungkin juga karena konspirasi X, mungkin pula…") adalah <b>asumsi tambahan yang belum terbukti</b>. Pisau cukur Occam memangkas detail-detail tambahan itu sampai tersisa penjelasan inti yang masih menjelaskan semua data.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>❌ Miskonsepsi #1: "yang paling mudah pasti benar"</h3>
+        <p style="font-size:15.5px;">Occam's razor <b>tidak pernah menjamin kebenaran</b>. Penjelasan sederhana bisa salah. Ia hanya prinsip memilih <b>urutan hipotesis mana yang diuji terlebih dahulu</b>, karena penjelasan sederhana lebih murah diuji dan secara statistik punya peluang benar yang lebih tinggi.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>❌ Miskonsepsi #2: "realita pasti sederhana"</h3>
+        <p style="font-size:15.5px;">Tidak ada jaminan alam semesta sederhana. Realitas bisa sangat rumit (iklim, pasar keuangan, tubuh manusia). Occam's razor hanya berkata: <b>jangan tambahkan kerumitan tanpa bukti yang menuntutnya.</b></p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Matematika sederhana di balik asumsi berlapis</h2>
+    <div class="sub">Kenapa cerita yang butuh 5 hal ikut benar sekaligus hampir selalu lebih rapuh dari penjelasan 1 hal?</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Misalkan sebuah teori butuh beberapa syarat untuk benar secara bersamaan, dan masing-masing syarat punya peluang <b>70%</b> untuk benar. Peluang total teorinya bukan 70% — melainkan hasil <b>perkalian</b>:</p>
+      <p style="font-size:15px; line-height:1.9; color:#4c1d95; background:#f5f3ff; padding:14px 18px; border-radius:10px;"><b>1 syarat:</b> 70%<br><b>2 syarat:</b> 70% × 70% = <b>49%</b><br><b>3 syarat:</b> 49% × 70% = <b>34%</b><br><b>5 syarat:</b> hanya <b>±17%</b>!</p>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>🧮 Kaidah inferensi terbaik (Bayesian)</h3>
+        <p style="font-size:15px;">Hipotesis dengan lebih sedikit bagian yang harus tepat secara otomatis punya "prior probability" (peluang awal sebelum bukti baru) yang lebih tinggi — kecuali bukti khusus muncul yang mendukung bagian-bagian ekstra itu.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Peluang Teori Benar vs Jumlah Asumsi</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="60" y1="310" x2="580" y2="310" stroke="#94a3b8" stroke-width="2"/>
+        <text x="130" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">1 asumsi</text>
+        <rect x="85" y="114" width="90" height="196" rx="8" fill="#7c3aed"/>
+        <text x="130" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#4c1d95">70%</text>
+        <text x="230" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">2 asumsi</text>
+        <rect x="185" y="173" width="90" height="137" rx="8" fill="#8b5cf6"/>
+        <text x="230" y="163" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">49%</text>
+        <text x="330" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">3 asumsi</text>
+        <rect x="285" y="215" width="90" height="95" rx="8" fill="#a78bfa"/>
+        <text x="330" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">34%</text>
+        <text x="430" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">4 asumsi</text>
+        <rect x="385" y="244" width="90" height="66" rx="8" fill="#c4b5fd"/>
+        <text x="430" y="234" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">24%</text>
+        <text x="530" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">5 asumsi</text>
+        <rect x="485" y="262" width="90" height="48" rx="8" fill="#ddd6fe"/>
+        <text x="530" y="252" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">17%</text>
+      </svg>
+      <div class="chart-note">Ilustrasi dengan asumsi tiap syarat punya peluang 70% dan independen — semakin banyak mata rantai harus benar, semakin tipis peluang total.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Occam's razor memilih hipotesis awal, bukan menutup mata</h2>
+    <div class="sub">Cara pakai yang benar: jadikan dia kompas investigasi, bukan palu hakim.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed; background:#f5f3ff;">
+        <h3>🧭 Algoritme praktisnya</h3>
+        <p style="font-size:15.5px;">1. Susun penjelasan yang mungkin dari yang paling sedikit asumsinya.<br>2. Uji hipotesis sederhana itu <b>pertama</b> dengan bukti.<br>3. Kalau hipotesis sederhana gagal menjelaskan data baru — baru geser ke penjelasan yang lebih kompleks.</p>
+      </div>
+      <p style="font-size:15.5px;">Kesalahan umum: memakai Occam's razor sebagai alasan untuk <b>berhenti mencari</b>. "Pasti cuma kesalahan kecil, titik." Padahal fungsi sebenarnya adalah <b>mengatur urutan pengujian</b> — mulai dari penyebab paling lazim dan paling mudah dibuktikan, baru naik ke hipotesis langka.</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Saringan Hipotesis</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <!-- tiga jalur -->
+        <rect x="20" y="50" width="180" height="65" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="110" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Hipotesis A</text>
+        <text x="110" y="99" text-anchor="middle" font-size="11.5" fill="#7c3aed">1 asumsi · paling simpel</text>
+        <rect x="20" y="155" width="180" height="65" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="110" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Hipotesis B</text>
+        <text x="110" y="204" text-anchor="middle" font-size="11.5" fill="#7c3aed">3 asumsi · sedang</text>
+        <rect x="20" y="260" width="180" height="65" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="110" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">Hipotesis C</text>
+        <text x="110" y="309" text-anchor="middle" font-size="11.5" fill="#7c3aed">7 asumsi · paling rumit</text>
+        <!-- corong -->
+        <polygon points="230,40 430,40 370,300 290,300" fill="#ede9fe" stroke="#a78bfa" stroke-width="2"/>
+        <text x="330" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">UJI</text>
+        <text x="330" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">DATA</text>
+        <line x1="200" y1="82" x2="245" y2="82" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="200" y1="187" x2="255" y2="187" stroke="#7c3aed" stroke-width="3"/>
+        <line x1="200" y1="292" x2="275" y2="292" stroke="#7c3aed" stroke-width="3"/>
+        <!-- hasil -->
+        <rect x="460" y="125" width="140" height="95" rx="12" fill="#7c3aed"/>
+        <text x="530" y="165" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Penjelasan</text>
+        <text x="530" y="186" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">yang teruji</text>
+        <line x1="370" y1="172" x2="460" y2="172" stroke="#7c3aed" stroke-width="4"/>
+      </svg>
+      <div class="chart-note">Mulai dari atas — tapi tetap lewat saringan bukti nyata sebelum memutuskan.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Kuda atau zebra?</h2>
+    <div class="sub">Empat contoh di mana pisau cukur Occam memotong kebingungan dengan rapi.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed; background:#f5f3ff;">
+        <h3>🩺 Dokter &amp; pepatah "kuda vs zebra"</h3>
+        <p style="font-size:15px;">Dokter tua sering berpesan ke dokter muda: <i>"Kalau kamu mendengar suara derap kaki di belakangmu, pikirkan kuda — bukan zebra."</i> Gejala batuk dan demam paling sering berarti infeksi saluran napas biasa, bukan penyakit langka eksotis. Kecuali kalau obat standar gagal atau muncul gejala khas — barulah pertimbangkan "zebra".</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>💻 Debugging program &amp; gadget</h3>
+        <p style="font-size:15px;">Aplikasi kamu tiba-tiba tidak merespons saat dipakai coding. Hipotesis A: memory bocor di thread sekunder yang dipicu kondisi rasio 1:100. Hipotesis B: kamu lupa menyimpan file / Wi-Fi mati. Prinsip Occam memerintahkan <b>cek B dulu dalam 10 detik</b> sebelum membongkar arsitektur sistem.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>🌌 Konspirasi besar</h3>
+        <p style="font-size:15px;">Teori konspirasi raksasa biasanya menuntut agar ribuan orang dari negara dan lembaga berbeda <b>berbohong serentak dan tidak ada satu pun yang membocorkan kebenaran selama puluhan tahun</b>. Penjelasan alternatif yang jauh lebih sederhana (kepanikan, kesalahan manusia biasa, atau ketidaktahuan) tidak butuh koalisi pembohong sedunia.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed; background:#f5f3ff;">
+        <h3>📉 Harga saham bergerak</h3>
+        <p style="font-size:15px;">Saham turun 3% hari ini. Cerita rumit: ada kelompok besar yang sedang mengatur konspirasi menjatuhkan perusahaan. Penjelasan sederhana: aksi ambil untung, aliran dana keluar sektor, atau pasar sedang turun bersamaan. Mulailah dari penyebab sederhana sampai ada bukti transaksi spesifik yang membuktikan lain.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Otak kita memang suka cerita rumit</h2>
+    <div class="sub">Occam's razor penting karena lawannya bukan kebodohan orang lain — tapi kecenderungan bawaan pikiran kita.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>🧠 #001 Dunning-Kruger</h3>
+        <p style="font-size:15px;">Semakin sedikit kita tahu tentang suatu bidang, semakin mudah kita merasa punya penjelasan besar dan kompleks atasnya. Orang yang benar-benar dalam justru sering bisa menjelaskan inti persoalan dengan kalimat yang jernih dan sederhana.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>🔍 #002 Confirmation Bias</h3>
+        <p style="font-size:15px;">Kita sering memilih teori yang rumit bukan karena lebih benar — melainkan karena teori rumit itu <b>lebih mengiyakan prasangka kita</b>. Teori konspirasi atau asumsi negatif punya daya tarik emosional yang membuat kita rela menambah asumsi berlapis.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>🚀 #034 First Principles</h3>
+        <p style="font-size:15px;">Keduanya berpasangan: first principles membongkar masalah sampai ke fakta fondasi yang tak terbantah; Occam's razor menjaga agar solusi yang kita rakit dari fondasi itu <b>tidak mengandung komponen berlebih</b> yang tidak diperlukan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>↩️ #035 Inversion</h3>
+        <p style="font-size:15px;">Pasangan terbaik saat memecahkan masalah: pakai Occam untuk memilih hipotesis yang paling sedikit mengarang cerita, dan pakai inversi untuk menanyakan "apa bukti sederhana yang paling cepat membuktikan teori ini salah?"</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Benang merahnya: ketidakpastian membuat kita gelisah. Kita mengarang cerita yang rumit hanya agar dunia terasa bisa dijelaskan — padahal 'saya belum tahu' jauh lebih jujur daripada asumsi ke-5."<span class="who">— benang merah #001 · #002 · #034 · #035</span></div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Kapan jawaban paling sederhana justru salah</h2>
+    <div class="sub">Kalau dipakai sebagai dogma, pisau cukur Occam bisa memotong kenyataan yang terlalu beragam untuk dipaksa.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🧬 Satu penyakit atau dua penyakit sekaligus?</h3>
+        <p style="font-size:15.5px;">Dokter biasa memakai prinsip "satu diagnosis paling mungkin" — sampai bertemu pasien dengan banyak kondisi dasar (misalnya lansia dengan diabetes, hipertensi, dan infeksi bersamaan). Memaksa semua gejala menjadi satu penyakit sederhana kadang justru membuat diagnosis utama terlewat.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>📊 Data baru menolak model lamamu</h3>
+        <p style="font-size:15.5px;">Sistem ekonomi, pasar saham, atau perilaku manusia bisa berubah rezim. Penjelasan sederhana yang cocok tahun lalu belum tentu cocok hari ini. Kalau bukti kuat terus menumpuk berlawanan, jangan berlindung di balik "tapi penjelasan lain terlalu rumit".</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>😴 Alasan untuk malas membaca detail</h3>
+        <p style="font-size:15.5px;">"Pokoknya yang paling simpel!" bisa menjadi kedok kemalasan membaca laporan, kontrak, atau laporan keuangan. Sering kali detail kecil di halaman terakhir justru adalah fakta penentu yang membuat penjelasan sederhana di halaman satu tumbang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🤖 Bisa dibungkam oleh ahli yang berambisi</h3>
+        <p style="font-size:15.5px;">Orang yang ingin terlihat pintar sering membuat model jauh lebih rumit dari perlu — dan kamu tidak bisa sekadar berkata "yang sederhana saja!" tanpa memahami apakah bagian ekstra itu sebenarnya menjelaskan fenomena penting.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Rumus sehatnya: buat penjelasan <b>sesederhana mungkin — tapi jangan lebih sederhana dari itu</b> (prinsip yang sering dikaitkan dengan Albert Einstein).</p>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Prosedur memotong dengan Occam</h2>
+    <div class="sub">Empat langkah agar kamu tidak tersesat di hutan teori yang semuanya terdengar masuk akal.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr38s" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4c1d95">1 · DAFTAR HIPOTESIS</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#7c3aed">Tulis semua penjelasan yang</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#7c3aed">masuk akal untuk kejadian ini</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4c1d95">2 · HITUNG ASUMSINYA</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#7c3aed">Berapa hal yang harus benar</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#7c3aed">agar teori itu bisa berjalan?</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4c1d95">3 · UJI YANG TERMURAH</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#7c3aed">Mulai dari asumsi paling lemah</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#7c3aed">&amp; paling mudah dibuktikan</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#4c1d95">4 · NAIK KALAU GAGAL</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#7c3aed">Baru ambil penjelasan rumit</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#7c3aed">jika yang sederhana gugur</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr38s)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr38s)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr38s)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#7c3aed" stroke-width="3" marker-end="url(#arr38s)"/>
+      <circle cx="337" cy="190" r="50" fill="#7c3aed"/>
+      <text x="337" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">BUKTI</text>
+      <text x="337" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">DULU</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Kurangi kebisingan teori di kepalamu</h2>
+    <div class="sub">Kejelasan berpikir jarang datang dari menambah teori — biasanya dari menghapus teori.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: kalimat "tapi bagaimana kalau…"</h3>
+        <p style="font-size:15px;">Setiap kali seseorang membantah penjelasan sederhana dengan "tapi bagaimana kalau ternyata ada X rahasia, lalu Y diam-diam bekerja sama, dan Z menyembunyikannya" — itu tanda <b>asumsi sedang ditambah bukan dibuktikan</b>. Masing-masing "bagaimana kalau" mengurangi peluang teori benar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Saat bingung mendiagnosis masalah teknis, pekerjaan, atau bisnis, paksa diri menulis kalimat pendek tanpa kata "mungkin" atau "seandainya". <b>Penjelasan paling pendek yang tetap cocok dengan fakta biasanya paling layak dicek pertama.</b></p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>🧪 Latihan 5 menit: tiga penjelasan</h3>
+        <p style="font-size:15px;">Ambil satu kejadian aneh hari ini (misalnya klien tiba-tiba diam tidak membalas proposal). Tulis 3 kemungkinan alasan: (A) dia sedang sibuk deadline lain, (B) budget-nya di-review ulang manajemen, (C) kompetitor yang punya hubungan khusus dengan direktur sudah membayar orang dalam agar kita digugurkan. Bandingkan jumlah asumsi dan bukti yang tersedia untuk masing-masing — mana yang paling layak kamu tindak dulu?</p>
+      </div>
+      <div class="quote">"Everything should be made as simple as possible, but not simpler."<span class="who">— sering dikaitkan dengan Albert Einstein</span></div>
+      <div class="callout">🎯 Tantangan: minggu ini kalau ada masalah yang bikin pusing, sebelum membuka forum atau grup diskusi, tulis dulu penjelasan paling sederhana menurutmu dan satu cara termurah untuk mengeceknya.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#7c3aed">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">Occam's Razor · Daily Wisdom #038</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>① Asumsi paling sedikit menang duluan</h3>
+        <p style="font-size:15px;">Di antara penjelasan yang sama-sama menjelaskan data, mulailah dari yang paling sedikit mengarang bagian tambahan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>② Asumsi berlipat-lipat = peluang menyusut</h3>
+        <p style="font-size:15px;">Jika tiap syarat punya peluang 70% benar, lima syarat sekaligus menyisakan peluang kecil (±17%) semua berjalan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>③ Alat uji, bukan bukti mutlak</h3>
+        <p style="font-size:15px;">Occam's razor tidak menjamin teori sederhana itu benar — ia hanya mengatur mana yang paling hemat untuk diuji pertama.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>④ Kuda dulu, zebra belakangan</h3>
+        <p style="font-size:15px;">Penyebab umum memang lebih sering terjadi daripada penyebab langka — tapi jangan menutup diri jika gejala khusus muncul.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #7c3aed;">
+        <h3>⑤ Jangan oversimplify realita</h3>
+        <p style="font-size:15px;">Beberapa masalah memang berlapis banyak — sederhanakan sesuai bukti, bukan memaksa bukti sesuai kesederhanaan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e; background:#fafaf9;">
+        <h3>⑥ Berikutnya: #039 Hanlon's Razor</h3>
+        <p style="font-size:15px;">Ketika seseorang menyakitimu, apakah itu kejahatan yang direncanakan — atau sekadar kecerobohan? Alat pemotong konflik ala Hanlon.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #038 · Occam's Razor</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>

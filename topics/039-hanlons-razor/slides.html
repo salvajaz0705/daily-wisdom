@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #039 — Hanlon's Razor</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #1c1917 0%, #44403c 55%, #78716c 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="400" height="300" viewBox="0 0 400 300" fill="none">
+      <!-- dua kaca pembesar / label tafsir -->
+      <rect x="25" y="55" width="160" height="135" rx="16" fill="#7f1d1d" stroke="#fecaca" stroke-width="2.5"/>
+      <text x="105" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#fca5a5">TAFSIR OTOMATIS</text>
+      <text x="105" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">"DIA BENCI</text>
+      <text x="105" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">SAYA"</text>
+      <text x="105" y="174" text-anchor="middle" font-size="11.5" fill="#fecaca">(butuh banyak asumsi)</text>
+      <rect x="215" y="55" width="160" height="135" rx="16" fill="#1c1917" stroke="#d6d3d1" stroke-width="2.5"/>
+      <text x="295" y="92" text-anchor="middle" font-size="13" font-weight="800" fill="#d6d3d1">TAFSIR HANLON</text>
+      <text x="295" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">"Mungkin dia</text>
+      <text x="295" y="146" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">sedang sibuk?"</text>
+      <text x="295" y="174" text-anchor="middle" font-size="11.5" fill="#a8a29e">(asumsi jauh lebih sedikit)</text>
+      <line x1="190" y1="120" x2="210" y2="120" stroke="#e7e5e4" stroke-width="3"/>
+      <text x="200" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d6d3d1">kejadian sama — dua cerita berbeda</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#e7e5e4; font-weight:700;">DAILY WISDOM · EDISI #039 · MENTAL MODELS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:660px;">
+      Hanlon's Razor: Bukan Semua Kejahatan
+    </h1>
+    <p style="font-size:23px; color:#e7e5e4; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Jangan pernah menyalahkan niat jahat untuk sesuatu yang bisa dijelaskan
+      oleh kecerobohan, salah paham, atau kesibukan biasa.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(231,229,228,.14); border:1px solid #a8a29e; color:#fafaf9; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Mental Model</span>
+      <span style="background:rgba(231,229,228,.14); border:1px solid #a8a29e; color:#fafaf9; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Hubungan</span>
+      <span style="background:rgba(254,243,199,.15); border:1px solid #fcd34d; color:#fef3c7; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Psikologi</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(231,229,228,.3); color:#d6d3d1;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#e7e5e4; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Memotong asumsi "dia sengaja"</h2>
+    <div class="sub">Adik sepupu Occam's razor — versi khusus untuk masalah manusia dan prasangka kita.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Prinsip Hanlon's razor berbunyi: <b>"Jangan pernah mengaitkan dengan niat jahat (malice) sesuatu yang dapat dijelaskan secara memadai oleh kecerobohan atau ketidaktahuan."</b> Dikenal dari kompilasi jurnalis Robert J. Hanlon, dengan akar pemikiran yang juga pernah disampaikan Goethe dan Napoleon.</p>
+      <div class="card" style="border-left:6px solid #57534e; background:#fafaf9;">
+        <h3>🛡️ Melindungi siapa sebenarnya?</h3>
+        <p style="font-size:15.5px;">Pertama-tama, Hanlon's razor bukan untuk memuji orang lain — ia melindungi <b>dirimu sendiri dari kelelahan emosional, permusuhan semu, dan krisis kepercayaan</b> yang sebenarnya tidak perlu terjadi.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🎯 Kesalahan bawaan otak: Fundamental Attribution Error</h3>
+        <p style="font-size:15.5px;">Psikologi sosial menemukan bias yang sangat konsisten di kepala manusia: ketika <b>orang lain</b> terlambat atau berbuat salah, kita menyimpulkan karakter mereka ("malas, egois, tidak peduli"). Tapi ketika <b>kita sendiri</b> terlambat, alasannya jelas: macet, hujan, tadi ditelepon klien! Kita melihat perilaku orang lain, lupa melihat situasi mereka.</p>
+      </div>
+      <div class="callout">💡 Kata "kecerobohan" (stupidity) dalam kutipan klasik ini bukan berarti orang itu bodoh secara IQ — ia merujuk pada <b>keterbatasan konteks</b>: lupa, lelah, salah paham, atau sedang punya beban yang tidak kamu ketahui.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Es batang perilaku: yang terlihat vs yang tersembunyi</h2>
+    <div class="sub">Kita menilai seluruh orang dari 10% bagian atas yang kelihatan di permukaan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p style="font-size:15.5px;">Ketika temanmu membalas pesan dengan satu kata "ok", atau klien membatalkan meeting di menit terakhir, kamu <b>hanya melihat satu titik data</b>. Sisanya adalah 90% batang es di bawah air yang tidak kamu ketahui.</p>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>🧩 Tiga lapisan konteks yang sering hilang</h3>
+        <p style="font-size:15px;">• <b>Kondisi fisik &amp; mental:</b> kurang tidur, lapar, baru ditegur atasan.<br>• <b>Informasi yang tidak dimiliki:</b> dia mungkin tidak tahu batas waktunya penting bagimu.<br>• <b>Beban kontekstual lain:</b> masalah keluarga, antrean pekerjaan 10 tugas sekaligus.</p>
+      </div>
+      <p style="font-size:15.5px;">Otak benci ruang kosong. Kalau konteks tidak diisi fakta, otak mengisinya dengan <b>cerita paling emosional</b> — dan cerita yang paling cepat terasa hidup adalah "dia melakukan ini padaku dengan sengaja".</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Es Batang Perilaku</div>
+      <svg viewBox="0 0 620 390" style="width:100%;">
+        <!-- garis air -->
+        <rect x="20" y="120" width="580" height="255" fill="#e7e5e4"/>
+        <line x1="20" y1="120" x2="600" y2="120" stroke="#57534e" stroke-width="3" stroke-dasharray="8 5"/>
+        <!-- puncak es -->
+        <polygon points="220,120 260,55 340,45 390,120" fill="#d6d3d1" stroke="#57534e" stroke-width="2"/>
+        <text x="305" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">"Dia membatalkan"</text>
+        <!-- bawah air -->
+        <polygon points="220,120 390,120 470,330 130,330" fill="#a8a29e" stroke="#57534e" stroke-width="2"/>
+        <text x="300" y="162" text-anchor="middle" font-size="14" font-weight="800" fill="#1c1917">YANG TIDAK KAMU LIHAT:</text>
+        <text x="300" y="192" text-anchor="middle" font-size="13" fill="#1c1917">anaknya demam tinggi malam ini</text>
+        <text x="300" y="218" text-anchor="middle" font-size="13" fill="#1c1917">atasannya baru memberi tugas dadakan</text>
+        <text x="300" y="244" text-anchor="middle" font-size="13" fill="#1c1917">hujan banjir di jalan rumahnya</text>
+        <text x="300" y="270" text-anchor="middle" font-size="13" fill="#1c1917">lelah berhari-hari, salah kira jadwal</text>
+        <text x="300" y="302" text-anchor="middle" font-size="12" font-weight="700" fill="#44403c">— tapi kamu hanya melihat "ditolak" —</text>
+      </svg>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Asumsi jahat bisa menciptakan musuh yang nyata</h2>
+    <div class="sub">Bahaya terbesar Hanlon's razor bukan di teorinya — tapi di konsekuensi psikologis dari mengabaikannya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">Katakanlah rekan kerjamu tidak mengundangmu ke rapat kecil karena <b>lupa</b> (hanya panitia teknis yang diundang). Kamu mengartikannya sebagai <b>"mereka sengaja menyingkirkan aku"</b>. Besok kamu bersikap dingin, menahan informasi, dan sinis.</p>
+      <p style="font-size:15.5px;">Mereka melihat sikapmu yang tiba-tiba bermusuhan → bingung lalu tersinggung → balas dengan sikap defensif → di mata kamu, sikap mereka adalah <b>"bukti bahwa mereka memang benci sama saya sejak awal"</b>. Ramalan yang membuktikan dirinya sendiri (<b>self-fulfilling prophecy</b>) selesai bekerja.</p>
+      <div class="card" style="border-left:6px solid #57534e; background:#fafaf9;">
+        <h3>🔥 Biaya sosialnya besar sekali</h3>
+        <p style="font-size:15.5px;">Asumsi jahat menghemat waktu memikirkan konteks di detik pertama — tapi bisa menghabiskan bertahun-tahun hubungan baik setelahnya.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Spiral Konflik dari Prasangka</div>
+      <svg viewBox="0 0 620 370" style="width:100%;">
+        <defs><marker id="arr39m" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b91c1c"/></marker></defs>
+        <rect x="170" y="20" width="280" height="50" rx="10" fill="#fafaf9" stroke="#57534e" stroke-width="2"/>
+        <text x="310" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1917">1 · Kejadian ambigu (lupa / salah paham)</text>
+        <rect x="170" y="98" width="280" height="50" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="310" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">2 · Prasangka: "Dia sengaja jahat ke saya"</text>
+        <rect x="170" y="176" width="280" height="50" rx="10" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+        <text x="310" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#7f1d1d">3 · Reaksimu jadi dingin &amp; agresif</text>
+        <rect x="170" y="254" width="280" height="50" rx="10" fill="#b91c1c"/>
+        <text x="310" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4 · Mereka membalas → konflik NYATA lahir</text>
+        <line x1="310" y1="70" x2="310" y2="98" stroke="#b91c1c" stroke-width="3" marker-end="url(#arr39m)"/>
+        <line x1="310" y1="148" x2="310" y2="176" stroke="#b91c1c" stroke-width="3" marker-end="url(#arr39m)"/>
+        <line x1="310" y1="226" x2="310" y2="254" stroke="#b91c1c" stroke-width="3" marker-end="url(#arr39m)"/>
+        <text x="310" y="338" text-anchor="middle" font-size="12.5" font-weight="700" fill="#57534e">Semua ini bermula dari kotak nomor 2 — yang bisa kamu pilih ulang.</text>
+      </svg>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Seberapa sering "niat jahat" itu ternyata fiksi</h2>
+    <div class="sub">Empat skenario sehari-hari yang bisa langsung diuji ulang di kepalamu.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>💬 "Pesan sudah dibaca, tapi tidak dibalas"</h3>
+        <p style="font-size:15px;">Tafsir otomatis: "dia sok sibuk / menganggap saya tidak penting". Tafsir Hanlon: dia baca di sela rapat, berniat membalas nanti setelah selesai rapat, lalu terkubur notifikasi puluhan pesan lain. Ini terjadi pada jutaan orang setiap hari — termasuk pada dirimu sendiri.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>🛵 Driver ojol yang "sengaja memutar"</h3>
+        <p style="font-size:15px;">Aplikasi salah menunjukkan gang satu arah yang ditutup perbaikan jalan → pengendara berputar 10 menit. Sebagian kecil driver memang nakal, tapi jauh lebih sering biang keladinya adalah peta digital yang belum update dan rute kompleks — bukan plot pribadi terhadap penumpang.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e; background:#fafaf9;">
+        <h3>🏢 Atasan membatalkan ide atau memotong presentasi</h3>
+        <p style="font-size:15px;">Tafsir otomatis: "dia tidak menghargai kerja kerasku". Tafsir Hanlon: direktur baru saja menekan target anggaran di atasnya, dan dia sedang panik memotong biaya apa pun — termasuk ide bagusmu. Musuhnya bukan kamu; tekanan dari atasnya yang sedang menghantam semua orang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e; background:#fafaf9;">
+        <h3>📧 Email yang salah kirim ke orang lain</h3>
+        <p style="font-size:15px;">Penerima yang namanya mirip ikut terkirim atau balasan pesan mendarat di grup yang salah. Sebagian besar bocornya informasi di kantor terjadi karena salah klik autocomplete alamat email — bukan spionase terorganisir.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Hanlon's razor menyambung banyak konsep lamamu</h2>
+    <div class="sub">Dari permainan berulang sampai hukum pisau cukur yang baru kita pelajari kemarin.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>🤝 #014 Tit-for-Tat (dan versi pemaaf)</h3>
+        <p style="font-size:15px;">Strategi Tit-for-Tat yang sukses dalam dunia nyata harus punya sifat <b>pemaaf</b> (forgiving) terhadap "noise" atau kesalahan kecil. Kalau kamu membalas setiap kecelakaan dan salah paham dengan dendam, dua pihak yang sebenarnya ingin bekerja sama akan terjebak perang tanpa akhir.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>✂️ #038 Occam's Razor</h3>
+        <p style="font-size:15px;">Hanlon's razor sebenarnya adalah <b>Occam's razor versi perilaku manusia</b>. Penjelasan bahwa rekanmu salah paham konteks cuma butuh satu asumsi; penjelasan bahwa dia mengatur skenario halus untuk merusak karirmu butuh empat asumsi. Pilih yang paling sederhana dulu.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>↩️ #035 Inversion</h3>
+        <p style="font-size:15px;">Cara tercepat merusak hubungan yang sudah bertahun-tahun dibangun adalah <b>menganggap setiap kesalahan orang lain sebagai niat buruk</b>. Jika ingin hubungan awet (tujuan hidup sosial), inversi memerintahkanmu untuk menghapus kebiasaan berasumsi motif terburuk.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>🧗 #001 Dunning-Kruger</h3>
+        <p style="font-size:15px;">Kita sering terlalu yakin bisa membaca "isi pikiran dan niat hati" orang lain padahal kita tidak pernah hidup di dalam kepala mereka. Merendahkan tingkat kepastian kita soal motif orang lain adalah awal kebijaksanaan sosial.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Benang merahnya: berasumsi baik itu bukan sifat lemah hati — ia adalah strategi matematis untuk menjaga kerja sama tetap hidup di dunia yang penuh salah paham."<span class="who">— benang merah #001 · #014 · #035 · #038</span></div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Waspadai kenaifan: kapan niat jahat itu nyata?</h2>
+    <div class="sub">Hanlon's razor punya batas kritis — terlalu banyak memaafkan orang jahat justru membuka pintu eksploitasi.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🔁 Pola berulang, bukan insiden sekali</h3>
+        <p style="font-size:15.5px;">Lupa atau salah paham terjadi sesekali di waktu yang acak. Tapi jika "kecerobohan" itu <b>selalu berpihak menguntungkan orang yang sama</b> — selalu lupa bayar utang ke kamu tapi tidak pernah lupa bayar ke orang lain — itu bukan kecerobohan lagi, itu <b>pola</b>. Pola konsisten mengalahkan alasan Hanlon.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💰 Tes "siapa yang diuntungkan" (cui bono)</h3>
+        <p style="font-size:15.5px;">Kesalahan biasa sering merugikan semua pihak termasuk dirinya sendiri. Kalau hasil dari "kecerobohan" itu secara rutin memindahkan uang, waktu, atau kekuasaan ke sakunya dengan mengorbankanmu — tanyakan ulang apakah ini benar-benar kelalaian.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🪞 Reaksinya saat dikoreksi (uji paling ampuh)</h3>
+        <p style="font-size:15.5px;">Ini detektor paling bersih. Orang yang murni salah paham, ketika disapa dengan tenang ("kemarin ini terjadi, apakah kamu sadar?"), biasanya akan: menjelaskan konteksnya, minta maaf dengan tulus, atau <b>berubah perilakunya</b>. Manipulator atau orang berniat buruk akan: menyangkal fakta yang jelas, memutar balik seolah <b>kamulah yang bersalah</b> (gaslighting), atau marah karena triknya terbongkar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🐍 Sistem yang memang berburu orang baik</h3>
+        <p style="font-size:15.5px;">Penipuan investasi, manipulasi hubungan, dan perundungan sering mengandalkan korban yang selalu berkata "mungkin dia tidak sengaja". Memberi manfaat keraguan adalah kebajikan <b>sekali atau dua kali</b> — jangan biarkan ia mengikat kakimu ketika bukti terus menumpuk.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Rumus batasnya: <b>berikan kepercayaan awal secara default, tetapkan batas perilaku yang jelas, dan tarik kesimpulan setelah melihat pola &amp; respons mereka terhadap feedback.</b></p>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Protokol 4 langkah sebelum marah</h2>
+    <div class="sub">Sistem praktis agar kamu tidak menyesal mengirim pesan tajam yang tidak bisa ditarik kembali.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr39s" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#fafaf9" stroke="#57534e" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1c1917">1 · JEDA 90 DETIK</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#57534e">Jangan balas chat saat darah</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#57534e">sedang panas — biarkan turun</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#fafaf9" stroke="#57534e" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1c1917">2 · CARI 3 SEBAB BIASA</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#57534e">Sibuk, salah baca konteks, atau</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#57534e">lelah — tulis tanpa emosi</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#fafaf9" stroke="#57534e" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1c1917">3 · TANYA LANGSUNG</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#57534e">Klarifikasi dengan orangnya,</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#57534e">bukan gosip ke pihak ketiga</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#fafaf9" stroke="#57534e" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1c1917">4 · NILAI DARI RESPONS</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#57534e">Kalau berubah → lanjut baik.</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#57534e">Kalau berulang → pasang batas</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#57534e" stroke-width="3" marker-end="url(#arr39s)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#57534e" stroke-width="3" marker-end="url(#arr39s)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#57534e" stroke-width="3" marker-end="url(#arr39s)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#57534e" stroke-width="3" marker-end="url(#arr39s)"/>
+      <circle cx="337" cy="190" r="50" fill="#57534e"/>
+      <text x="337" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ITIKAD</text>
+      <text x="337" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">BAIK</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Latih kalimat "saya belum tahu konteksnya"</h2>
+    <div class="sub">Tujuh kata ini bisa menghemat berminggu-minggu konflik yang sebenarnya tidak ada.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: kalimat "dia pasti sengaja"</h3>
+        <p style="font-size:15px;">Begitu kalimat ini muncul di kepalamu ("dia pasti sengaja bilang gitu di depan orang lain", "dia pasti sengaja lambat"), sadari bahwa kamu baru saja <b>melompat dari 1 perilaku ke 100% pengetahuan motif</b> — lompatan yang secara logika tidak pernah bisa kamu buktikan hanya dari satu kejadian.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Ganti kalimat dakwaan dengan <b>kalimat observasi + pertanyaan netral</b>. Bukan: "Kenapa kamu sengaja mempermalukan saya?" Melainkan: "Tadi pas meeting kamu potong bagian A — aku agak bingung, sebenarnya konteksnya gimana?"</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>🧪 Latihan 5 menit: audit satu prasangka</h3>
+        <p style="font-size:15px;">Pikirkan satu orang yang akhir-akhir ini menurutmu "kok jadi aneh sama aku". Tulis di kertas dua kolom. Kolom kiri: <b>fakta mentah saja</b> (misalnya: tidak membalas pesan selama 3 hari). Kolom kanan: <b>cerita yang kutambahkan</b> ("dia tidak lagi peduli"). Sekarang coret kolom kanan, dan tulis satu pesan ramah untuk sekadar mengecek kabarnya.</p>
+      </div>
+      <div class="quote">"Misunderstandings and neglect create more confusion in this world than trickery and malice. At any rate, the last two are certainly much less frequent."<span class="who">— Johann Wolfgang von Goethe</span></div>
+      <div class="callout">🎯 Tantangan: hari ini saat ada satu hal kecil yang mengesalkanmu (direm mobil, pesan singkat, antrean lambat), paksa diri menemukan satu alasan non-jahat yang masuk akal dalam 10 detik.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#57534e">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">Hanlon's Razor · Daily Wisdom #039</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>① Kelalaian lebih umum dari niat jahat</h3>
+        <p style="font-size:15px;">Salah paham, lupa, dan kelelahan menghasilkan jauh lebih banyak "sikap menyakitkan" daripada rencana jahat yang sengaja disusun.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>② Otakmu punya Fundamental Attribution Error</h3>
+        <p style="font-size:15px;">Kita menilai kesalahan orang lain dari karakter, padahal kesalahan kita sendiri selalu karena keadaan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>③ Asumsi jahat menciptakan musuh asli</h3>
+        <p style="font-size:15px;">Memperlakukan orang sebagai musuh karena prasangka sering memicu mereka membalas — sampai ramalan prasangka itu jadi nyata.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>④ Bukan tiket jadi naif</h3>
+        <p style="font-size:15px;">Perhatikan pola yang berulang dan siapa yang diuntungkan — kelalaian yang selalu menguntungkan satu pihak perlu dicurigai.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #57534e;">
+        <h3>⑤ Uji lewat reaksi terhadap feedback</h3>
+        <p style="font-size:15px;">Orang salah paham akan memperbaiki saat dikoreksi dengan baik; manipulator akan memutarbalikkan kesalahan ke dirimu.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0284c7; background:#f0f9ff;">
+        <h3>⑥ Berikutnya: #040 Opportunity Cost</h3>
+        <p style="font-size:15px;">Topik penutup seri utama kita: biaya tersembunyi di setiap pilihan yang kamu ambil — dan cara mengukurnya tanpa jadi penyesal.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #039 · Hanlon's Razor</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>
