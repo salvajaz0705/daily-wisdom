@@ -41,11 +41,11 @@ Kurasi topik harian — dipilih karena **paling sering muncul di kehidupan nyata
 - [x] 030 — Moat (parit pertahanan) ala Warren Buffett *(done)*
 - [x] 031 — M&A: kenapa merger sering gagal *(done)*
 - [x] 032 — Flywheel Effect ala Amazon *(done)*
-- [ ] 033 — Platform Business Model: Gojek, Tokopedia, dkk
+- [x] 033 — Platform Business Model: Gojek, Tokopedia, dkk *(done)*
 
 ## Mental Models & Berpikir
-- [ ] 034 — First Principles Thinking ala Elon Musk
-- [ ] 035 — Inversion: berpikir terbalik ala Charlie Munger
+- [x] 034 — First Principles Thinking ala Elon Musk *(done)*
+- [x] 035 — Inversion: berpikir terbalik ala Charlie Munger *(done)*
 - [ ] 036 — Second-Order Thinking: dampak dari dampak
 - [ ] 037 — Pareto Principle (80/20)
 - [ ] 038 — Occam's Razor

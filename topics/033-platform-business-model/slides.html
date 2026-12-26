@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #033 — Platform Business Model</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #14b8a6 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:90px; opacity:.95" width="400" height="300" viewBox="0 0 400 300" fill="none">
+      <defs><marker id="arr33c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#ccfbf1"/></marker></defs>
+      <!-- dua sisi pasar -->
+      <circle cx="75" cy="110" r="44" fill="#115e59" stroke="#ccfbf1" stroke-width="3"/>
+      <text x="75" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">PENJUAL</text>
+      <text x="75" y="122" text-anchor="middle" font-size="11" fill="#99f6e4">&amp; driver</text>
+      <circle cx="325" cy="110" r="44" fill="#115e59" stroke="#ccfbf1" stroke-width="3"/>
+      <text x="325" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">PEMBELI</text>
+      <text x="325" y="122" text-anchor="middle" font-size="11" fill="#99f6e4">&amp; pemakai</text>
+      <!-- jembatan platform -->
+      <rect x="40" y="180" width="320" height="26" rx="8" fill="#0d9488" stroke="#ccfbf1" stroke-width="2"/>
+      <rect x="70" y="206" width="18" height="44" fill="#0d9488"/>
+      <rect x="312" y="206" width="18" height="44" fill="#0d9488"/>
+      <text x="200" y="198" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">PLATFORM</text>
+      <line x1="75" y1="154" x2="75" y2="180" stroke="#ccfbf1" stroke-width="3"/>
+      <line x1="325" y1="154" x2="325" y2="180" stroke="#ccfbf1" stroke-width="3"/>
+      <line x1="125" y1="110" x2="275" y2="110" stroke="#ccfbf1" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#arr33c)"/>
+      <text x="200" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ccfbf1">transaksi &amp; interaksi</text>
+      <text x="200" y="285" text-anchor="middle" font-size="12.5" font-weight="700" fill="#99f6e4">nilai lahir dari penghubung, bukan pabrik</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#ccfbf1; font-weight:700;">DAILY WISDOM · EDISI #033 · BISNIS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:680px;">
+      Platform Business Model
+    </h1>
+    <p style="font-size:23px; color:#ccfbf1; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Tokopedia tak punya gudang penuh barang. Gojek tak memiliki sebagian besar
+      motornya. Lalu bagaimana mereka jadi raksasa?
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(204,251,241,.14); border:1px solid #5eead4; color:#f0fdfa; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Bisnis</span>
+      <span style="background:rgba(204,251,241,.14); border:1px solid #5eead4; color:#f0fdfa; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Strategi</span>
+      <span style="background:rgba(254,243,199,.14); border:1px solid #fde68a; color:#fef9c3; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Ekosistem</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(204,251,241,.3); color:#99f6e4;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#ccfbf1; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Dari pipa ke jembatan</h2>
+    <div class="sub">Dunia bisnis bergeser dari model linear (pipeline) ke model perantara (platform).</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #64748b;">
+        <h3>🏭 Pipeline: model bisnis tradisional</h3>
+        <p style="font-size:15.5px;">Beli bahan baku → produksi → distribusi → jual ke pelanggan. Nilai dibuat <b>di dalam</b> perusahaan, lalu "didorong" ke luar lewat pipa. Contoh: Unilever membuat sabun di pabriknya, lalu menjual ke supermarket. Modal besar = aset besar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e; background:#f0fdfa;">
+        <h3>🌉 Platform: model penghubung</h3>
+        <p style="font-size:15.5px;">Perusahaan <b>tidak membuat produk utamanya sendiri</b> — ia membangun tempat bertemunya penjual dan pembeli (atau dua kelompok pengguna lain). Nilai lahir dari <b>interaksi di antara penggunanya</b>, bukan dari stok barang di gudang.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <p style="font-size:15.5px;">Lihat bukti di sekitarmu: <b>Airbnb</b> adalah pemain akomodasi raksasa tanpa memiliki hotel; <b>Tokopedia</b> menggerakkan transaksi triliunan tanpa menimbun jutaan stok barang; <b>YouTube</b> punya "perpustakaan video" terbesar tanpa studio film raksasa.</p>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🎯 Modalnya berubah bentuk</h3>
+        <p style="font-size:15.5px;">Aset pipeline: mesin, pabrik, gudang, kendaraan. Aset platform: <b>jaringan pengguna, reputasi (rating), data, dan perangkat lunak</b> yang mengatur interaksi mereka.</p>
+      </div>
+      <div class="callout">💡 Platform tak lagi menjual produk — platform menjual <b>akses ke pasar yang sudah ramai</b>.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Model dua sisi &amp; masalah telur-ayam</h2>
+    <div class="sub">Platform yang hidup harus mengisi dua sisi pasar bersamaan — dan itu sangat sulit di awal.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p style="font-size:15.5px;">Penumpang tidak akan mengunduh aplikasi ojek online kalau tidak ada driver. Driver tidak akan bergabung kalau tidak ada penumpang. Inilah <b>cold-start problem</b> — telur dulu atau ayam dulu?</p>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🔥 Cara menyalakan roda awal</h3>
+        <p style="font-size:15.5px;">Pilih <b>satu sisi yang paling sulit dan paling bernilai</b> untuk didahulukan, lalu beri insentif agresif. Platform baru kerap mensubsidi sisi ini: diskon besar untuk pembeli, bonus untuk driver atau penjual.</p>
+      </div>
+      <p style="font-size:15.5px;">Setelah satu sisi cukup ramai, <b>cross-side network effect</b> (#029) mengambil alih: makin banyak driver → makin cepat jemput → makin banyak penumpang → makin menguntungkan jadi driver. Roda gila (#032) menyala.</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Uang Platform Mengalir</div>
+      <svg viewBox="0 0 620 390" style="width:100%;">
+        <rect x="40" y="40" width="250" height="90" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="165" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#134e4a">Sisi A: Penyedia</text>
+        <text x="165" y="102" text-anchor="middle" font-size="13" fill="#0f766e">penjual / driver / kreator</text>
+        <rect x="330" y="40" width="250" height="90" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="455" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#134e4a">Sisi B: Peminta</text>
+        <text x="455" y="102" text-anchor="middle" font-size="13" fill="#0f766e">pembeli / penumpang</text>
+        <rect x="180" y="200" width="260" height="90" rx="14" fill="#0f766e"/>
+        <text x="310" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">PLATFORM</text>
+        <text x="310" y="264" text-anchor="middle" font-size="12.5" fill="#ccfbf1">matching · trust · pembayaran</text>
+        <line x1="165" y1="130" x2="265" y2="200" stroke="#0f766e" stroke-width="3"/>
+        <line x1="455" y1="130" x2="355" y2="200" stroke="#0f766e" stroke-width="3"/>
+        <line x1="265" y1="290" x2="165" y2="350" stroke="#b45309" stroke-width="3"/>
+        <text x="140" y="348" text-anchor="end" font-size="13" font-weight="700" fill="#b45309">komisi / fee</text>
+        <line x1="355" y1="290" x2="455" y2="350" stroke="#b45309" stroke-width="3"/>
+        <text x="480" y="348" text-anchor="start" font-size="13" font-weight="700" fill="#b45309">ongkir / promo</text>
+        <text x="310" y="378" text-anchor="middle" font-size="13" fill="#64748b">Uang mengalir lewat platform — dan platform memotong sebagian</text>
+      </svg>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Rumus uangnya: GMV × Take Rate</h2>
+    <div class="sub">Jangan terkecoh angka "transaksi besar" — yang masuk ke kantong platform adalah potongannya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead"><b>GMV</b> (Gross Merchandise Value) adalah total nilai barang/jasa yang berpindah lewat platform. <b>Take rate</b> adalah persentase yang diambil platform sebagai pendapatan. Pendapatan platform = GMV × take rate.</p>
+      <div class="card" style="border-left:6px solid #0f766e; background:#f0fdfa;">
+        <h3>🧮 Contoh konkret</h3>
+        <p style="font-size:15.5px;">Marketplace memfasilitasi Rp10 triliun transaksi (GMV). Take rate efektif 5% (komisi + biaya layanan + iklan penjual) → pendapatan Rp500 miliar. Tapi kalau biaya promo gratis ongkir-nya Rp600 miliar, perusahaan itu <b>tetap rugi Rp100 miliar</b>.</p>
+      </div>
+      <p style="font-size:15.5px;">Itulah kenapa dua platform dengan GMV sama bisa punya nasib langit dan bumi. Angka GMV adalah panggung; <b>take rate dan biaya akuisisi pengguna</b> adalah naskah sebenarnya.</p>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">GMV Besar ≠ Untung</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="60" y1="320" x2="590" y2="320" stroke="#94a3b8" stroke-width="2"/>
+        <text x="180" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">Platform Sehat</text>
+        <rect x="115" y="60" width="130" height="260" rx="8" fill="#99f6e4"/>
+        <text x="180" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">GMV</text>
+        <rect x="125" y="180" width="110" height="140" rx="4" fill="#0f766e"/>
+        <text x="180" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Pendapatan</text>
+        <text x="180" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">(take rate)</text>
+        <rect x="130" y="280" width="100" height="40" rx="4" fill="#134e4a"/>
+        <text x="180" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Untung</text>
+        <text x="450" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Platform Bakar Uang</text>
+        <rect x="385" y="60" width="130" height="260" rx="8" fill="#fecaca"/>
+        <text x="450" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">GMV sama besar</text>
+        <rect x="395" y="290" width="110" height="30" rx="4" fill="#dc2626"/>
+        <text x="450" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Promo raksasa</text>
+        <text x="450" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Pendapatan tipis</text>
+      </svg>
+      <div class="chart-note">Bar merah muda: GMV besar tapi bocor ke promo dan subsidi — bukan ke pemegang saham.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Wajah-wajah platform di Indonesia &amp; dunia</h2>
+    <div class="sub">Empat strategi berbeda untuk membangun — dan mempertahankan — keramaian.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🛍️ Tokopedia</h3>
+        <p style="font-size:15px;">Awalnya pure marketplace (tidak pegang stok): ribuan UMKM membuka toko → variasi barang meledak → pembeli datang. Pendapatan dari biaya layanan, iklan toko, dan fitur penjual. Buktikan: sisi penjual yang saling bersaing bisa jadi sumber uang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🛵 Gojek / Grab</h3>
+        <p style="font-size:15px;">Menghubungkan driver dan penumpang dalam hitungan detik. Kunci nilainya bukan "aplikasi chat", melainkan algoritma penugasan, peta, pembayaran non-tunai, dan kepercayaan keselamatan.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e; background:#f0fdfa;">
+        <h3>📱 Apple App Store</h3>
+        <p style="font-size:15px;">Platform di atas platform. Apple menjual perangkat keras (pipeline) lalu membuka "pasar aplikasi" (platform): developer beramai-ramai membuat aplikasi → iPhone makin menarik → pengguna makin betah. Komisi 15-30% dari transaksi digital.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b45309;">
+        <h3>🔥 Shopee &amp; perang gratis ongkir</h3>
+        <p style="font-size:15px;">Sengaja membayar subsidi ongkir besar untuk memutar roda: pembeli datang → penjual mengikuti → skala terbentuk. Strategi ini berisiko tinggi — ia hanya berhasil kalau promo bisa diturunkan tanpa pengguna kabur.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Platform adalah simpul dari konsep-konsep lama</h2>
+    <div class="sub">Setelah tiga edisi lalu, kamu sebenarnya sudah punya semua potongan teka-tekinya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🕸️ #029 Network Effect</h3>
+        <p style="font-size:15px;">Alasan utama platform bernilai. Setiap pengguna tambahan membuat platform lebih berguna bagi pengguna lain — ini yang pipeline biasa tidak miliki.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🎡 #032 Flywheel Effect</h3>
+        <p style="font-size:15px;">Penjual ↔ pembeli adalah roda gila dua sisi. Promo bakar uang hanyalah "dorongan tangan" awal agar roda mulai berputar sendiri.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🏰 #030 Moat</h3>
+        <p style="font-size:15px;">Platform yang sudah ramai memiliki parit berupa <b>biaya pindah dan efek jaringan</b> — tapi hanya jika penggunanya tidak bisa pindah dengan mudah.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🔀 #031 M&amp;A</h3>
+        <p style="font-size:15px;">Platform sering tumbuh lewat akuisisi kompetitor atau pesaing sisi lain (misalnya merger Grab–Uber SEA #028, atau Gojek–Tokopedia jadi GoTo) untuk menghentikan perang subsidi.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Platform yang menang bukan yang paling canggih teknologinya, melainkan yang paling sulit ditinggalkan oleh kedua sisi pasarnya."<span class="who">— benang merah #028 · #029 · #030 · #032</span></div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Tiga jebakan maut model platform</h2>
+    <div class="sub">Banyak platform tampak raksasa di luar, rapuh di fondasi.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🔄 Multi-homing: switching cost rendah</h3>
+        <p style="font-size:15.5px;">Berapa aplikasi ojek online yang ada di HP-mu? Dua? Tiga? Driver pun sering punya dua akun. Kalau pengguna bisa punya semua platform sekaligus dan pindah hanya demi diskon Rp5.000, network effect-nya <b>tidak benar-benar mengunci</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>💸 Perang subsidi tanpa akhir</h3>
+        <p style="font-size:15.5px;">Jika loyalitas pelanggan hanya pada harga termurah, maka platform terpaksa membakar uang setiap hari. Begitu promo berhenti, pengguna pergi. Valuasi yang tadinya ratusan triliun bisa menguap saat investor menuntut untung.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🕳️ Disintermediasi (nyolong jalan pintas)</h3>
+        <p style="font-size:15.5px;">Pembeli ketemu penjual di platform → cocok → transaksi berikutnya dilakukan lewat WhatsApp dan transfer langsung agar bebas komisi. Platform sudah mengeluarkan biaya mempertemukan mereka, lalu kehilangan transaksi berikutnya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>⚖️ Risiko regulasi &amp; mitra</h3>
+        <p style="font-size:15.5px;">Karena menyangkut jutaan mata pencaharian, platform sering dipaksa mengatur komisi, tarif, atau status kemitraan. Keputusan bisnis internal bisa berubah karena kebijakan negara — risiko yang jarang ada di toko biasa.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Pelajaran utamanya: <b>pertumbuhan pengguna bukan bukti kesehatan platform.</b> Yang menentukan bertahannya roda adalah apakah pengguna tetap tinggal ketika diskon dihentikan.</p>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Merancang platform yang tahan lama</h2>
+    <div class="sub">Kerangka 4 langkah yang dipakai platform kuat — dari nol sampai sulit ditiru.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr33" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#0f766e"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#134e4a">1 · ATASI TELUR-AYAM</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#0f766e">Mulai niche sempit,</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#0f766e">beri alasan sisi pertama</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#134e4a">2 · BANGUN TRUST</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#0f766e">Rating, ulasan asli, jaminan</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#0f766e">agar transaksi aman</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#134e4a">3 · KURANGI MULTI-HOMING</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#0f766e">Beri alasan bertahan</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#0f766e">selain diskon sesaat</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#134e4a">4 · UJI EKONOMI UNIT</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#0f766e">Untung per transaksi,</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#0f766e">bukan cuma GMV</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#0f766e" stroke-width="3" marker-end="url(#arr33)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#0f766e" stroke-width="3" marker-end="url(#arr33)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#0f766e" stroke-width="3" marker-end="url(#arr33)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#0f766e" stroke-width="3" marker-end="url(#arr33)"/>
+      <circle cx="337" cy="190" r="50" fill="#0f766e"/>
+      <text x="337" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">LOYAL</text>
+      <text x="337" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2 SISI</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Baca platform seperti investor</h2>
+    <div class="sub">Setiap kali kamu bertransaksi online, kamu sedang melihat satu studi kasus berjalan.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: "platform" yang cuma makelar</h3>
+        <p style="font-size:15px;">Waspadai usaha yang mengaku "platform teknologi" padahal penggunanya tidak saling memperkuat — dan bisa membuka toko serupa di luar platform besok pagi. Tidak ada network effect = tidak ada moat.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Saat melihat layanan gratis atau diskon gila-gilaan, tanya: <b>"siapa yang mensubsidi ini, dan apa yang ingin mereka bangun sebelum mensubsidi berhenti?"</b></p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>🧪 Latihan 5 menit</h3>
+        <p style="font-size:15px;">Pilih satu aplikasi yang kamu buka hampir tiap hari (marketplace, ojol, e-wallet, media sosial). Jawab tiga hal: (1) siapa sisi A dan sisi B-nya? (2) bagaimana platform itu mengambil uang? (3) seberapa mudah penggunanya pindah ke pesaing tanpa kehilangan apa pun?</p>
+      </div>
+      <div class="quote">"Pengguna datang untuk harga, tapi tinggal untuk nilai yang tidak bisa mereka dapatkan di tempat lain."<span class="who">— prinsip retensi platform</span></div>
+      <div class="callout">🎯 Tantangan: dalam 7 hari ke depan, perhatikan kapan kamu memilih satu aplikasi daripada pesaingnya. Apakah alasannya karena diskon — atau karena terbiasa/nyaman? Itu jawaban tentang moat mereka.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#0f766e">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">Platform Business Model · Daily Wisdom #033</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>① Jembatan, bukan pabrik</h3>
+        <p style="font-size:15px;">Nilai platform berasal dari interaksi antar pengguna, bukan dari stok barang atau aset pabrik yang dimilikinya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>② Telur-ayam diselesaikan dulu</h3>
+        <p style="font-size:15px;">Platform baru harus mengisi satu sisi secara sengaja dan sering agresif sebelum network effect bisa berputar.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>③ GMV besar belum tentu untung</h3>
+        <p style="font-size:15px;">Pendapatan = GMV × take rate. Kalau biaya promo lebih besar dari pendapatan, pertumbuhan itu racun.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>④ Multi-homing musuh moat</h3>
+        <p style="font-size:15px;">Kalau driver dan pembeli bisa pakai tiga aplikasi sekaligus, switching cost rendah dan perang harga sulit berhenti.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #0f766e;">
+        <h3>⑤ Loyalitas diuji saat diskon hilang</h3>
+        <p style="font-size:15px;">Pengguna yang datang karena subsidi akan pergi bersama subsidinya — kecuali ada nilai yang sulit ditiru.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>⑥ Berikutnya: #034 First Principles</h3>
+        <p style="font-size:15px;">Blok bisnis selesai. Saatnya naik kelas ke cara berpikir — mulai dari cara Elon Musk membedah roket sampai ke bahan dasarnya.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #033 · Platform Business</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>

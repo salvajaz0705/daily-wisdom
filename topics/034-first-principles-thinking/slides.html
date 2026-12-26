@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Daily Wisdom #034 — First Principles Thinking</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    font-family: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px; height: 720px;
+    page-break-after: always;
+    overflow: hidden;
+    position: relative;
+    background: #f8fafc;
+    display: flex; flex-direction: column;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  /* ---------- header / footer ---------- */
+  header {
+    padding: 28px 56px 0 56px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 15px; font-weight: 700; letter-spacing: 2.5px;
+    color: #fff; background: var(--accent, #6366f1);
+    padding: 5px 14px; border-radius: 999px;
+    text-transform: uppercase;
+  }
+  h2 { font-size: 38px; color: #0f172a; margin-top: 12px; letter-spacing: -0.5px; }
+  .sub { font-size: 19px; color: #64748b; margin-top: 6px; }
+  .body { flex: 1; padding: 22px 56px 0 56px; display: flex; gap: 34px; min-height: 0; }
+  footer {
+    height: 44px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 56px; font-size: 13px; color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+  .pageno { font-weight: 700; color: var(--accent, #6366f1); }
+
+  /* ---------- text blocks ---------- */
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  p { font-size: 18px; line-height: 1.55; color: #334155; }
+  b, strong { color: #0f172a; }
+  .lead { font-size: 21px; color: #1e293b; font-weight: 600; line-height: 1.5; }
+
+  .card {
+    background: #fff; border: 1px solid #e2e8f0; border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06);
+  }
+  .card h3 { font-size: 19px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 16.5px; }
+  .card .ic { font-size: 22px; }
+
+  .quote {
+    border-left: 6px solid var(--accent, #6366f1);
+    background: #eef2ff;
+    padding: 16px 20px; border-radius: 0 12px 12px 0;
+    font-size: 19px; font-style: italic; color: #1e293b; line-height: 1.5;
+  }
+  .quote .who { display: block; margin-top: 8px; font-style: normal; font-size: 15px; color: #64748b; font-weight: 600; }
+
+  ul.list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  ul.list li {
+    font-size: 17.5px; line-height: 1.45; color: #334155;
+    padding-left: 30px; position: relative;
+  }
+  ul.list li::before {
+    content: ""; position: absolute; left: 0; top: 7px;
+    width: 16px; height: 16px; border-radius: 5px;
+    background: var(--accent, #6366f1); opacity: .9;
+  }
+
+  .callout {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px;
+    padding: 14px 18px; font-size: 17px; color: #78350f; line-height: 1.5;
+  }
+
+  .chart-title { font-size: 15px; font-weight: 700; color: #475569; letter-spacing: .5px; text-transform: uppercase; }
+  .chart-note { font-size: 14px; color: #94a3b8; margin-top: 6px; line-height: 1.4; }
+</style>
+</head>
+<body>
+
+<!-- ================= SLIDE 1 : COVER ================= -->
+<section class="slide" style="background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:0 80px; position:relative;">
+    <svg style="position:absolute; right:70px; top:85px; opacity:.95" width="400" height="310" viewBox="0 0 400 310" fill="none">
+      <defs><marker id="arr34c" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#e0e7ff"/></marker></defs>
+      <!-- roket utuh -->
+      <path d="M95 60 Q125 95 125 150 L125 215 L65 215 L65 150 Q65 95 95 60 Z" fill="#312e81" stroke="#e0e7ff" stroke-width="3"/>
+      <circle cx="95" cy="135" r="14" fill="#6366f1" stroke="#e0e7ff" stroke-width="3"/>
+      <path d="M65 195 L42 230 L65 222 Z" fill="#6366f1"/>
+      <path d="M125 195 L148 230 L125 222 Z" fill="#6366f1"/>
+      <path d="M82 218 L95 252 L108 218" fill="#fbbf24"/>
+      <text x="95" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#e0e7ff">Roket $65 jt</text>
+      <!-- panah bongkar -->
+      <line x1="162" y1="150" x2="230" y2="150" stroke="#e0e7ff" stroke-width="4" marker-end="url(#arr34c)"/>
+      <!-- material dasar -->
+      <rect x="245" y="75" width="120" height="34" rx="6" fill="#4338ca" stroke="#e0e7ff" stroke-width="2"/>
+      <text x="305" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Aluminium</text>
+      <rect x="245" y="120" width="120" height="34" rx="6" fill="#4338ca" stroke="#e0e7ff" stroke-width="2"/>
+      <text x="305" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Titanium</text>
+      <rect x="245" y="165" width="120" height="34" rx="6" fill="#4338ca" stroke="#e0e7ff" stroke-width="2"/>
+      <text x="305" y="187" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Tembaga</text>
+      <text x="305" y="282" text-anchor="middle" font-size="13" font-weight="700" fill="#e0e7ff">Bahan mentah ~2%</text>
+    </svg>
+    <div style="font-size:17px; letter-spacing:4px; color:#e0e7ff; font-weight:700;">DAILY WISDOM · EDISI #034 · MENTAL MODELS</div>
+    <h1 style="font-size:50px; color:#fff; line-height:1.08; margin-top:22px; letter-spacing:-1.5px; max-width:660px;">
+      First Principles Thinking ala Elon Musk
+    </h1>
+    <p style="font-size:23px; color:#e0e7ff; margin-top:24px; max-width:600px; line-height:1.5; font-weight:400;">
+      Mayoritas orang berpikir dari analogi: meniru yang sudah ada lalu mengubah sedikit.
+      Musk bertanya: apa fakta paling dasarnya?
+    </p>
+    <div style="margin-top:40px; display:flex; gap:14px;">
+      <span style="background:rgba(224,231,255,.14); border:1px solid #a5b4fc; color:#eef2ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Mental Model</span>
+      <span style="background:rgba(224,231,255,.14); border:1px solid #a5b4fc; color:#eef2ff; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Inovasi</span>
+      <span style="background:rgba(251,191,36,.15); border:1px solid #fcd34d; color:#fef3c7; padding:8px 18px; border-radius:999px; font-size:15px; font-weight:600;">Problem Solving</span>
+    </div>
+  </div>
+  <footer style="border-top:1px solid rgba(224,231,255,.3); color:#c7d2fe;">
+    <span>Daily Wisdom — satu konsep penting setiap hari</span>
+    <span style="color:#e0e7ff; font-weight:700;">01 / 10</span>
+  </footer>
+</section>
+
+<!-- ================= SLIDE 2 : DEFINISI ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Definisi</span>
+    <h2>Berangkat dari bawah, bukan dari sebelah</h2>
+    <div class="sub">Istilah yang dipopulerkan kembali oleh Elon Musk — sebenarnya sudah ada sejak zaman Aristoteles.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <p class="lead">First principles thinking adalah cara berpikir dengan <b>membongkar persoalan sampai ke kebenaran paling dasar yang tidak bisa dibantah lagi</b> — lalu menyusun solusi naik dari sana, tanpa terikat cara lama.</p>
+      <div class="card" style="border-left:6px solid #64748b;">
+        <h3>🧱 Reasoning by analogy (cara biasa)</h3>
+        <p style="font-size:15.5px;">"Orang lain membuat roket seperti ini, jadi roket baru harus mirip, sedikit lebih bagus." Cepat, hemat energi otak, aman — tapi jawabannya selalu <b>variasi kecil dari masa lalu</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>🔬 Reasoning from first principles</h3>
+        <p style="font-size:15.5px;">"Roket terbuat dari logam apa? Berapa harga logam itu per kilo di pasar? Bagaimana cara terbaik menggabungkannya?" Hasilnya sering <b>loncatan, bukan perbaikan 10%</b>.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <p style="font-size:15.5px;">Bayangkan dua orang ingin membuat meja. Orang pertama melihat meja tetangga lalu mengukur ulang semua kayu dan warnanya. Orang kedua bertanya: <i>"meja sebenarnya cuma permukaan datar + kaki penyangga yang stabil — bahan apa yang paling murah dan kuat untuk itu?"</i> Orang pertama memperbaiki meja; orang kedua bisa menemukan meja lipat dari pipa.</p>
+      <div class="quote">"Boil things down to their fundamental truths and reason up from there, as opposed to reasoning by analogy."<span class="who">— Elon Musk</span></div>
+      <div class="callout">💡 Kata kuncinya: bedakan <b>kebenaran fisik/logis</b> dengan <b>kebiasaan yang sudah terlalu lama diulang</b> sampai terasa seperti kebenaran.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">02 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 3 : MEKANISME ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Mekanisme</span>
+    <h2>Tiga langkah membedah masalah</h2>
+    <div class="sub">Prosesnya sederhana di atas kertas — yang berat adalah keberanian mempertanyakan hal yang dianggap sakral.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>① Kenali &amp; bongkar asumsi</h3>
+        <p style="font-size:15.5px;">Tuliskan semua hal yang "kamu tahu pasti benar" soal masalah itu. Lalu tandai: mana yang benar-benar fakta yang terverifikasi, dan mana yang cuma opini yang terdengar meyakinkan?</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>② Turun ke prinsip paling dasar</h3>
+        <p style="font-size:15.5px;">Gali sampai kamu menemukan hukum fisika, matematika, biologi, atau insentif manusia yang tidak bisa lagi diturunkan. Di situlah fondasinya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>③ Susun ulang dari nol</h3>
+        <p style="font-size:15.5px;">Dari kumpulan fakta dasar tadi, bangun solusi baru — meskipun bentuknya terlihat aneh di mata orang yang terbiasa melihat dari atas.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Piramida Kebenaran</div>
+      <svg viewBox="0 0 620 400" style="width:100%;">
+        <!-- puncak -->
+        <polygon points="310,40 200,140 420,140" fill="#4f46e5"/>
+        <text x="310" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">SOLUSI BARU</text>
+        <!-- tengah -->
+        <polygon points="196,150 424,150 500,250 120,250" fill="#6366f1"/>
+        <text x="310" y="192" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Solusi lama &amp; analogi</text>
+        <text x="310" y="214" text-anchor="middle" font-size="12.5" fill="#e0e7ff">hanya satu kemungkinan dari banyak</text>
+        <!-- dasar -->
+        <rect x="60" y="260" width="500" height="104" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+        <text x="310" y="294" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">FAKTA FUNDAMENTAL (FIRST PRINCIPLES)</text>
+        <text x="310" y="324" text-anchor="middle" font-size="13" fill="#4338ca">Hukum fisika · matematika · biologi · insentif manusia</text>
+        <text x="310" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#4f46e5">Tidak bisa dibantah, bisa diverifikasi</text>
+        <text x="310" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#4338ca">▲ Bangun dari dasar, jangan patung dari puncak</text>
+      </svg>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">03 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 4 : INSIGHT KUNCI ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Insight Kunci</span>
+    <h2>Harga jadi bukan harga bahan</h2>
+    <div class="sub">Keajaiban first principles sering tersembunyi di selisih antara "harga pasar produk" dan "biaya bahan dasarnya".</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>🚀 Kasus Roket</h3>
+        <p style="font-size:15.5px;">Sekitar 2002, Musk ingin membeli roket bekas ke Rusia — ditolak dengan harga tinggi. Alih-alih menyerah, ia bertanya: <i>roket itu dibuat dari apa?</i> Aluminium aerospace-grade, titanium, tembaga, serat karbon. Saat dihitung, harga bahan mentahnya hanya sekitar <b>2% dari harga roket jadi</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>🔋 Kasus Baterai Tesla</h3>
+        <p style="font-size:15.5px;">Orang bilang baterai mobil listrik pasti mahal karena harga pasarnya ~$600/kWh. Musk bertanya: berapa harga nikel, kobalt, grafit, aluminium, dan polimer kalau dibeli langsung sebagai bahan mentah? Hasilnya jauh lebih rendah (sekitar $80-an/kWh untuk komponen bahan baku utama) — sisanya adalah <b>cara pengolahan &amp; desain</b>, yang bisa direkayasa ulang.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="chart-title">Ke mana uang itu pergi?</div>
+      <svg viewBox="0 0 620 380" style="width:100%;">
+        <line x1="70" y1="320" x2="580" y2="320" stroke="#94a3b8" stroke-width="2"/>
+        <text x="200" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Harga roket jadi</text>
+        <rect x="130" y="60" width="140" height="260" rx="8" fill="#4f46e5"/>
+        <rect x="130" y="314" width="140" height="6" fill="#fbbf24"/>
+        <text x="200" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#4f46e5">~$65 juta</text>
+        <text x="200" y="150" text-anchor="middle" font-size="13" fill="#e0e7ff">Rantai pasok,</text>
+        <text x="200" y="170" text-anchor="middle" font-size="13" fill="#e0e7ff">margin vendor,</text>
+        <text x="200" y="190" text-anchor="middle" font-size="13" fill="#e0e7ff">proses &amp; desain</text>
+        <text x="450" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">Harga bahan dasar</text>
+        <rect x="380" y="314" width="140" height="6" fill="#fbbf24"/>
+        <text x="450" y="224" text-anchor="middle" font-size="12.5" fill="#475569">Selebihnya:</text>
+        <text x="450" y="242" text-anchor="middle" font-size="12.5" fill="#475569">biaya yang bisa</text>
+        <text x="450" y="260" text-anchor="middle" font-size="12.5" fill="#475569">diubah caranya</text>
+        <text x="450" y="298" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">~2%</text>
+      </svg>
+      <div class="chart-note">Selisih besar antara harga jadi dan bahan mentah bukan bukti orang gila — sering kali itu <b>ruang inovasi</b>.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">04 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 5 : DUNIA NYATA ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Dunia Nyata</span>
+    <h2>Ke mana lagi cara ini dipakai</h2>
+    <div class="sub">Bukan cuma untuk roket — prinsip yang sama bekerja di produk, belajar, dan karier.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>♻️ Roket sekali pakai → pakai ulang</h3>
+        <p style="font-size:15.5px;">Analogi industri: roket hancur di laut setelah satu peluncuran. Pertanyaan first principles: <i>"benda logam seharga puluhan juta dollar ini secara fisika bisa mendarat lagi atau tidak?"</i> Bisa secara fisika → maka desain Falcon 9 yang mendarat sendiri bukan sihir, hanya teknik yang berbeda. Biaya peluncuran anjlok drastis.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>🎬 Netflix (Reed Hastings)</h3>
+        <p style="font-size:15.5px;">Industri film mengasumsikan: "orang harus datang ke bioskop / toko rental." Pertanyaan dasar: <i>apa yang sebenarnya diinginkan penonton?</i> Tontonan yang enak ditonton di rumah, kapan saja, tanpa denda terlambat. Jawabannya bukan toko rental yang lebih baik — melainkan distribusi digital.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>📚 Belajar skill (termasuk skill AI-mu)</h3>
+        <p style="font-size:15.5px;">Analogi: menghafal prompt siap pakai — cepat dipakai, mudah lupa. First principles: paham cara model bekerja (konteks, instruksi jelas, contoh, iterasi) → kamu bisa merakit prompt untuk masalah yang <b>belum pernah ada tutorialnya</b>.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5; background:#eef2ff;">
+        <h3>💼 Mencari kerja / membuka usaha</h3>
+        <p style="font-size:15.5px;">Analogi: "buat CV sebanyak mungkin" atau "buka restoran karena tetangga untung." First principles: <i>perusahaan membayar untuk menyelesaikan masalah bernilai; bisnis untung kalau pendapatan &gt; biaya pelayanan.</i> Mulai dari mana bukti bahwa kamu menyelesaikan masalah itu?</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">05 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 6 : KONEKSI ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Koneksi</span>
+    <h2>Benang yang menghubungkan ke konsep lamamu</h2>
+    <div class="sub">Pola berpikir ini tidak berdiri sendirian — ia menajamkan dan dipertajam konsep-konsep sebelumnya.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>🏷️ #031 M&amp;A: premium vs nilai</h3>
+        <p style="font-size:15px;">Saat pembeli membayar 30% premium di atas harga pasar, ia sedang mengulang kesalahan analogi: "harga sekarang + sedikit". First principles bertanya: berapa nilai aset &amp; arus kas dasarnya, terlepas dari harga pasar?</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>🕳️ #003 Sunk Cost</h3>
+        <p style="font-size:15px;">"Kita sudah investasi 5 tahun di cara ini" adalah alasan analogi. First principles hanya bertanya: kalau mulai hari ini dari nol dengan sumber daya yang ada sekarang, apakah cara ini masih layak dibangun?</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>🧩 #012 Nash Equilibrium</h3>
+        <p style="font-size:15px;">Daripada meniru strategi pesaing di permukaan, turun ke <b>insentif dasar para pemain</b>: apa yang sebenarnya membuat masing-masing pihak bergerak? Dari sana desain ulang struktur permainannya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>🧠 #001 Dunning-Kruger</h3>
+        <p style="font-size:15px;">Bahaya ganda: merasa sudah memahami fakta dasar padahal baru permukaan. First principles menuntut kerendahan hati ilmiah — fakta dasar harus <b>teruji</b>, bukan sekadar terdengar keren.</p>
+      </div>
+    </div>
+  </div>
+  <div class="quote" style="margin:0 60px 26px;">"Orang yang berpikir dengan analogi mengoptimalkan masa lalu. Orang yang berpikir first principles membangun ulang masa depan dari bahan yang masih tersedia hari ini."<span class="who">— inti Mental Models</span></div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">06 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 7 : SISI GELAP ================= -->
+<section class="slide" style="--accent:#b91c1c">
+  <header>
+    <span class="tag">Sisi Gelap</span>
+    <h2>Kapan first principles jadi jebakan</h2>
+    <div class="sub">Alat berpikir yang ampuh selalu punya biaya — dan pengguna barunya sering lupa biaya itu.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>⏳ Mahal dan lambat</h3>
+        <p style="font-size:15.5px;">Kamu tidak perlu first principles untuk memilih menu makan siang atau memakai alat kerja standar. Analogi itu berkualitas tinggi untuk <b>90% keputusan sehari-hari</b>. Membongkar ulang semua fondasi tiap hari = kelelahan keputusan sebelum siang.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🧱 "Fakta dasar" yang ternyata salah</h3>
+        <p style="font-size:15.5px;">Berbahaya sekali kalau dasar yang kamu bangun adalah opini yang kamu percaya sebagai fakta. Solusi yang disusun secara logis dari premis palsu tetap <b>salah</b> — hanya terlihat sangat meyakinkan karena logis.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🚧 Mengira semua batasan bisa dibongkar</h3>
+        <p style="font-size:15.5px;">Hukum fisika tidak bisa dihindari; modal awal terbatas, waktu 24 jam/hari, dan fisiologi manusia juga nyata. Bedakan <b>batasan alam</b> (harus diakui dan dirancang mengelilinginya) dengan <b>batasan konvensi</b> ("regulasi/industri tidak memperbolehkan" — kadang hanya belum pernah dicoba).</p>
+      </div>
+      <div class="card" style="border-left:6px solid #b91c1c;">
+        <h3>🦸 Efek "saya Musk"</h3>
+        <p style="font-size:15.5px;">First principles sering dijadikan alasan arogan untuk tidak mendengar pengalaman orang yang sudah puluhan tahun di bidangnya. Ingat: di balik "kebiasaan industri", sering ada alasan keselamatan atau pelajaran dari kegagalan berdarah yang sudah kamu lupa.</p>
+      </div>
+    </div>
+  </div>
+  <p style="margin:0 60px 26px; font-size:15.5px; color:#475569;">Aturan praktisnya: gunakan analogi untuk hal yang sudah berjalan baik. Gunakan first principles saat cara lama <b>terbukti tidak bekerja</b> atau terlalu mahal untuk dilanjutkan.</p>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">07 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 8 : SOLUSI PRAKTIS ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Solusi Praktis</span>
+    <h2>Loop bedah first principles</h2>
+    <div class="sub">Empat langkah praktis yang bisa kamu jalankan di kertas tanpa perlu jadi fisikawan roket.</div>
+  </header>
+  <div class="body" style="align-items:center;">
+    <svg viewBox="0 0 620 380" style="width:70%;">
+      <defs>
+        <marker id="arr34" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#4f46e5"/>
+        </marker>
+      </defs>
+      <rect x="55" y="30" width="255" height="120" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="182" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">1 · TULIS ASUMSI</text>
+      <text x="182" y="88" text-anchor="middle" font-size="12.5" fill="#4338ca">Semua hal yang dianggap</text>
+      <text x="182" y="106" text-anchor="middle" font-size="12.5" fill="#4338ca">"sudah pasti begitu"</text>
+      <rect x="365" y="30" width="255" height="120" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="492" y="62" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">2 · SARING FAKTA</text>
+      <text x="492" y="88" text-anchor="middle" font-size="12.5" fill="#4338ca">Hukum alam / data nyata,</text>
+      <text x="492" y="106" text-anchor="middle" font-size="12.5" fill="#4338ca">atau cuma kebiasaan?</text>
+      <rect x="365" y="230" width="255" height="120" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="492" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">3 · RAKIT ULANG</text>
+      <text x="492" y="288" text-anchor="middle" font-size="12.5" fill="#4338ca">Bangun solusi baru</text>
+      <text x="492" y="306" text-anchor="middle" font-size="12.5" fill="#4338ca">dari fakta dasar itu</text>
+      <rect x="55" y="230" width="255" height="120" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="182" y="262" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">4 · UJI KECIL</text>
+      <text x="182" y="288" text-anchor="middle" font-size="12.5" fill="#4338ca">Buktikan dengan eksperimen</text>
+      <text x="182" y="306" text-anchor="middle" font-size="12.5" fill="#4338ca">murah sebelum skala besar</text>
+      <line x1="310" y1="90" x2="365" y2="90" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr34)"/>
+      <line x1="492" y1="150" x2="492" y2="230" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr34)"/>
+      <line x1="365" y1="290" x2="310" y2="290" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr34)"/>
+      <line x1="182" y1="230" x2="182" y2="150" stroke="#4f46e5" stroke-width="3" marker-end="url(#arr34)"/>
+      <circle cx="337" cy="190" r="50" fill="#4f46e5"/>
+      <text x="337" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">DASAR</text>
+      <text x="337" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">NYATA</text>
+    </svg>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">08 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 9 : PRAKTIK ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Praktik Hari Ini</span>
+    <h2>Tangkap kalimat "memang begitu"</h2>
+    <div class="sub">Sinyal terkuat bahwa sebuah analogi sedang menyamar sebagai kebenaran mutlak.</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #b91c1c; background:#fef2f2;">
+        <h3>🚩 Detektor: frasa penutup berpikir</h3>
+        <p style="font-size:15px;">"Selama ini memang begitu." "Orang di sini selalu gitu." "Nanti dulu, itu aturannya." Setiap kali kalimat ini muncul — termasuk dari mulutmu sendiri — berhenti sebentar dan tanya: <b>"itu hukum alam, atau sekadar kebiasaan?"</b></p>
+      </div>
+      <div class="card" style="border-left:6px solid #16a34a; background:#f0fdf4;">
+        <h3>✅ Refleks baru</h3>
+        <p style="font-size:15px;">Saat melihat harga atau standar yang terasa "terlalu tinggi/tidak masuk akal", jangan langsung terima atau langsung marah — tanya: <b>"komponen dasarnya apa saja, dan berapa biayanya kalau dirakit ulang?"</b></p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>🧪 Latihan 5 menit</h3>
+        <p style="font-size:15px;">Pilih satu hal yang menurutmu "mahal / sulit / lama" dan selalu kamu terima begitu saja (misalnya: biaya belajar skill baru, waktu riset produk, atau biaya sewa lapangan). Tulis tiga asumsi yang kamu pakai, lalu coret satu asumsi dan tanyakan: "kalau ini ternyata bisa diubah, apa solusi pertamaku?"</p>
+      </div>
+      <div class="quote">"I think it is important to reason from first principles rather than by analogy... The normal way we conduct our lives is we reason by analogy."<span class="who">— Elon Musk</span></div>
+      <div class="callout">🎯 Tantangan: minggu ini pilih SATU keputusan penting yang selama ini kamu tiru dari orang lain. Susun ulang keputusan itu dari tiga fakta paling dasar yang kamu ketahui tentang situasimu sendiri.</div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">09 / 10</span></footer>
+</section>
+
+<!-- ================= SLIDE 10 : RINGKASAN ================= -->
+<section class="slide" style="--accent:#4f46e5">
+  <header>
+    <span class="tag">Ringkasan</span>
+    <h2>Enam hal untuk dibawa pulang</h2>
+    <div class="sub">First Principles Thinking · Daily Wisdom #034</div>
+  </header>
+  <div class="body">
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>① Analogi = menyalin masa lalu</h3>
+        <p style="font-size:15px;">Berpikir dari analogi menghasilkan perbaikan kecil. Berguna dan cepat, tapi jarang melahirkan lompatan.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>② Bongkar sampai dasar</h3>
+        <p style="font-size:15px;">Pisahkan fakta yang bisa diverifikasi (fisika, data, insentif) dari opini dan kebiasaan yang menyamar sebagai fakta.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>③ Harga jadi ≠ bahan dasar</h3>
+        <p style="font-size:15px;">Bahan mentah roket hanya ~2% dari harga roket — selisih besar adalah ruang untuk merancang ulang proses.</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>④ Susun naik dari bawah</h3>
+        <p style="font-size:15px;">Setelah fondasi fakta jelas, rakit solusi dari nol tanpa terbebani "bentuk yang sudah ada".</p>
+      </div>
+      <div class="card" style="border-left:6px solid #4f46e5;">
+        <h3>⑤ Jangan dipakai untuk segalanya</h3>
+        <p style="font-size:15px;">Analogi menghemat waktu untuk keputusan rutin. Pakai first principles saat cara lama mahal atau mentok.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #be123c; background:#fff1f2;">
+        <h3>⑥ Berikutnya: #035 Inversion</h3>
+        <p style="font-size:15px;">Senjata berpikir ala Charlie Munger: alih-alih bertanya bagaimana berhasil, tanya dulu bagaimana bisa gagal total.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span>Daily Wisdom #034 · First Principles</span><span class="pageno">10 / 10</span></footer>
+</section>
+
+</body>
+</html>
